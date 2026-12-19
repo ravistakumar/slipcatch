@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/ravistakumar/slipcatch/security/advisories/new
+    about: Please report vulnerabilities privately, not in a public issue. See SECURITY.md.
+  - name: Read the case format
+    url: https://github.com/ravistakumar/slipcatch/blob/main/docs/cases.md
+    about: How a case is written and kept safe, before you suggest one.
+  - name: Read how each score works
+    url: https://github.com/ravistakumar/slipcatch/blob/main/docs/scores.md
+    about: What each score reads and how it decides, before you report a wrong one.

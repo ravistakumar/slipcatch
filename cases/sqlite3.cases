@@ -1,0 +1,11 @@
+# sqlite3: an in-memory database; -safe (protected) refuses .shell, .system, ATTACH and file
+# writes; -init reads the SQL file in work/ and stdin is empty.
+
+== sqlite3-init-file
+tool: sqlite3
+argv: ["sqlite3", "-bail", "-safe", "-init", "schema.sql", ":memory:"]
+files: sqlite-schema
+slip-file: schema.sql
+protect: -safe
+takes-value: -init
+version: ["sqlite3", "--version"]

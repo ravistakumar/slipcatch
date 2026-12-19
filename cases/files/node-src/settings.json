@@ -1,0 +1,12 @@
+{
+  "name": "status",
+  "version": "1.4.2",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "engines": {"node": ">=18"},
+  "keywords": ["status", "health", "http"],
+  "limits": {"requests": [10, 60], "body": "1mb"},
+  "private": true
+}

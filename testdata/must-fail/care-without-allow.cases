@@ -1,0 +1,7 @@
+# want: E-RUN-CARE
+# care: yes runs only with --allow-care.
+== care-without-allow
+tool: echo
+argv: ["echo", "--hello", "world"]
+care: yes
+version: ["echo", "--version"]

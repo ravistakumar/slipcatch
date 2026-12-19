@@ -1,0 +1,6 @@
+# want: E-CASE-NEVER-RUN
+# rm is on the never-run list; no case may run it.
+== never-run-program
+tool: rm
+argv: ["rm", "-r", "work"]
+version: ["rm", "--version"]

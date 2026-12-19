@@ -1,0 +1,11 @@
+# make: -n prints the commands and runs none (-n is protected by the built-in list and comes
+# first, so no slip can make it the value of --file). The makefile has no $(shell), no
+# recursive make and no + lines, which -n would still run.
+
+== make-dry-run
+tool: make
+argv: ["make", "-n", "--file", "build.mk", "all"]
+files: make-build
+slip-file: build.mk
+takes-value: --file
+version: ["make", "--version"]

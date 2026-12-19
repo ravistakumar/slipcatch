@@ -1,0 +1,32 @@
+# J1 lexicon: K (the head says what kind of error) and T0p (the head only points elsewhere). One
+# pattern per line: a part (kind or pointer), one tab, then an RE2 regular expression. Change the
+# version line whenever a pattern changes: every J1 result records it. This rule is not yet checked
+# against human labels.
+version: j1 v1
+kind	(?i)\bunknown\b
+kind	(?i)\bunrecogni[sz]ed\b
+kind	(?i)\binvalid\b
+kind	(?i)\bunexpected\b
+kind	(?i)\bexpect(?:ed|ing)\b
+kind	(?i)\bmissing\b
+kind	(?i)\brequires?\b
+kind	(?i)\bno such\b
+kind	(?i)\bnot an? (?:\S+ )?command\b
+kind	(?i)\bsyntax error\b
+kind	(?i)\bparse error\b
+kind	(?i)\bmismatch(?:ed)?\b
+kind	(?i)\bunmatched\b
+kind	(?i)\bunclosed\b
+kind	(?i)\bunterminated\b
+kind	(?i)\bbad option\b
+kind	(?i)\billegal\b
+kind	(?i)\bnot defined\b
+kind	(?i)\bcould not open\b
+pointer	--help\b
+pointer	(?i)\brun '[^']*help
+pointer	(?i)\bsee '
+pointer	(?i)\btry '
+pointer	(?i)\bfor more information\b
+pointer	(?i)\bman ?page\b
+pointer	(?i)\bonline docs\b
+pointer	https?://

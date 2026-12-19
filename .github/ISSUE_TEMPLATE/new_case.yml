@@ -1,0 +1,56 @@
+name: New case
+description: Suggest a tool, or a known-good invocation of a tool, that slipcatch should score.
+labels: [new-case]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A case is a known-good command and, if it reads a file, that file. slipcatch plants small
+        slips in them and scores what comes back. docs/cases.md has the format and the rules that
+        keep a case safe. If you can, open a pull request with the case instead.
+
+        Tool output can hold tokens, paths and other private text. Remove them before you paste.
+  - type: input
+    id: tool
+    attributes:
+      label: The tool
+      description: Its name and where it comes from (a package name or a URL).
+    validations:
+      required: true
+  - type: textarea
+    id: argv
+    attributes:
+      label: The known-good command, with any files it reads
+      description: It must work in an empty folder holding only these files, without network, a daemon or an account.
+      render: sh
+    validations:
+      required: true
+  - type: textarea
+    id: control
+    attributes:
+      label: What it prints, copied from a run
+      description: Stdout and stderr, and the exit status (`echo $?`).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Why a slip cannot do harm
+      description: What the tool could do if an option were misspelled, dropped or swapped. Name any option that must never be touched.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: System and tool version
+      description: Where you ran it, and the tool's version.
+    validations:
+      required: true
+  - type: dropdown
+    id: pr
+    attributes:
+      label: Can you open the pull request?
+      options:
+        - "Yes, with lint passing and a run whose control passed"
+        - "No, please write the case"

@@ -1,0 +1,2 @@
+must-fail: report must refuse this results folder with E-RESULT-PRIVATE, because the first line of
+runs.jsonl names a tool under a home folder. It is otherwise a real run of the jq-args case.

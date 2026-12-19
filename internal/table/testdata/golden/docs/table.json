@@ -1,0 +1,507 @@
+{
+  "format": "slipcatch table 1",
+  "method": "docs/method.md",
+  "j1_note": "J1 is judged by rule and not yet checked against human labels",
+  "rows": [
+    {
+      "tool": "awk",
+      "os": "darwin",
+      "arch": [
+        "arm64"
+      ],
+      "tool_version": [
+        "awk version 20200816"
+      ],
+      "date": [],
+      "lab": [
+        "0.1.0-dev"
+      ],
+      "rules": [
+        "places v1",
+        "suggestions v1",
+        "s7 v1",
+        "j1 v1"
+      ],
+      "j1_rule": [
+        "j1 v1, suggestions v1, places v1"
+      ],
+      "cases": [
+        "awk-program-file"
+      ],
+      "sampling": [
+        "seed 1, max 2"
+      ],
+      "fingerprints": [
+        "sha256:8361d4fa54fa3b27e6b6a96a84d018e506b833f840d8ab2ba6335cc16929f2a5"
+      ],
+      "results": [
+        "testdata/results/darwin/awk"
+      ],
+      "page": "docs/tools/awk.md",
+      "slips": 2,
+      "refused": 2,
+      "accepted": 0,
+      "could_not_tell": 0,
+      "headline": {
+        "fix_passes": {
+          "k": 0,
+          "n": 2,
+          "pct": 0,
+          "lo": 0,
+          "hi": 65.8
+        },
+        "on_stderr": {
+          "k": 2,
+          "n": 2,
+          "pct": 100,
+          "lo": 34.2,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 2,
+          "n": 2,
+          "pct": 100,
+          "lo": 34.2,
+          "hi": 100
+        },
+        "refused": {
+          "k": 2,
+          "n": 2,
+          "pct": 100,
+          "lo": 34.2,
+          "hi": 100
+        }
+      },
+      "j1": {
+        "k": 0,
+        "n": 2,
+        "pct": 0,
+        "lo": 0,
+        "hi": 65.8
+      },
+      "scores": {
+        "s1": {
+          "pass": 2,
+          "fail": 0,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 2,
+          "fail": 0,
+          "n-a": 0,
+          "?": 0
+        },
+        "s3": {
+          "pass": 2,
+          "fail": 0,
+          "n-a": 0,
+          "?": 0
+        },
+        "s4": {
+          "pass": 0,
+          "fail": 2,
+          "n-a": 0,
+          "?": 0
+        },
+        "s5": {
+          "pass": 0,
+          "fail": 2,
+          "n-a": 0,
+          "?": 0
+        },
+        "s6": {
+          "pass": 0,
+          "fail": 0,
+          "n-a": 2,
+          "?": 0
+        },
+        "s7": {
+          "pass": 2,
+          "fail": 0,
+          "n-a": 0,
+          "?": 0
+        },
+        "s8": {
+          "pass": 2,
+          "fail": 0,
+          "n-a": 0,
+          "?": 0
+        },
+        "j1": {
+          "pass": 0,
+          "fail": 2,
+          "n-a": 0,
+          "?": 0
+        }
+      },
+      "accepted_slips": [],
+      "worst": [
+        {
+          "head": "awk: syntax error at source line 7 source file report.awk\n context is\n\t        >>>  = <<<  r order[i]\nawk: illegal statement at source line 7 source file report.awk\nawk: illegal statement at source li",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "awk-program-file swap-tokens@11:9"
+          ],
+          "kind": "swap-tokens",
+          "original": "r =",
+          "slipped": "= r",
+          "place": "report.awk:11:9",
+          "argv": [
+            "awk",
+            "-F",
+            ",",
+            "-f",
+            "report.awk",
+            "sales.csv"
+          ]
+        },
+        {
+          "head": "awk: syntax error at source line 8 source file report.awk\n context is\n\t        >>>  % <<< 5d printf(\"%-6s units %9.2f\\n\", r, units[r], total[r])\nawk: illegal statement at source line 8 source file rep",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "awk-program-file swap-tokens@12:9"
+          ],
+          "kind": "swap-tokens",
+          "original": "printf(\"%-6s %5d",
+          "slipped": "%5d printf(\"%-6s",
+          "place": "report.awk:12:9",
+          "argv": [
+            "awk",
+            "-F",
+            ",",
+            "-f",
+            "report.awk",
+            "sales.csv"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "jq",
+      "os": "darwin",
+      "arch": [
+        "arm64"
+      ],
+      "tool_version": [
+        "jq-1.7.1-apple"
+      ],
+      "date": [],
+      "lab": [
+        "0.1.0-dev"
+      ],
+      "rules": [
+        "places v1",
+        "suggestions v1",
+        "s7 v1",
+        "j1 v1"
+      ],
+      "j1_rule": [
+        "j1 v1, suggestions v1, places v1"
+      ],
+      "cases": [
+        "jq-arg",
+        "jq-args",
+        "jq-from-file",
+        "jq-json"
+      ],
+      "sampling": [
+        "seed 1, max 4"
+      ],
+      "fingerprints": [
+        "sha256:4990373b98d115b8279e33bc98124361a6f087843e73f091f44f2a111daa81ec"
+      ],
+      "results": [
+        "testdata/results/darwin/jq"
+      ],
+      "page": "docs/tools/jq.md",
+      "slips": 16,
+      "refused": 12,
+      "accepted": 4,
+      "could_not_tell": 0,
+      "headline": {
+        "fix_passes": {
+          "k": 0,
+          "n": 12,
+          "pct": 0,
+          "lo": 0,
+          "hi": 24.2
+        },
+        "on_stderr": {
+          "k": 12,
+          "n": 12,
+          "pct": 100,
+          "lo": 75.8,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 12,
+          "n": 12,
+          "pct": 100,
+          "lo": 75.8,
+          "hi": 100
+        },
+        "refused": {
+          "k": 12,
+          "n": 16,
+          "pct": 75,
+          "lo": 50.5,
+          "hi": 89.8
+        }
+      },
+      "j1": {
+        "k": 0,
+        "n": 12,
+        "pct": 0,
+        "lo": 0,
+        "hi": 24.2
+      },
+      "scores": {
+        "s1": {
+          "pass": 12,
+          "fail": 4,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 12,
+          "fail": 0,
+          "n-a": 4,
+          "?": 0
+        },
+        "s3": {
+          "pass": 6,
+          "fail": 6,
+          "n-a": 4,
+          "?": 0
+        },
+        "s4": {
+          "pass": 2,
+          "fail": 4,
+          "n-a": 10,
+          "?": 0
+        },
+        "s5": {
+          "pass": 0,
+          "fail": 12,
+          "n-a": 4,
+          "?": 0
+        },
+        "s6": {
+          "pass": 0,
+          "fail": 0,
+          "n-a": 16,
+          "?": 0
+        },
+        "s7": {
+          "pass": 15,
+          "fail": 0,
+          "n-a": 1,
+          "?": 0
+        },
+        "s8": {
+          "pass": 12,
+          "fail": 0,
+          "n-a": 4,
+          "?": 0
+        },
+        "j1": {
+          "pass": 0,
+          "fail": 12,
+          "n-a": 4,
+          "?": 0
+        }
+      },
+      "accepted_slips": [
+        {
+          "case": "jq-args",
+          "slip": "missing-operand@5",
+          "kind": "missing-operand",
+          "original": "data.json",
+          "slipped": "",
+          "place": "argv[5]",
+          "argv": [
+            "jq",
+            "--sort-keys",
+            "--indent",
+            "1",
+            ".items | map(.name)"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "jq-args",
+          "slip": "swap@3",
+          "kind": "swap",
+          "original": "1 .items | map(.name)",
+          "slipped": ".items | map(.name) 1",
+          "place": "argv[3]",
+          "argv": [
+            "jq",
+            "--sort-keys",
+            "--indent",
+            ".items | map(.name)",
+            "1",
+            "data.json"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "jq-from-file",
+          "slip": "swap-tokens@1:9",
+          "kind": "swap-tokens",
+          "original": "spent per",
+          "slipped": "per spent",
+          "place": "report.jq:1:9",
+          "argv": [
+            "jq",
+            "--raw-output",
+            "--from-file",
+            "report.jq",
+            "orders.json"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "jq-from-file",
+          "slip": "swap@2",
+          "kind": "swap",
+          "original": "--from-file report.jq",
+          "slipped": "report.jq --from-file",
+          "place": "argv[2]",
+          "argv": [
+            "jq",
+            "--raw-output",
+            "report.jq",
+            "--from-file",
+            "orders.json"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        }
+      ],
+      "worst": [
+        {
+          "head": "jq: error: syntax error, unexpected IDENT (Unix shell quoting issues?) at <top-level>, line 7:\n| map({customer: .[0].customer, spent: (map(.spent) add), | orders: length})                             ",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "jq-from-file swap-tokens@7:53"
+          ],
+          "kind": "swap-tokens",
+          "original": "| add),",
+          "slipped": "add), |",
+          "place": "report.jq:7:53",
+          "argv": [
+            "jq",
+            "--raw-output",
+            "--from-file",
+            "report.jq",
+            "orders.json"
+          ]
+        },
+        {
+          "head": "jq: error: syntax error, unexpected IDENT, expecting end of file (Unix shell quoting issues?) at <top-level>, line 6:\ngroup_by(.customer) |\njq: 1 compile error\n",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "jq-from-file swap-tokens@6:1"
+          ],
+          "kind": "swap-tokens",
+          "original": "| group_by(.customer)",
+          "slipped": "group_by(.customer) |",
+          "place": "report.jq:6:1",
+          "argv": [
+            "jq",
+            "--raw-output",
+            "--from-file",
+            "report.jq",
+            "orders.json"
+          ]
+        },
+        {
+          "head": "jq: Unknown option --arw-output\nUse jq --help for help with command-line options,\nor see the jq manpage, or online docs  at https://jqlang.github.io/jq\n",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "jq-arg flag-typo@1:2"
+          ],
+          "kind": "flag-typo",
+          "original": "--raw-output",
+          "slipped": "--arw-output",
+          "place": "argv[1]",
+          "argv": [
+            "jq",
+            "--arw-output",
+            "--arg",
+            "want",
+            "pear",
+            ".items[] | select(.name == $want) | .size",
+            "data.json"
+          ]
+        },
+        {
+          "head": "jq: Unknown option --raw-uotput\nUse jq --help for help with command-line options,\nor see the jq manpage, or online docs  at https://jqlang.github.io/jq\n",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "jq-arg flag-typo@1:6"
+          ],
+          "kind": "flag-typo",
+          "original": "--raw-output",
+          "slipped": "--raw-uotput",
+          "place": "argv[1]",
+          "argv": [
+            "jq",
+            "--raw-uotput",
+            "--arg",
+            "want",
+            "pear",
+            ".items[] | select(.name == $want) | .size",
+            "data.json"
+          ]
+        },
+        {
+          "head": "jq: Unknown option --raw-otuput\nUse jq --help for help with command-line options,\nor see the jq manpage, or online docs  at https://jqlang.github.io/jq\n",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "jq-arg flag-typo@1:7"
+          ],
+          "kind": "flag-typo",
+          "original": "--raw-output",
+          "slipped": "--raw-otuput",
+          "place": "argv[1]",
+          "argv": [
+            "jq",
+            "--raw-otuput",
+            "--arg",
+            "want",
+            "pear",
+            ".items[] | select(.name == $want) | .size",
+            "data.json"
+          ]
+        }
+      ]
+    }
+  ]
+}

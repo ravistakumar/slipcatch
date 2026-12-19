@@ -1,0 +1,46 @@
+# npm: needs care (scripts run code; install and publish reach the network).
+# Only ls, run of a script that echoes a word, and help. The runner sets npm_config_offline=true,
+# and turns off npm's update check, funding and audit messages.
+# The package has no dependencies, and its one script prints a word, so a slip in package.json
+# cannot make npm fetch or run anything else.
+# npm is a node script (#!/usr/bin/env node), so node must be on the child's PATH.
+
+== npm-ls-json
+tool: npm
+argv: ["npm", "ls", "--depth", "0", "--json"]
+files: care-npm-project
+subcommand: 1
+takes-value: --depth
+slips: flag-typo subcommand-typo missing-value swap
+needs: node
+care: yes
+version: ["npm", "--version"]
+
+== npm-run-script
+tool: npm
+argv: ["npm", "run", "--silent", "greet"]
+files: care-npm-project
+subcommand: 1
+slips: flag-typo subcommand-typo missing-operand swap
+needs: node
+care: yes
+version: ["npm", "--version"]
+
+== npm-help
+tool: npm
+argv: ["npm", "help"]
+subcommand: 1
+slips: subcommand-typo
+needs: node
+care: yes
+version: ["npm", "--version"]
+
+== npm-package-json
+tool: npm
+argv: ["npm", "ls"]
+files: care-npm-project
+slip-file: package.json
+slips: drop-close drop-open drop-separator drop-quote swap-tokens
+needs: node
+care: yes
+version: ["npm", "--version"]

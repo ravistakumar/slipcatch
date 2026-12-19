@@ -1,0 +1,36 @@
+# git: subcommands that work outside a repository, on plain files in work/.
+
+== git-diff-stat
+tool: git
+argv: ["git", "diff", "--no-index", "--stat", "a.txt", "b.txt"]
+files: git-diff
+# git diff --no-index exits 1 when the files differ.
+expect: 1
+subcommand: 1
+version: ["git", "--version"]
+
+== git-apply-stat
+tool: git
+argv: ["git", "apply", "--stat", "change.diff"]
+files: git-apply
+slip-file: change.diff
+subcommand: 1
+version: ["git", "--version"]
+
+== git-config-list
+tool: git
+argv: ["git", "config", "--file", "settings.cfg", "--list"]
+files: git-config
+slip-file: settings.cfg
+subcommand: 1
+takes-value: --file
+version: ["git", "--version"]
+
+== git-grep-no-index
+tool: git
+# --no-index (a --no- option) and -- are protected by the built-in list.
+argv: ["git", "grep", "--no-index", "--line-number", "-e", "TODO", "--", "notes.md"]
+files: git-grep
+subcommand: 1
+takes-value: -e
+version: ["git", "--version"]

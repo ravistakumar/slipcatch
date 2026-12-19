@@ -1,0 +1,61 @@
+#!/bin/sh
+# greet: a made-up tool for the slipcatch demo. It prints a greeting:
+#
+#     greet hello --name NAME [--lang en|fr]
+#
+# This copy is greet/greet with better error messages: each one goes to stderr, names the word
+# that is wrong, and says what to write. Only shell built-ins are used, so it prints the same on
+# every system.
+
+if [ "$1" = --version ]; then
+	echo "greet 1.1"
+	exit 0
+fi
+
+# fail MESSAGE: the message and the usage line on stderr, exit 2.
+fail() {
+	echo "greet: $1" >&2
+	echo "usage: greet hello --name NAME [--lang en|fr]" >&2
+	exit 2
+}
+
+# needs_value OPTION VALUE EXAMPLE: fail unless a value follows the option.
+needs_value() {
+	case $2 in
+	'' | -*) fail "missing value for $1; write it right after the option, as in: $1 $3" ;;
+	esac
+}
+
+case $1 in
+hello) ;;
+'') fail "missing command; did you mean 'hello'?" ;;
+*) fail "unknown command '$1'; did you mean 'hello'?" ;;
+esac
+shift
+name=
+lang=en
+while [ $# -gt 0 ]; do
+	case $1 in
+	--name)
+		needs_value --name "${2-}" Ada
+		name=$2
+		shift 2
+		;;
+	--lang)
+		needs_value --lang "${2-}" en
+		lang=$2
+		shift 2
+		;;
+	# A near miss: the same letters as a known option, in another order.
+	--[name][name][name][name]) fail "unknown option '$1'; did you mean '--name'?" ;;
+	--[lang][lang][lang][lang]) fail "unknown option '$1'; did you mean '--lang'?" ;;
+	-*) fail "unknown option '$1'; the options are --name and --lang" ;;
+	*) fail "unexpected word '$1'; put each value right after its option" ;;
+	esac
+done
+[ -n "$name" ] || fail "missing --name; write: greet hello --name NAME"
+case $lang in
+en) echo "Hello, $name!" ;;
+fr) echo "Bonjour, $name !" ;;
+*) fail "unknown language '$lang'; write --lang en or --lang fr" ;;
+esac

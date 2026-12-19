@@ -1,0 +1,8 @@
+# dash: -n reads a POSIX sh script and runs nothing (-n is protected by the built-in list).
+
+== dash-syntax
+tool: dash
+argv: ["dash", "-n", "install.sh"]
+files: sh-script
+slip-file: install.sh
+version: ["dash", "-c", "echo dash"]

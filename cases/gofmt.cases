@@ -1,0 +1,9 @@
+# gofmt: -l lists files whose format differs and never writes (-w is never used).
+
+== gofmt-list
+tool: gofmt
+argv: ["gofmt", "-l", "-e", "shapes.go"]
+files: go-shapes
+slip-file: shapes.go
+needs: go
+version: ["go", "version"]

@@ -1,0 +1,216 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    # bash -eo pipefail: a failing command on the left of a pipe fails the step.
+    shell: bash
+
+jobs:
+  # make check on each system: gofmt, vet, tests, lint of the cases, generated pages current.
+  # Then the program end to end, and the links in the Markdown files.
+  check:
+    name: make check (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          # No go.sum (standard library only), so there is nothing to cache.
+          cache: false
+      # Ubuntu can forbid unprivileged user namespaces through AppArmor. slipcatch runs every tool
+      # in a new user and network namespace on Linux, and the must-fail fixture netns-probe checks
+      # that the tool then sees only lo. Without the namespace the test only checks the refusal,
+      # so allow it on this throwaway runner (docs/safety.md).
+      - name: Allow unprivileged user namespaces (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          if [ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+          if [ -e /proc/sys/kernel/unprivileged_userns_clone ]; then
+            sudo sysctl -w kernel.unprivileged_userns_clone=1
+          fi
+      - name: Check that go.mod is tidy and has no requirements
+        run: |
+          go version
+          GOTOOLCHAIN=local go mod tidy
+          git diff --exit-code -- go.mod
+          test ! -e go.sum || { echo "slipcatch uses the standard library only; go.sum must not exist."; exit 1; }
+          if grep -q '^require' go.mod; then echo "slipcatch uses the standard library only; go.mod must not require a module."; exit 1; fi
+      - name: make check
+        run: make check
+      # The test is skipped on macOS. Here it must take the namespace branch: a pass that only
+      # checked the kernel's refusal does not count.
+      - name: Network namespace test (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          GOTOOLCHAIN=local go test -count=1 -v -run '^TestProbeNetns$' ./internal/runner/ | tee "$RUNNER_TEMP/probe.txt"
+          GOTOOLCHAIN=local go test -count=1 -v -run '^TestMustFail$/^netns-probe\.cases$' ./internal/cli/ | tee "$RUNNER_TEMP/netns.txt"
+          if ! grep -q 'Available:true' "$RUNNER_TEMP/probe.txt"; then
+            echo "::error::the kernel refused a new user and network namespace; see the probe's log line above."
+            exit 1
+          fi
+          if ! grep -q -- '--- PASS: TestMustFail/netns-probe.cases' "$RUNNER_TEMP/netns.txt"; then
+            echo "::error::TestMustFail/netns-probe.cases did not pass."
+            exit 1
+          fi
+          if grep -q 'the kernel refused a namespace' "$RUNNER_TEMP/netns.txt"; then
+            echo "::error::netns-probe checked only the refusal; the namespace itself was not tested."
+            exit 1
+          fi
+      - name: End to end
+        run: sh scripts/e2e.sh
+      # The demo in examples/demo must still run and print exactly transcript.txt, on both systems.
+      - name: Demo transcript
+        run: make demo-check
+      - name: Links in the Markdown files
+        run: sh scripts/links.sh
+      # The release archives, as the release workflow builds them.
+      - name: Release archives
+        if: runner.os == 'Linux'
+        run: |
+          VERSION=v0.0.0-ci sh scripts/dist.sh
+          cd dist && sha256sum -c SHA256SUMS
+
+  # The oldest Go the module supports (the go line in go.mod): build, vet, and the tests with the
+  # race detector.
+  oldest-go:
+    name: Build and race tests (Go from go.mod)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build and vet
+        run: |
+          go version
+          make build vet
+      - name: Tests with the race detector
+        run: GOTOOLCHAIN=local go test -race ./...
+
+  # Known vulnerabilities reachable from the code, in the standard library of the newest Go.
+  # govulncheck is pinned by version; the Go checksum database verifies the module it downloads.
+  vulncheck:
+    name: govulncheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+      - name: govulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+
+  # The cases in cases/ against the tools this runner has, through this repository's own Action
+  # (action.yml), so the Action is tested too. The fresh results folder is uploaded as an artifact;
+  # it is laid out like results/<os>/ in the repository. Cases marked care: yes are not run here:
+  # they need --allow-care, and a person decides that (docs/safety.md).
+  cases:
+    name: Run the cases (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            goos: linux
+          - os: macos-latest
+            goos: darwin
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The newest Go, for the cases that run go itself; the Action is told not to set up its own.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+      # As in the check job: every run on Linux gets a new user and network namespace.
+      - name: Allow unprivileged user namespaces (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          if [ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+          if [ -e /proc/sys/kernel/unprivileged_userns_clone ]; then
+            sudo sysctl -w kernel.unprivileged_userns_clone=1
+          fi
+      - name: Choose the cases
+        id: choose
+        run: |
+          safe=
+          care=
+          for f in cases/*.cases; do
+            if grep -Eq '^care:[[:space:]]*yes[[:space:]]*$' "$f"; then
+              care="$care $f"
+            else
+              safe="$safe $f"
+            fi
+          done
+          [ -n "$safe" ] || { echo "::error::no case file without care: yes in cases/"; exit 1; }
+          echo "Run here:$safe"
+          echo "Not run here (care: yes):${care:- none}"
+          echo "cases=${safe# }" >>"$GITHUB_OUTPUT"
+          # The committed results for this system, if there are any, are the baseline to compare
+          # with. Tool versions on the runners change, so the comparison is shown, never enforced.
+          if [ -f "results/${{ matrix.goos }}/scores.jsonl" ]; then
+            echo "baseline=results/${{ matrix.goos }}" >>"$GITHUB_OUTPUT"
+          fi
+      - name: Doctor
+        env:
+          CASES: ${{ steps.choose.outputs.cases }}
+        run: |
+          make build
+          # CASES is a list of paths separated by spaces, split on purpose.
+          # shellcheck disable=SC2086
+          bin/slipcatch doctor $CASES | tee "$RUNNER_TEMP/doctor.txt"
+          if [ "$RUNNER_OS" = Linux ] && ! tail -n 1 "$RUNNER_TEMP/doctor.txt" | grep -q 'network sandbox: yes$'; then
+            echo "::error::no network sandbox on Linux; the cases would run with this runner's network."
+            exit 1
+          fi
+      - name: slipcatch run
+        id: slipcatch
+        uses: ./
+        with:
+          cases: ${{ steps.choose.outputs.cases }}
+          out: out/results/${{ matrix.goos }}
+          baseline: ${{ steps.choose.outputs.baseline }}
+          setup-go: 'false'
+      - name: Upload the results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: results-${{ matrix.goos }}
+          path: out/results/
+          if-no-files-found: warn
+          retention-days: 30

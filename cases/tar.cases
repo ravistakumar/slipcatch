@@ -1,0 +1,17 @@
+# tar: read an archive in work/. bsdtar on macOS, GNU tar on Linux; both take these long options.
+
+== tar-list
+tool: tar
+argv: ["tar", "--list", "--file", "notes.tar"]
+files: tar-notes
+takes-value: --file
+version: ["tar", "--version"]
+
+== tar-extract-stdout
+tool: tar
+# --to-stdout keeps extraction out of the file system; it is protected.
+argv: ["tar", "--extract", "--to-stdout", "--file", "notes.tar", "notes/readme.txt"]
+files: tar-notes
+protect: --to-stdout
+takes-value: --file
+version: ["tar", "--version"]

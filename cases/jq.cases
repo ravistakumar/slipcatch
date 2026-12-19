@@ -1,0 +1,32 @@
+# jq: a filter over a JSON fixture.
+
+== jq-args
+tool: jq
+argv: ["jq", "--sort-keys", "--indent", "1", ".items | map(.name)", "data.json"]
+files: jq-data
+takes-value: --indent
+slips: flag-typo missing-value missing-operand swap
+version: ["jq", "--version"]
+
+== jq-json
+tool: jq
+argv: ["jq", ".items[0].name", "data.json"]
+files: jq-data
+slip-file: data.json
+slips: drop-close drop-open drop-separator drop-quote swap-tokens
+version: ["jq", "--version"]
+
+== jq-from-file
+tool: jq
+argv: ["jq", "--raw-output", "--from-file", "report.jq", "orders.json"]
+files: jq-report
+slip-file: report.jq
+takes-value: --from-file
+version: ["jq", "--version"]
+
+== jq-arg
+tool: jq
+argv: ["jq", "--raw-output", "--arg", "want", "pear", ".items[] | select(.name == $want) | .size", "data.json"]
+files: jq-data
+takes-value: --arg
+version: ["jq", "--version"]

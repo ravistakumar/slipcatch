@@ -1,0 +1,16 @@
+# openssl: read-only commands on a text file in work/; no -out.
+
+== openssl-dgst
+tool: openssl
+argv: ["openssl", "dgst", "-sha256", "release.txt"]
+files: openssl-data
+subcommand: 1
+version: ["openssl", "version"]
+
+== openssl-base64
+tool: openssl
+argv: ["openssl", "base64", "-in", "release.txt"]
+files: openssl-data
+subcommand: 1
+takes-value: -in
+version: ["openssl", "version"]

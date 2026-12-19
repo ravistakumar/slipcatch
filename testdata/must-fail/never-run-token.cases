@@ -1,0 +1,6 @@
+# want: E-CASE-NEVER-RUN
+# push is never run with git.
+== never-run-token
+tool: git
+argv: ["git", "push", "--dry-run", "origin"]
+version: ["git", "--version"]

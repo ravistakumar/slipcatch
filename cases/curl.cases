@@ -1,0 +1,22 @@
+# curl: file:// URLs only. --proto =file is protected, so no slip can remove or move it, and curl
+# refuses any other protocol: a slipped word that curl takes for a host name gets
+# 'Protocol "http" disabled' and no network. A file:// URL needs an absolute path, so the case
+# writes $ROOT, which the runner replaces with the run's own root.
+
+== curl-file-url
+tool: curl
+argv: ["curl", "--proto", "=file", "--fail", "--silent", "--show-error", "--max-time", "5", "--output", "page.txt", "file://$ROOT/work/page.html"]
+files: curl-page
+protect: --proto =file
+takes-value: --max-time --output
+version: ["curl", "--version"]
+
+== curl-config
+tool: curl
+# The config file sets the URL, the output file in work/ and the options; slips land in it.
+argv: ["curl", "--proto", "=file", "--config", "request.cfg"]
+files: curl-config
+slip-file: request.cfg
+protect: --proto =file
+takes-value: --config
+version: ["curl", "--version"]

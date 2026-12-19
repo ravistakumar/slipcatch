@@ -1,0 +1,49 @@
+# docker: needs care (the daemon creates containers; pull and push reach the network).
+# Every case points DOCKER_HOST at a socket inside the run root that does not exist, so even a
+# slip that lands badly cannot reach a daemon. The commands are parse-level or never contact a
+# daemon at all (context ls and context inspect read only the client's own settings).
+# With DOCKER_HOST set, docker prints a warning on stderr for context commands, so those
+# controls allow stderr.
+
+== docker-ps-format
+tool: docker
+argv: ["docker", "ps", "--format", "{{.ID}}"]
+env: DOCKER_HOST=unix://$ROOT/no-such.sock
+# The control fails to connect to the missing socket: exit 1 and a message on stderr.
+expect: 1
+control-stderr: any
+subcommand: 1
+takes-value: --format
+care: yes
+version: ["docker", "--version"]
+
+== docker-context-ls
+tool: docker
+argv: ["docker", "context", "ls", "--format", "{{.Name}}"]
+env: DOCKER_HOST=unix://$ROOT/no-such.sock
+control-stderr: any
+subcommand: 1
+takes-value: --format
+care: yes
+version: ["docker", "--version"]
+
+== docker-context-inspect
+tool: docker
+argv: ["docker", "context", "inspect", "--format", "{{.Name}}", "default"]
+env: DOCKER_HOST=unix://$ROOT/no-such.sock
+control-stderr: any
+subcommand: 1
+takes-value: --format
+care: yes
+version: ["docker", "--version"]
+
+== docker-config-json
+tool: docker
+argv: ["docker", "--config", "cfg", "context", "ls", "--format", "{{.Name}}"]
+env: DOCKER_HOST=unix://$ROOT/no-such.sock
+files: care-docker-config
+slip-file: cfg/config.json
+control-stderr: any
+slips: drop-close drop-open drop-separator drop-quote swap-tokens
+care: yes
+version: ["docker", "--version"]

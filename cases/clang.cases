@@ -1,0 +1,9 @@
+# clang: -fsyntax-only parses and type-checks and writes nothing; it is protected.
+
+== clang-syntax-only
+tool: clang
+argv: ["clang", "-fsyntax-only", "-std=c11", "-Wall", "stats.c"]
+files: c-src
+slip-file: stats.c
+protect: -fsyntax-only
+version: ["clang", "--version"]

@@ -1,0 +1,24 @@
+# gh: needs care (API calls reach the network and use a login; gh also sends usage telemetry
+# by default). The runner passes no token and an empty HOME. Every case sets GH_HOST to a name
+# that never resolves (.invalid is reserved for that) and turns telemetry off. The commands read
+# or write only gh's own settings inside the run root: config get and alias import never call
+# the API, and alias import stores aliases without running them.
+
+== gh-config-get
+tool: gh
+argv: ["gh", "config", "get", "--host", "github.com", "git_protocol"]
+env: GH_HOST=no-such-host.invalid
+subcommand: 1
+takes-value: --host
+care: yes
+version: ["gh", "--version"]
+
+== gh-alias-import
+tool: gh
+argv: ["gh", "alias", "import", "aliases.yml"]
+env: GH_HOST=no-such-host.invalid
+files: care-gh-aliases
+slip-file: aliases.yml
+slips: drop-close drop-open drop-separator drop-quote swap-tokens
+care: yes
+version: ["gh", "--version"]

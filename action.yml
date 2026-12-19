@@ -1,0 +1,88 @@
+name: slipcatch
+description: Plants small slips in a command-line tool's input, runs it safely, and scores its error messages for coding agents.
+author: slipcatch contributors
+branding:
+  icon: alert-triangle
+  color: orange
+
+# A composite Action. It builds slipcatch from this Action's own checkout (no release is needed),
+# runs your cases, writes the scorecard to the job summary, and can compare the run with an
+# earlier results folder. Every input reaches the script through the environment, never pasted
+# into a command line.
+
+inputs:
+  cases:
+    description: >-
+      Case files or folders of case files, relative to the workspace. Separate several with spaces
+      (paths with spaces are not supported).
+    default: cases
+  out:
+    description: >-
+      Results folder for this run. It must not hold a runs.jsonl yet. Default: a new folder under
+      the runner's temporary folder.
+    default: ''
+  baseline:
+    description: >-
+      Results folder of an earlier run (it holds scores.jsonl) to compare this run with. Leave empty
+      to skip the comparison.
+    default: ''
+  fail-on:
+    description: >-
+      Fail when a headline share drops by more than this many percentage points against the
+      baseline (slipcatch compare --fail-on). Needs baseline. Leave empty to only show the
+      comparison.
+    default: ''
+  max:
+    description: Most slips per case (slipcatch run --max). Empty means slipcatch's default.
+    default: ''
+  seed:
+    description: Seed for choosing the slips (slipcatch run --seed). Empty means slipcatch's default.
+    default: ''
+  allow-care:
+    description: >-
+      'true' runs cases marked care: yes (tools with network, daemon or account hazards). On Linux
+      they run only inside a network namespace. Read docs/safety.md before you turn this on.
+    default: 'false'
+  setup-go:
+    description: >-
+      'true' sets up the Go version in this Action's go.mod to build slipcatch; that Go stays on PATH
+      for later steps. 'false' uses the Go already on PATH (Go 1.25 or later).
+    default: 'true'
+
+outputs:
+  results:
+    description: Absolute path of the results folder.
+    value: ${{ steps.slipcatch.outputs.results }}
+  run-status:
+    description: 'Exit status of slipcatch run: 0 done, 2 called wrongly, 3 could not tell.'
+    value: ${{ steps.slipcatch.outputs.run-status }}
+  compare-status:
+    description: 'Exit status of slipcatch compare, or empty without a baseline: 0 done, 1 a share dropped by more than fail-on.'
+    value: ${{ steps.slipcatch.outputs.compare-status }}
+  last-line:
+    description: The last line slipcatch run printed.
+    value: ${{ steps.slipcatch.outputs.last-line }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Go
+      if: inputs.setup-go == 'true'
+      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      with:
+        go-version-file: ${{ github.action_path }}/go.mod
+        # slipcatch has no go.sum (standard library only), so there is nothing to cache.
+        cache: false
+
+    - name: slipcatch
+      id: slipcatch
+      shell: bash
+      env:
+        SLIPCATCH_CASES: ${{ inputs.cases }}
+        SLIPCATCH_OUT: ${{ inputs.out }}
+        SLIPCATCH_BASELINE: ${{ inputs.baseline }}
+        SLIPCATCH_FAIL_ON: ${{ inputs.fail-on }}
+        SLIPCATCH_MAX: ${{ inputs.max }}
+        SLIPCATCH_SEED: ${{ inputs.seed }}
+        SLIPCATCH_ALLOW_CARE: ${{ inputs.allow-care }}
+      run: sh "$GITHUB_ACTION_PATH/scripts/action.sh"

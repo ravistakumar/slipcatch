@@ -1,0 +1,7 @@
+# want: E-CASE-PROTECTED
+# subcommand points at -n, a protected token: a subcommand-typo would edit it.
+== protected-subcommand
+tool: make
+argv: ["make", "-n", "all"]
+subcommand: 1
+version: ["make", "--version"]

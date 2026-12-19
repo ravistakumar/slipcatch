@@ -1,0 +1,22 @@
+[
+  {"query": "score the error messages of my CLI for coding agents", "should_trigger": true},
+  {"query": "our linter's errors confuse the agents that call it. test how they read and make them better", "should_trigger": true},
+  {"query": "make my command-line tool agent-friendly: what does it print when an option is misspelled?", "should_trigger": true},
+  {"query": "I reworded the parse errors in our compiler. check that they got better for AI agents, not worse", "should_trigger": true},
+  {"query": "write slipcatch cases for the mytool binary in ./bin", "should_trigger": true},
+  {"query": "slipcatch run says E-RUN-CONTROL for my case: the control wrote to stderr", "should_trigger": true},
+  {"query": "find the bad inputs my CLI accepts with exit 0 instead of failing", "should_trigger": true},
+  {"query": "how close to the real line do jq's parse errors point when a JSON file is missing a bracket?", "should_trigger": true},
+  {"query": "does our build tool name the wrong flag in its first line of output? test it with typos", "should_trigger": true},
+  {"query": "compare two slipcatch runs and fail CI if the share of refused slips drops", "should_trigger": true},
+  {"query": "sed -i failed with invalid command code on my mac. fix my command", "should_trigger": false},
+  {"query": "write unit tests for the argument parser in cmd/root.go", "should_trigger": false},
+  {"query": "fuzz the JSON parser with go test -fuzz to find crashes", "should_trigger": false},
+  {"query": "improve the wording of the 404 page on our website", "should_trigger": false},
+  {"query": "translate the CLI's error messages into German", "should_trigger": false},
+  {"query": "my pytest test fails with AssertionError in test_parse_args", "should_trigger": false},
+  {"query": "add a --verbose flag to the CLI that prints each step", "should_trigger": false},
+  {"query": "check that the tool schemas of my MCP server are valid JSON Schema", "should_trigger": false},
+  {"query": "what does exit status 2 mean for grep?", "should_trigger": false},
+  {"query": "set up structured logging with slog in our Go service", "should_trigger": false}
+]

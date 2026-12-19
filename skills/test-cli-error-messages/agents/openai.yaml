@@ -1,0 +1,6 @@
+interface:
+  display_name: "Test CLI error messages"
+  short_description: "Score a CLI's error messages"
+  default_prompt: "Test this tool's error messages with slipcatch: write cases, run them, and show me the worst messages."
+policy:
+  allow_implicit_invocation: true

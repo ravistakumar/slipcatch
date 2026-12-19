@@ -1,0 +1,18 @@
+# go: a one-file module that imports nothing, so it needs no download and no warm cache
+# (GOPROXY=off, GOTOOLCHAIN=local are set by slipcatch).
+
+== go-vet
+tool: go
+argv: ["go", "vet", "."]
+files: go-shapes
+slip-file: shapes.go
+subcommand: 1
+version: ["go", "version"]
+
+== go-list
+tool: go
+argv: ["go", "list", "-f", "{{.ImportPath}} {{len .GoFiles}}", "."]
+files: go-shapes
+subcommand: 1
+takes-value: -f
+version: ["go", "version"]

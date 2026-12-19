@@ -1,0 +1,10 @@
+# awk: a program file over a CSV. Neither file holds > or |, so no slip can make awk write a file
+# or start a command; the program has no system() or getline.
+
+== awk-program-file
+tool: awk
+argv: ["awk", "-F", ",", "-f", "report.awk", "sales.csv"]
+files: awk-report
+slip-file: report.awk
+takes-value: -F -f
+version: ["awk", "--version"]

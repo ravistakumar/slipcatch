@@ -1,0 +1,13 @@
+{
+  "name": "care-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "no-dependencies",
+  "keywords": ["demo", "slips"],
+  "scripts": {
+    "greet": "echo greet"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

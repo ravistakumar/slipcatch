@@ -1,0 +1,6 @@
+# want: E-RUN-NOT-FOUND
+# The program is not on PATH: every slip is could-not-tell, never a pass and never exit 0.
+== missing-program
+tool: slipcatch-no-such-program
+argv: ["slipcatch-no-such-program", "--some-option", "x"]
+version: ["slipcatch-no-such-program", "--version"]

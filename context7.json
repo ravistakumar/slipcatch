@@ -1,0 +1,30 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "slipcatch",
+  "description": "Plants one small slip at a time in a command-line tool's input, runs the tool safely, and scores the error message for coding agents. Go command-line program, standard library only, with one Agent Skill. For maintainers of CLIs, compilers, linters and SDKs.",
+  "folders": [
+    "docs",
+    "skills"
+  ],
+  "excludeFolders": [
+    "testdata",
+    "internal",
+    "cmd",
+    "results",
+    "cases/files"
+  ],
+  "rules": [
+    "Build from a clone with make build (Go 1.25 or later); the binary is bin/slipcatch.",
+    "Cases are blocks in cases/<tool>.cases: == ID, then key: value lines. tool, argv (a JSON list) and version are required.",
+    "Check cases with slipcatch lint CASES and list their slips with slipcatch slips CASES; slips runs nothing.",
+    "slipcatch run CASES --out DIR runs each case's control first, then each slip, and writes DIR/runs.jsonl. --out must be a new folder.",
+    "slipcatch score DIR recomputes the scores from DIR/runs.jsonl and runs nothing; S5 of a proposed fix stays could-not-tell until score DIR --rerun CASES judges it, only for cases found byte for byte in the case files named: it builds each slip again from those files, runs it again, and takes fixes only from that fresh message.",
+    "Exit status: 0 done, 1 a threshold failed (compare --fail-on), 2 called wrongly, 3 could not tell. The last line of every command agrees with it.",
+    "The headline counts a slip as named or placed only near the slip: the token named, or a place within 1 line of the planted line. Places further away are counted apart as placed far.",
+    "Mechanical scores S1 to S8 and the rule-judged score J1 are kept apart. J1 is not yet checked against human labels and is never in the headline.",
+    "Cases marked care: yes run only with --allow-care. Ask the user before using it.",
+    "Care cases are never run in CI and are not in the committed table. Lint requires care: yes for docker, podman, npm, npx, yarn, pnpm and gh. A case may set only the env names DOCKER_HOST, DOCKER_CONFIG, DOCKER_CONTEXT, GH_HOST, GH_CONFIG_DIR and an empty GH_TOKEN.",
+    "argv[0] must be the case's tool, and no argv token may name a wrapper program (env, xargs, time, timeout and others). No argv or version token may be an absolute path (including /dev/null, and after a short option or after =, @, : or ,), start with ~, hold a .. element, or be a URL other than file://$ROOT/... . Without care: yes, no token may look like a network address (host:path such as file.txt:3, an IP address, localhost, a host name, --url, --proxy).",
+    "Trust model: a case file is code and its author is trusted; read a case before you run it. The never-run list is a denylist of known hazards, not a sandbox. A results folder is data and nothing in it is run. On macOS there is no network or file-system sandbox."
+  ]
+}

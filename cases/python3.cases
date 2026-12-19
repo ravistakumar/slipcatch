@@ -1,0 +1,19 @@
+# python3: standard-library modules on files in work/. -c is never used: no code in argv.
+
+== python3-json-tool
+tool: python3
+argv: ["python3", "-m", "json.tool", "--sort-keys", "config.json"]
+files: python-json
+slip-file: config.json
+takes-value: -m
+version: ["python3", "--version"]
+
+== python3-py-compile
+tool: python3
+# py_compile writes __pycache__/ inside work/. The fixture only defines names, so a slip that makes
+# python import it (python3 -m inventory.py) runs nothing.
+argv: ["python3", "-m", "py_compile", "inventory.py"]
+files: python-src
+slip-file: inventory.py
+takes-value: -m
+version: ["python3", "--version"]

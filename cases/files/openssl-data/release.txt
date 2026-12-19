@@ -1,0 +1,4 @@
+Release 2.4.0
+
+- Add a retry flag to the export command.
+- Fix a crash when the config file is empty.

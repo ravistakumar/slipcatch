@@ -1,0 +1,44 @@
+#!/bin/sh
+# greet: a made-up tool for the slipcatch demo. It prints a greeting:
+#
+#     greet hello --name NAME [--lang en|fr]
+#
+# This copy has a poor error message on purpose. On any mistake it prints the same words, on
+# stdout, and never says what was wrong or what to write. greet-fixed/greet is the same tool with
+# better messages. Only shell built-ins are used, so it prints the same on every system.
+
+if [ "$1" = --version ]; then
+	echo "greet 1.0"
+	exit 0
+fi
+
+fail() {
+	echo "Error: invalid input"
+	exit 1
+}
+
+[ "$1" = hello ] || fail
+shift
+name=
+lang=en
+while [ $# -gt 0 ]; do
+	case $1 in
+	--name)
+		[ $# -ge 2 ] || fail
+		name=$2
+		shift 2
+		;;
+	--lang)
+		[ $# -ge 2 ] || fail
+		lang=$2
+		shift 2
+		;;
+	*) fail ;;
+	esac
+done
+[ -n "$name" ] || fail
+case $lang in
+en) echo "Hello, $name!" ;;
+fr) echo "Bonjour, $name !" ;;
+*) fail ;;
+esac

@@ -1,0 +1,5826 @@
+{
+  "format": "slipcatch table 1",
+  "method": "docs/method.md",
+  "j1_note": "J1 is judged by rule and not yet checked against human labels",
+  "rows": [
+    {
+      "tool": "awk",
+      "os": "darwin",
+      "arch": [
+        "arm64"
+      ],
+      "tool_version": [
+        "awk version 20200816"
+      ],
+      "date": [
+        "2026-12-19"
+      ],
+      "lab": [
+        "0.1.0-dev"
+      ],
+      "rules": [
+        "places v1",
+        "suggestions v1",
+        "s7 v1",
+        "j1 v1"
+      ],
+      "j1_rule": [
+        "j1 v1, suggestions v1, places v1"
+      ],
+      "cases": [
+        "awk-program-file"
+      ],
+      "sampling": [
+        "seed 1, max 20"
+      ],
+      "fingerprints": [
+        "sha256:92cd472a0fd0586fd4f534398b6c679b80d96147b4d41cbd3b6cb6ddd9db0a9e"
+      ],
+      "results": [
+        "results/darwin"
+      ],
+      "page": "docs/tools/awk.md",
+      "slips": 20,
+      "refused": 16,
+      "accepted": 4,
+      "could_not_tell": 0,
+      "headline": {
+        "fix_passes": {
+          "k": 0,
+          "n": 16,
+          "pct": 0,
+          "lo": 0,
+          "hi": 19.4
+        },
+        "on_stderr": {
+          "k": 16,
+          "n": 16,
+          "pct": 100,
+          "lo": 80.6,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 2,
+          "n": 15,
+          "pct": 13.3,
+          "lo": 3.7,
+          "hi": 37.9
+        },
+        "refused": {
+          "k": 16,
+          "n": 20,
+          "pct": 80,
+          "lo": 58.4,
+          "hi": 91.9
+        }
+      },
+      "j1": {
+        "k": 0,
+        "n": 16,
+        "pct": 0,
+        "lo": 0,
+        "hi": 19.4
+      },
+      "scores": {
+        "s1": {
+          "pass": 16,
+          "fail": 4,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 16,
+          "fail": 0,
+          "n-a": 4,
+          "?": 0
+        },
+        "s3": {
+          "pass": 13,
+          "fail": 2,
+          "n-a": 5,
+          "?": 0
+        },
+        "s4": {
+          "pass": 1,
+          "fail": 13,
+          "n-a": 6,
+          "?": 0
+        },
+        "s5": {
+          "pass": 0,
+          "fail": 16,
+          "n-a": 4,
+          "?": 0
+        },
+        "s6": {
+          "pass": 0,
+          "fail": 0,
+          "n-a": 20,
+          "?": 0
+        },
+        "s7": {
+          "pass": 20,
+          "fail": 0,
+          "n-a": 0,
+          "?": 0
+        },
+        "s8": {
+          "pass": 15,
+          "fail": 1,
+          "n-a": 4,
+          "?": 0
+        },
+        "j1": {
+          "pass": 0,
+          "fail": 16,
+          "n-a": 4,
+          "?": 0
+        }
+      },
+      "accepted_slips": [
+        {
+          "case": "awk-program-file",
+          "slip": "drop-separator@1:72",
+          "kind": "drop-separator",
+          "original": ",",
+          "slipped": "",
+          "place": "report.awk:1:72",
+          "argv": [
+            "awk",
+            "-F",
+            ",",
+            "-f",
+            "report.awk",
+            "sales.csv"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "awk-program-file",
+          "slip": "swap-tokens@12:22",
+          "kind": "swap-tokens",
+          "original": "%5d units",
+          "slipped": "units %5d",
+          "place": "report.awk:12:22",
+          "argv": [
+            "awk",
+            "-F",
+            ",",
+            "-f",
+            "report.awk",
+            "sales.csv"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "awk-program-file",
+          "slip": "swap-tokens@14:33",
+          "kind": "swap-tokens",
+          "original": "short lines\\n\",",
+          "slipped": "lines\\n\", short",
+          "place": "report.awk:14:33",
+          "argv": [
+            "awk",
+            "-F",
+            ",",
+            "-f",
+            "report.awk",
+            "sales.csv"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "awk-program-file",
+          "slip": "swap-tokens@1:3",
+          "kind": "swap-tokens",
+          "original": "Sum sales",
+          "slipped": "sales Sum",
+          "place": "report.awk:1:3",
+          "argv": [
+            "awk",
+            "-F",
+            ",",
+            "-f",
+            "report.awk",
+            "sales.csv"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        }
+      ],
+      "worst": [
+        {
+          "head": "awk: not enough args in printf(%-6s %5d units %9.2f\n)\n input record number 7, file sales.csv\n source line number 8\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S8",
+            "S5"
+          ],
+          "slips": [
+            "awk-program-file drop-separator@12:53"
+          ],
+          "kind": "drop-separator",
+          "original": ",",
+          "slipped": "",
+          "place": "report.awk:12:53",
+          "argv": [
+            "awk",
+            "-F",
+            ",",
+            "-f",
+            "report.awk",
+            "sales.csv"
+          ]
+        },
+        {
+          "head": "awk: non-terminated string %-6s %5d u... at source line 8 source file report.awk\n context is\n\tf(\"%-6s %5d units %9.2f\\n, r, units[r], total[r]) >>> \n <<<     }\nawk: syntax error at source line 9 sourc",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "awk-program-file drop-quote@12:39"
+          ],
+          "kind": "drop-quote",
+          "original": "\"",
+          "slipped": "",
+          "place": "report.awk:12:39",
+          "argv": [
+            "awk",
+            "-F",
+            ",",
+            "-f",
+            "report.awk",
+            "sales.csv"
+          ]
+        },
+        {
+          "head": "awk: syntax error at source line 3 source file report.awk\n context is\n\t    if (!($1 in first)) { first[$1] NR; >>>  = <<<  order[++n] = $1 }\nawk: illegal statement at source line 3 source file report.",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "awk-program-file swap-tokens@7:37"
+          ],
+          "kind": "swap-tokens",
+          "original": "= NR;",
+          "slipped": "NR; =",
+          "place": "report.awk:7:37",
+          "argv": [
+            "awk",
+            "-F",
+            ",",
+            "-f",
+            "report.awk",
+            "sales.csv"
+          ]
+        },
+        {
+          "head": "awk: syntax error at source line 3 source file report.awk\n context is\n\t    if (!($1 in first)) { first[$1] = NR order[++n] >>>  = <<<  $1 }\nawk: illegal statement at source line 3 source file report.a",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "awk-program-file drop-separator@7:41"
+          ],
+          "kind": "drop-separator",
+          "original": ";",
+          "slipped": "",
+          "place": "report.awk:7:41",
+          "argv": [
+            "awk",
+            "-F",
+            ",",
+            "-f",
+            "report.awk",
+            "sales.csv"
+          ]
+        },
+        {
+          "head": "awk: extra ) at source line 8 source file report.awk\n context is\n\tf\"%-6s %5d units %9.2f\\n\", r, units[r], >>>  total[r]) <<< \nawk: syntax error at source line 8 source file report.awk\nawk: illegal sta",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "awk-program-file drop-open@12:15"
+          ],
+          "kind": "drop-open",
+          "original": "(",
+          "slipped": "",
+          "place": "report.awk:12:15",
+          "argv": [
+            "awk",
+            "-F",
+            ",",
+            "-f",
+            "report.awk",
+            "sales.csv"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "bash",
+      "os": "darwin",
+      "arch": [
+        "arm64"
+      ],
+      "tool_version": [
+        "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)"
+      ],
+      "date": [
+        "2026-12-19"
+      ],
+      "lab": [
+        "0.1.0-dev"
+      ],
+      "rules": [
+        "places v1",
+        "suggestions v1",
+        "s7 v1",
+        "j1 v1"
+      ],
+      "j1_rule": [
+        "j1 v1, suggestions v1, places v1"
+      ],
+      "cases": [
+        "bash-syntax"
+      ],
+      "sampling": [
+        "seed 1, max 20"
+      ],
+      "fingerprints": [
+        "sha256:92cd472a0fd0586fd4f534398b6c679b80d96147b4d41cbd3b6cb6ddd9db0a9e"
+      ],
+      "results": [
+        "results/darwin"
+      ],
+      "page": "docs/tools/bash.md",
+      "slips": 20,
+      "refused": 6,
+      "accepted": 14,
+      "could_not_tell": 0,
+      "headline": {
+        "fix_passes": {
+          "k": 0,
+          "n": 6,
+          "pct": 0,
+          "lo": 0,
+          "hi": 39
+        },
+        "on_stderr": {
+          "k": 6,
+          "n": 6,
+          "pct": 100,
+          "lo": 61,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 4,
+          "n": 6,
+          "pct": 66.7,
+          "lo": 30,
+          "hi": 90.3
+        },
+        "refused": {
+          "k": 6,
+          "n": 20,
+          "pct": 30,
+          "lo": 14.5,
+          "hi": 51.9
+        }
+      },
+      "j1": {
+        "k": 2,
+        "n": 6,
+        "pct": 33.3,
+        "lo": 9.7,
+        "hi": 70
+      },
+      "scores": {
+        "s1": {
+          "pass": 6,
+          "fail": 14,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 6,
+          "fail": 0,
+          "n-a": 14,
+          "?": 0
+        },
+        "s3": {
+          "pass": 6,
+          "fail": 0,
+          "n-a": 14,
+          "?": 0
+        },
+        "s4": {
+          "pass": 2,
+          "fail": 4,
+          "n-a": 14,
+          "?": 0
+        },
+        "s5": {
+          "pass": 0,
+          "fail": 6,
+          "n-a": 14,
+          "?": 0
+        },
+        "s6": {
+          "pass": 0,
+          "fail": 0,
+          "n-a": 20,
+          "?": 0
+        },
+        "s7": {
+          "pass": 6,
+          "fail": 2,
+          "n-a": 12,
+          "?": 0
+        },
+        "s8": {
+          "pass": 6,
+          "fail": 0,
+          "n-a": 14,
+          "?": 0
+        },
+        "j1": {
+          "pass": 2,
+          "fail": 4,
+          "n-a": 14,
+          "?": 0
+        }
+      },
+      "accepted_slips": [
+        {
+          "case": "bash-syntax",
+          "slip": "drop-close@15:22",
+          "kind": "drop-close",
+          "original": "]",
+          "slipped": "",
+          "place": "deploy.sh:15:22",
+          "argv": [
+            "bash",
+            "-n",
+            "deploy.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "bash-syntax",
+          "slip": "drop-open@6:30",
+          "kind": "drop-open",
+          "original": "[",
+          "slipped": "",
+          "place": "deploy.sh:6:30",
+          "argv": [
+            "bash",
+            "-n",
+            "deploy.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "bash-syntax",
+          "slip": "drop-open@6:43",
+          "kind": "drop-open",
+          "original": "[",
+          "slipped": "",
+          "place": "deploy.sh:6:43",
+          "argv": [
+            "bash",
+            "-n",
+            "deploy.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "bash-syntax",
+          "slip": "drop-quote@5:30",
+          "kind": "drop-quote",
+          "original": "\"",
+          "slipped": "",
+          "place": "deploy.sh:5:30",
+          "argv": [
+            "bash",
+            "-n",
+            "deploy.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "bash-syntax",
+          "slip": "drop-quote@5:8",
+          "kind": "drop-quote",
+          "original": "\"",
+          "slipped": "",
+          "place": "deploy.sh:5:8",
+          "argv": [
+            "bash",
+            "-n",
+            "deploy.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "bash-syntax",
+          "slip": "drop-separator@17:62",
+          "kind": "drop-separator",
+          "original": ";",
+          "slipped": "",
+          "place": "deploy.sh:17:62",
+          "argv": [
+            "bash",
+            "-n",
+            "deploy.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "bash-syntax",
+          "slip": "swap-tokens@13:9",
+          "kind": "swap-tokens",
+          "original": "\"no build",
+          "slipped": "build \"no",
+          "place": "deploy.sh:13:9",
+          "argv": [
+            "bash",
+            "-n",
+            "deploy.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "bash-syntax",
+          "slip": "swap-tokens@17:13",
+          "kind": "swap-tokens",
+          "original": "\"deploy $build",
+          "slipped": "$build \"deploy",
+          "place": "deploy.sh:17:13",
+          "argv": [
+            "bash",
+            "-n",
+            "deploy.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "bash-syntax",
+          "slip": "swap-tokens@17:45",
+          "kind": "swap-tokens",
+          "original": "${ports[$host]}\" ;;",
+          "slipped": ";; ${ports[$host]}\"",
+          "place": "deploy.sh:17:45",
+          "argv": [
+            "bash",
+            "-n",
+            "deploy.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "bash-syntax",
+          "slip": "swap-tokens@2:19",
+          "kind": "swap-tokens",
+          "original": "each host.",
+          "slipped": "host. each",
+          "place": "deploy.sh:2:19",
+          "argv": [
+            "bash",
+            "-n",
+            "deploy.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "bash-syntax",
+          "slip": "swap-tokens@2:64",
+          "kind": "swap-tokens",
+          "original": "never run.",
+          "slipped": "run. never",
+          "place": "deploy.sh:2:64",
+          "argv": [
+            "bash",
+            "-n",
+            "deploy.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "bash-syntax",
+          "slip": "swap-tokens@3:1",
+          "kind": "swap-tokens",
+          "original": "set -euo",
+          "slipped": "-euo set",
+          "place": "deploy.sh:3:1",
+          "argv": [
+            "bash",
+            "-n",
+            "deploy.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "bash-syntax",
+          "slip": "swap-tokens@8:16",
+          "kind": "swap-tokens",
+          "original": "'%s %s\\n'",
+          "slipped": "%s\\n' '%s",
+          "place": "deploy.sh:8:16",
+          "argv": [
+            "bash",
+            "-n",
+            "deploy.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "bash-syntax",
+          "slip": "swap-tokens@8:9",
+          "kind": "swap-tokens",
+          "original": "printf '%s",
+          "slipped": "'%s printf",
+          "place": "deploy.sh:8:9",
+          "argv": [
+            "bash",
+            "-n",
+            "deploy.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        }
+      ],
+      "worst": [
+        {
+          "head": "deploy.sh: line 17: syntax error near unexpected token `)'\ndeploy.sh: line 17: `    *)  log \"deploy $build to $host on port ${ports[$host]}\" ;;'\n",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "bash-syntax swap-tokens@16:31"
+          ],
+          "kind": "swap-tokens",
+          "original": "$host\" ;;",
+          "slipped": ";; $host\"",
+          "place": "deploy.sh:16:31",
+          "argv": [
+            "bash",
+            "-n",
+            "deploy.sh"
+          ]
+        },
+        {
+          "head": "deploy.sh: line 8: syntax error near unexpected token `)'\ndeploy.sh: line 8: `log() { printf '%s %s\\n' +%H:%M:%S)\" \"$(date \"$*\"; }'\n",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "bash-syntax swap-tokens@8:26"
+          ],
+          "kind": "swap-tokens",
+          "original": "\"$(date +%H:%M:%S)\"",
+          "slipped": "+%H:%M:%S)\" \"$(date",
+          "place": "deploy.sh:8:26",
+          "argv": [
+            "bash",
+            "-n",
+            "deploy.sh"
+          ]
+        },
+        {
+          "head": "deploy.sh: line 12: syntax error near unexpected token `then'\ndeploy.sh: line 12: `  if [[ -z \"$build\" || ! -f \"$build\" ]] then'\n",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "bash-syntax drop-separator@12:40"
+          ],
+          "kind": "drop-separator",
+          "original": ";",
+          "slipped": "",
+          "place": "deploy.sh:12:40",
+          "argv": [
+            "bash",
+            "-n",
+            "deploy.sh"
+          ]
+        },
+        {
+          "head": "deploy.sh: line 22: unexpected EOF while looking for matching `\"'\ndeploy.sh: line 24: syntax error: unexpected end of file\n",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "bash-syntax drop-close@21:24",
+            "bash-syntax drop-quote@17:60",
+            "bash-syntax drop-quote@8:26"
+          ],
+          "kind": "drop-close",
+          "original": "}",
+          "slipped": "",
+          "place": "deploy.sh:21:24",
+          "argv": [
+            "bash",
+            "-n",
+            "deploy.sh"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "clang",
+      "os": "darwin",
+      "arch": [
+        "arm64"
+      ],
+      "tool_version": [
+        "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      ],
+      "date": [
+        "2026-12-19"
+      ],
+      "lab": [
+        "0.1.0-dev"
+      ],
+      "rules": [
+        "places v1",
+        "suggestions v1",
+        "s7 v1",
+        "j1 v1"
+      ],
+      "j1_rule": [
+        "j1 v1, suggestions v1, places v1"
+      ],
+      "cases": [
+        "clang-syntax-only"
+      ],
+      "sampling": [
+        "seed 1, max 20"
+      ],
+      "fingerprints": [
+        "sha256:92cd472a0fd0586fd4f534398b6c679b80d96147b4d41cbd3b6cb6ddd9db0a9e"
+      ],
+      "results": [
+        "results/darwin"
+      ],
+      "page": "docs/tools/clang.md",
+      "slips": 20,
+      "refused": 17,
+      "accepted": 3,
+      "could_not_tell": 0,
+      "headline": {
+        "fix_passes": {
+          "k": 3,
+          "n": 17,
+          "pct": 17.6,
+          "lo": 6.2,
+          "hi": 41
+        },
+        "on_stderr": {
+          "k": 17,
+          "n": 17,
+          "pct": 100,
+          "lo": 81.6,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 17,
+          "n": 17,
+          "pct": 100,
+          "lo": 81.6,
+          "hi": 100
+        },
+        "refused": {
+          "k": 17,
+          "n": 20,
+          "pct": 85,
+          "lo": 64,
+          "hi": 94.8
+        }
+      },
+      "j1": {
+        "k": 10,
+        "n": 17,
+        "pct": 58.8,
+        "lo": 36,
+        "hi": 78.4
+      },
+      "scores": {
+        "s1": {
+          "pass": 17,
+          "fail": 3,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 17,
+          "fail": 0,
+          "n-a": 3,
+          "?": 0
+        },
+        "s3": {
+          "pass": 17,
+          "fail": 0,
+          "n-a": 3,
+          "?": 0
+        },
+        "s4": {
+          "pass": 13,
+          "fail": 4,
+          "n-a": 3,
+          "?": 0
+        },
+        "s5": {
+          "pass": 3,
+          "fail": 14,
+          "n-a": 3,
+          "?": 0
+        },
+        "s6": {
+          "pass": 17,
+          "fail": 0,
+          "n-a": 3,
+          "?": 0
+        },
+        "s7": {
+          "pass": 17,
+          "fail": 0,
+          "n-a": 3,
+          "?": 0
+        },
+        "s8": {
+          "pass": 17,
+          "fail": 0,
+          "n-a": 3,
+          "?": 0
+        },
+        "j1": {
+          "pass": 10,
+          "fail": 7,
+          "n-a": 3,
+          "?": 0
+        }
+      },
+      "accepted_slips": [
+        {
+          "case": "clang-syntax-only",
+          "slip": "swap-tokens@1:22",
+          "kind": "swap-tokens",
+          "original": "a fixed",
+          "slipped": "fixed a",
+          "place": "stats.c:1:22",
+          "argv": [
+            "clang",
+            "-fsyntax-only",
+            "-std=c11",
+            "-Wall",
+            "stats.c"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "clang-syntax-only",
+          "slip": "swap-tokens@1:4",
+          "kind": "swap-tokens",
+          "original": "Mean and",
+          "slipped": "and Mean",
+          "place": "stats.c:1:4",
+          "argv": [
+            "clang",
+            "-fsyntax-only",
+            "-std=c11",
+            "-Wall",
+            "stats.c"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "clang-syntax-only",
+          "slip": "swap@3",
+          "kind": "swap",
+          "original": "-Wall stats.c",
+          "slipped": "stats.c -Wall",
+          "place": "argv[3]",
+          "argv": [
+            "clang",
+            "-fsyntax-only",
+            "-std=c11",
+            "stats.c",
+            "-Wall"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        }
+      ],
+      "worst": [
+        {
+          "head": "stats.c:24:5: error: must use 'struct' tag to refer to type 'stats'\n   24 |     stats struct s = summarise(sample, sizeof sample / sizeof sample[0]);\n      |     ^\n      |     struct \nstats.c:24:11: e",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "clang-syntax-only swap-tokens@24:5"
+          ],
+          "kind": "swap-tokens",
+          "original": "struct stats",
+          "slipped": "stats struct",
+          "place": "stats.c:24:5",
+          "argv": [
+            "clang",
+            "-fsyntax-only",
+            "-std=c11",
+            "-Wall",
+            "stats.c"
+          ]
+        },
+        {
+          "head": "stats.c:15:36: error: use of undeclared identifier 'xsi'; did you mean 'xs'?\n   15 |         if (xs[i] < s.min) s.min = xsi];\n      |                                    ^~~\n      |                    ",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "clang-syntax-only drop-open@15:38"
+          ],
+          "kind": "drop-open",
+          "original": "[",
+          "slipped": "",
+          "place": "stats.c:15:38",
+          "argv": [
+            "clang",
+            "-fsyntax-only",
+            "-std=c11",
+            "-Wall",
+            "stats.c"
+          ]
+        },
+        {
+          "head": "stats.c:1:81: error: unknown type name 'built'\n    1 | /* Mean and range of a fixed sample. Checked with clang -fsyntax-only; never */ built.\n      |                                                   ",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "clang-syntax-only swap-tokens@1:78"
+          ],
+          "kind": "swap-tokens",
+          "original": "built. */",
+          "slipped": "*/ built.",
+          "place": "stats.c:1:78",
+          "argv": [
+            "clang",
+            "-fsyntax-only",
+            "-std=c11",
+            "-Wall",
+            "stats.c"
+          ]
+        },
+        {
+          "head": "stats.c:22:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]\n   22 | main(void) int {\n      | ^\n      | int\nstats.c:22:11: error: expe",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "clang-syntax-only swap-tokens@22:1"
+          ],
+          "kind": "swap-tokens",
+          "original": "int main(void)",
+          "slipped": "main(void) int",
+          "place": "stats.c:22:1",
+          "argv": [
+            "clang",
+            "-fsyntax-only",
+            "-std=c11",
+            "-Wall",
+            "stats.c"
+          ]
+        },
+        {
+          "head": "stats.c:18:15: error: use of undeclared identifier 'doublesum'; did you mean 'double'?\n   18 |     s.mean = (doublesum / (double)n;\n      |               ^~~~~~~~~\n1 error generated.\n",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "clang-syntax-only drop-close@18:21"
+          ],
+          "kind": "drop-close",
+          "original": ")",
+          "slipped": "",
+          "place": "stats.c:18:21",
+          "argv": [
+            "clang",
+            "-fsyntax-only",
+            "-std=c11",
+            "-Wall",
+            "stats.c"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "curl",
+      "os": "darwin",
+      "arch": [
+        "arm64"
+      ],
+      "tool_version": [
+        "curl 8.7.1 (x86_64-apple-darwin26.0) libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.69.0"
+      ],
+      "date": [
+        "2026-12-19"
+      ],
+      "lab": [
+        "0.1.0-dev"
+      ],
+      "rules": [
+        "places v1",
+        "suggestions v1",
+        "s7 v1",
+        "j1 v1"
+      ],
+      "j1_rule": [
+        "j1 v1, suggestions v1, places v1"
+      ],
+      "cases": [
+        "curl-config",
+        "curl-file-url"
+      ],
+      "sampling": [
+        "seed 1, max 20"
+      ],
+      "fingerprints": [
+        "sha256:92cd472a0fd0586fd4f534398b6c679b80d96147b4d41cbd3b6cb6ddd9db0a9e"
+      ],
+      "results": [
+        "results/darwin"
+      ],
+      "page": "docs/tools/curl.md",
+      "slips": 40,
+      "refused": 25,
+      "accepted": 15,
+      "could_not_tell": 0,
+      "headline": {
+        "fix_passes": {
+          "k": 0,
+          "n": 25,
+          "pct": 0,
+          "lo": 0,
+          "hi": 13.3
+        },
+        "on_stderr": {
+          "k": 25,
+          "n": 25,
+          "pct": 100,
+          "lo": 86.7,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 18,
+          "n": 24,
+          "pct": 75,
+          "lo": 55.1,
+          "hi": 88
+        },
+        "refused": {
+          "k": 25,
+          "n": 40,
+          "pct": 62.5,
+          "lo": 47,
+          "hi": 75.8
+        }
+      },
+      "j1": {
+        "k": 0,
+        "n": 25,
+        "pct": 0,
+        "lo": 0,
+        "hi": 13.3
+      },
+      "scores": {
+        "s1": {
+          "pass": 25,
+          "fail": 15,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 25,
+          "fail": 0,
+          "n-a": 15,
+          "?": 0
+        },
+        "s3": {
+          "pass": 18,
+          "fail": 6,
+          "n-a": 16,
+          "?": 0
+        },
+        "s4": {
+          "pass": 1,
+          "fail": 4,
+          "n-a": 35,
+          "?": 0
+        },
+        "s5": {
+          "pass": 0,
+          "fail": 25,
+          "n-a": 15,
+          "?": 0
+        },
+        "s6": {
+          "pass": 0,
+          "fail": 0,
+          "n-a": 40,
+          "?": 0
+        },
+        "s7": {
+          "pass": 39,
+          "fail": 0,
+          "n-a": 1,
+          "?": 0
+        },
+        "s8": {
+          "pass": 18,
+          "fail": 7,
+          "n-a": 15,
+          "?": 0
+        },
+        "j1": {
+          "pass": 0,
+          "fail": 25,
+          "n-a": 15,
+          "?": 0
+        }
+      },
+      "accepted_slips": [
+        {
+          "case": "curl-config",
+          "slip": "drop-close@12:46",
+          "kind": "drop-close",
+          "original": ")",
+          "slipped": "",
+          "place": "request.cfg:12:46",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--config",
+            "request.cfg"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "curl-config",
+          "slip": "drop-open@12:32",
+          "kind": "drop-open",
+          "original": "(",
+          "slipped": "",
+          "place": "request.cfg:12:32",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--config",
+            "request.cfg"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "curl-config",
+          "slip": "drop-quote@10:35",
+          "kind": "drop-quote",
+          "original": "\"",
+          "slipped": "",
+          "place": "request.cfg:10:35",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--config",
+            "request.cfg"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "curl-config",
+          "slip": "drop-quote@12:14",
+          "kind": "drop-quote",
+          "original": "\"",
+          "slipped": "",
+          "place": "request.cfg:12:14",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--config",
+            "request.cfg"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "curl-config",
+          "slip": "drop-separator@11:27",
+          "kind": "drop-separator",
+          "original": ";",
+          "slipped": "",
+          "place": "request.cfg:11:27",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--config",
+            "request.cfg"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "curl-config",
+          "slip": "swap-tokens@10:10",
+          "kind": "swap-tokens",
+          "original": "\"Accept: application/json\"",
+          "slipped": "application/json\" \"Accept:",
+          "place": "request.cfg:10:10",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--config",
+            "request.cfg"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "curl-config",
+          "slip": "swap-tokens@10:8",
+          "kind": "swap-tokens",
+          "original": "= \"Accept:",
+          "slipped": "\"Accept: =",
+          "place": "request.cfg:10:8",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--config",
+            "request.cfg"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "curl-config",
+          "slip": "swap-tokens@11:20",
+          "kind": "swap-tokens",
+          "original": "nightly; source=cron\"",
+          "slipped": "source=cron\" nightly;",
+          "place": "request.cfg:11:20",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--config",
+            "request.cfg"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "curl-config",
+          "slip": "swap-tokens@11:8",
+          "kind": "swap-tokens",
+          "original": "= \"X-Check:",
+          "slipped": "\"X-Check: =",
+          "place": "request.cfg:11:8",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--config",
+            "request.cfg"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "curl-config",
+          "slip": "swap-tokens@12:14",
+          "kind": "swap-tokens",
+          "original": "\"health-check/1.2 (team,",
+          "slipped": "(team, \"health-check/1.2",
+          "place": "request.cfg:12:14",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--config",
+            "request.cfg"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "curl-config",
+          "slip": "swap-tokens@13:11",
+          "kind": "swap-tokens",
+          "original": "= \"%{response_code}",
+          "slipped": "\"%{response_code} =",
+          "place": "request.cfg:13:11",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--config",
+            "request.cfg"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "curl-config",
+          "slip": "swap-tokens@1:19",
+          "kind": "swap-tokens",
+          "original": "the nightly",
+          "slipped": "nightly the",
+          "place": "request.cfg:1:19",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--config",
+            "request.cfg"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "curl-config",
+          "slip": "swap-tokens@2:20",
+          "kind": "swap-tokens",
+          "original": "long option",
+          "slipped": "option long",
+          "place": "request.cfg:2:20",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--config",
+            "request.cfg"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "curl-config",
+          "slip": "swap-tokens@2:40",
+          "kind": "swap-tokens",
+          "original": "its dashes.",
+          "slipped": "dashes. its",
+          "place": "request.cfg:2:40",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--config",
+            "request.cfg"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "curl-file-url",
+          "slip": "swap@4",
+          "kind": "swap",
+          "original": "--silent --show-error",
+          "slipped": "--show-error --silent",
+          "place": "argv[4]",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--fail",
+            "--show-error",
+            "--silent",
+            "--max-time",
+            "5",
+            "--output",
+            "page.txt",
+            "file://$ROOT/work/page.html"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        }
+      ],
+      "worst": [
+        {
+          "head": "curl: option --config: error encountered when reading a file\ncurl: try 'curl --help' or 'curl --manual' for more information\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S8",
+            "S5"
+          ],
+          "slips": [
+            "curl-config swap-tokens@10:1",
+            "curl-config swap-tokens@11:1",
+            "curl-config swap-tokens@13:1"
+          ],
+          "kind": "swap-tokens",
+          "original": "header =",
+          "slipped": "= header",
+          "place": "request.cfg:10:1",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--config",
+            "request.cfg"
+          ]
+        },
+        {
+          "head": "curl: (2) no URL specified\ncurl: try 'curl --help' or 'curl --manual' for more information\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S8",
+            "S5"
+          ],
+          "slips": [
+            "curl-file-url missing-operand@10"
+          ],
+          "kind": "missing-operand",
+          "original": "file://$ROOT/work/page.html",
+          "slipped": "",
+          "place": "argv[10]",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--fail",
+            "--silent",
+            "--show-error",
+            "--max-time",
+            "5",
+            "--output",
+            "page.txt"
+          ]
+        },
+        {
+          "head": "curl: (37) Couldn't open file /dev/null\"\n000 0\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S8",
+            "S5"
+          ],
+          "slips": [
+            "curl-config drop-quote@3:7"
+          ],
+          "kind": "drop-quote",
+          "original": "\"",
+          "slipped": "",
+          "place": "request.cfg:3:7",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--config",
+            "request.cfg"
+          ]
+        },
+        {
+          "head": "curl: (1) Protocol \"http\" disabled\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S8",
+            "S5"
+          ],
+          "slips": [
+            "curl-file-url swap@8",
+            "curl-file-url swap@9"
+          ],
+          "kind": "swap",
+          "original": "--output page.txt",
+          "slipped": "page.txt --output",
+          "place": "argv[8]",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--fail",
+            "--silent",
+            "--show-error",
+            "--max-time",
+            "5",
+            "page.txt",
+            "--output",
+            "file://$ROOT/work/page.html"
+          ]
+        },
+        {
+          "head": "Warning: request.cfg:3: warning: '' uses unquoted whitespace\nWarning: This may cause side-effects. Consider using double quotes?\ncurl: request.cfg:3: '' is unknown\ncurl: cannot read config from 'reque",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "curl-config swap-tokens@3:1"
+          ],
+          "kind": "swap-tokens",
+          "original": "url =",
+          "slipped": "= url",
+          "place": "request.cfg:3:1",
+          "argv": [
+            "curl",
+            "--proto",
+            "=file",
+            "--config",
+            "request.cfg"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "dash",
+      "os": "darwin",
+      "arch": [
+        "arm64"
+      ],
+      "tool_version": [
+        "dash"
+      ],
+      "date": [
+        "2026-12-19"
+      ],
+      "lab": [
+        "0.1.0-dev"
+      ],
+      "rules": [
+        "places v1",
+        "suggestions v1",
+        "s7 v1",
+        "j1 v1"
+      ],
+      "j1_rule": [
+        "j1 v1, suggestions v1, places v1"
+      ],
+      "cases": [
+        "dash-syntax"
+      ],
+      "sampling": [
+        "seed 1, max 20"
+      ],
+      "fingerprints": [
+        "sha256:92cd472a0fd0586fd4f534398b6c679b80d96147b4d41cbd3b6cb6ddd9db0a9e"
+      ],
+      "results": [
+        "results/darwin"
+      ],
+      "page": "docs/tools/dash.md",
+      "slips": 20,
+      "refused": 10,
+      "accepted": 10,
+      "could_not_tell": 0,
+      "headline": {
+        "fix_passes": {
+          "k": 0,
+          "n": 10,
+          "pct": 0,
+          "lo": 0,
+          "hi": 27.8
+        },
+        "on_stderr": {
+          "k": 10,
+          "n": 10,
+          "pct": 100,
+          "lo": 72.2,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 0,
+          "n": 10,
+          "pct": 0,
+          "lo": 0,
+          "hi": 27.8
+        },
+        "refused": {
+          "k": 10,
+          "n": 20,
+          "pct": 50,
+          "lo": 29.9,
+          "hi": 70.1
+        }
+      },
+      "j1": {
+        "k": 2,
+        "n": 10,
+        "pct": 20,
+        "lo": 5.7,
+        "hi": 51
+      },
+      "scores": {
+        "s1": {
+          "pass": 10,
+          "fail": 10,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 10,
+          "fail": 0,
+          "n-a": 10,
+          "?": 0
+        },
+        "s3": {
+          "pass": 10,
+          "fail": 0,
+          "n-a": 10,
+          "?": 0
+        },
+        "s4": {
+          "pass": 0,
+          "fail": 10,
+          "n-a": 10,
+          "?": 0
+        },
+        "s5": {
+          "pass": 0,
+          "fail": 10,
+          "n-a": 10,
+          "?": 0
+        },
+        "s6": {
+          "pass": 0,
+          "fail": 0,
+          "n-a": 20,
+          "?": 0
+        },
+        "s7": {
+          "pass": 10,
+          "fail": 0,
+          "n-a": 10,
+          "?": 0
+        },
+        "s8": {
+          "pass": 10,
+          "fail": 0,
+          "n-a": 10,
+          "?": 0
+        },
+        "j1": {
+          "pass": 2,
+          "fail": 8,
+          "n-a": 10,
+          "?": 0
+        }
+      },
+      "accepted_slips": [
+        {
+          "case": "dash-syntax",
+          "slip": "drop-quote@12:34",
+          "kind": "drop-quote",
+          "original": "'",
+          "slipped": "",
+          "place": "install.sh:12:34",
+          "argv": [
+            "dash",
+            "-n",
+            "install.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "dash-syntax",
+          "slip": "swap-tokens@10:1",
+          "kind": "swap-tokens",
+          "original": "check_prefix() {",
+          "slipped": "{ check_prefix()",
+          "place": "install.sh:10:1",
+          "argv": [
+            "dash",
+            "-n",
+            "install.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "dash-syntax",
+          "slip": "swap-tokens@11:28",
+          "kind": "swap-tokens",
+          "original": "! -d",
+          "slipped": "-d !",
+          "place": "install.sh:11:28",
+          "argv": [
+            "dash",
+            "-n",
+            "install.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "dash-syntax",
+          "slip": "swap-tokens@11:6",
+          "kind": "swap-tokens",
+          "original": "[ -z",
+          "slipped": "-z [",
+          "place": "install.sh:11:6",
+          "argv": [
+            "dash",
+            "-n",
+            "install.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "dash-syntax",
+          "slip": "swap-tokens@12:5",
+          "kind": "swap-tokens",
+          "original": "say \"no",
+          "slipped": "\"no say",
+          "place": "install.sh:12:5",
+          "argv": [
+            "dash",
+            "-n",
+            "install.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "dash-syntax",
+          "slip": "swap-tokens@16:17",
+          "kind": "swap-tokens",
+          "original": "exit 1",
+          "slipped": "1 exit",
+          "place": "install.sh:16:17",
+          "argv": [
+            "dash",
+            "-n",
+            "install.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "dash-syntax",
+          "slip": "swap-tokens@2:1",
+          "kind": "swap-tokens",
+          "original": "# Install",
+          "slipped": "Install #",
+          "place": "install.sh:2:1",
+          "argv": [
+            "dash",
+            "-n",
+            "install.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "dash-syntax",
+          "slip": "swap-tokens@2:11",
+          "kind": "swap-tokens",
+          "original": "the config",
+          "slipped": "config the",
+          "place": "install.sh:2:11",
+          "argv": [
+            "dash",
+            "-n",
+            "install.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "dash-syntax",
+          "slip": "swap-tokens@3:1",
+          "kind": "swap-tokens",
+          "original": "set -eu",
+          "slipped": "-eu set",
+          "place": "install.sh:3:1",
+          "argv": [
+            "dash",
+            "-n",
+            "install.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "dash-syntax",
+          "slip": "swap-tokens@8:9",
+          "kind": "swap-tokens",
+          "original": "printf '%s\\n'",
+          "slipped": "'%s\\n' printf",
+          "place": "install.sh:8:9",
+          "argv": [
+            "dash",
+            "-n",
+            "install.sh"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        }
+      ],
+      "worst": [
+        {
+          "head": "install.sh: 25: Syntax error: end of file unexpected (expecting \"}\")\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "dash-syntax swap-tokens@8:33",
+            "dash-syntax drop-close@14:1"
+          ],
+          "kind": "swap-tokens",
+          "original": "$*\"; }",
+          "slipped": "} $*\";",
+          "place": "install.sh:8:33",
+          "argv": [
+            "dash",
+            "-n",
+            "install.sh"
+          ]
+        },
+        {
+          "head": "install.sh: 18: Syntax error: \"case\" unexpected (expecting \"do\")\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "dash-syntax swap-tokens@17:10"
+          ],
+          "kind": "swap-tokens",
+          "original": "$files; do",
+          "slipped": "do $files;",
+          "place": "install.sh:17:10",
+          "argv": [
+            "dash",
+            "-n",
+            "install.sh"
+          ]
+        },
+        {
+          "head": "install.sh: 24: Syntax error: \"(\" unexpected (expecting \";;\")\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "dash-syntax drop-quote@20:20"
+          ],
+          "kind": "drop-quote",
+          "original": "\"",
+          "slipped": "",
+          "place": "install.sh:20:20",
+          "argv": [
+            "dash",
+            "-n",
+            "install.sh"
+          ]
+        },
+        {
+          "head": "install.sh: 25: Syntax error: Unterminated quoted string\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "dash-syntax drop-quote@23:21"
+          ],
+          "kind": "drop-quote",
+          "original": "'",
+          "slipped": "",
+          "place": "install.sh:23:21",
+          "argv": [
+            "dash",
+            "-n",
+            "install.sh"
+          ]
+        },
+        {
+          "head": "install.sh: 10: Syntax error: \")\" unexpected\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "dash-syntax drop-open@10:13"
+          ],
+          "kind": "drop-open",
+          "original": "(",
+          "slipped": "",
+          "place": "install.sh:10:13",
+          "argv": [
+            "dash",
+            "-n",
+            "install.sh"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "git",
+      "os": "darwin",
+      "arch": [
+        "arm64"
+      ],
+      "tool_version": [
+        "git version 2.54.0 (Apple Git-157)"
+      ],
+      "date": [
+        "2026-12-19"
+      ],
+      "lab": [
+        "0.1.0-dev"
+      ],
+      "rules": [
+        "places v1",
+        "suggestions v1",
+        "s7 v1",
+        "j1 v1"
+      ],
+      "j1_rule": [
+        "j1 v1, suggestions v1, places v1"
+      ],
+      "cases": [
+        "git-apply-stat",
+        "git-config-list",
+        "git-diff-stat",
+        "git-grep-no-index"
+      ],
+      "sampling": [
+        "seed 1, max 20"
+      ],
+      "fingerprints": [
+        "sha256:92cd472a0fd0586fd4f534398b6c679b80d96147b4d41cbd3b6cb6ddd9db0a9e"
+      ],
+      "results": [
+        "results/darwin"
+      ],
+      "page": "docs/tools/git.md",
+      "slips": 62,
+      "refused": 47,
+      "accepted": 15,
+      "could_not_tell": 0,
+      "headline": {
+        "fix_passes": {
+          "k": 9,
+          "n": 47,
+          "pct": 19.1,
+          "lo": 10.4,
+          "hi": 32.5
+        },
+        "on_stderr": {
+          "k": 47,
+          "n": 47,
+          "pct": 100,
+          "lo": 92.4,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 40,
+          "n": 45,
+          "pct": 88.9,
+          "lo": 76.5,
+          "hi": 95.2
+        },
+        "refused": {
+          "k": 47,
+          "n": 62,
+          "pct": 75.8,
+          "lo": 63.8,
+          "hi": 84.8
+        }
+      },
+      "j1": {
+        "k": 12,
+        "n": 47,
+        "pct": 25.5,
+        "lo": 15.3,
+        "hi": 39.5
+      },
+      "scores": {
+        "s1": {
+          "pass": 47,
+          "fail": 15,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 47,
+          "fail": 0,
+          "n-a": 15,
+          "?": 0
+        },
+        "s3": {
+          "pass": 43,
+          "fail": 2,
+          "n-a": 17,
+          "?": 0
+        },
+        "s4": {
+          "pass": 13,
+          "fail": 4,
+          "n-a": 45,
+          "?": 0
+        },
+        "s5": {
+          "pass": 9,
+          "fail": 38,
+          "n-a": 15,
+          "?": 0
+        },
+        "s6": {
+          "pass": 0,
+          "fail": 0,
+          "n-a": 62,
+          "?": 0
+        },
+        "s7": {
+          "pass": 62,
+          "fail": 0,
+          "n-a": 0,
+          "?": 0
+        },
+        "s8": {
+          "pass": 43,
+          "fail": 4,
+          "n-a": 15,
+          "?": 0
+        },
+        "j1": {
+          "pass": 12,
+          "fail": 35,
+          "n-a": 15,
+          "?": 0
+        }
+      },
+      "accepted_slips": [
+        {
+          "case": "git-apply-stat",
+          "slip": "swap-tokens@1:1",
+          "kind": "swap-tokens",
+          "original": "diff --git",
+          "slipped": "--git diff",
+          "place": "change.diff:1:1",
+          "argv": [
+            "git",
+            "apply",
+            "--stat",
+            "change.diff"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "git-apply-stat",
+          "slip": "swap-tokens@1:12",
+          "kind": "swap-tokens",
+          "original": "a/fruit.txt b/fruit.txt",
+          "slipped": "b/fruit.txt a/fruit.txt",
+          "place": "change.diff:1:12",
+          "argv": [
+            "git",
+            "apply",
+            "--stat",
+            "change.diff"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "git-apply-stat",
+          "slip": "swap-tokens@1:6",
+          "kind": "swap-tokens",
+          "original": "--git a/fruit.txt",
+          "slipped": "a/fruit.txt --git",
+          "place": "change.diff:1:6",
+          "argv": [
+            "git",
+            "apply",
+            "--stat",
+            "change.diff"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "git-apply-stat",
+          "slip": "swap-tokens@2:1",
+          "kind": "swap-tokens",
+          "original": "index 3b5c4e1..8d2f0a7",
+          "slipped": "3b5c4e1..8d2f0a7 index",
+          "place": "change.diff:2:1",
+          "argv": [
+            "git",
+            "apply",
+            "--stat",
+            "change.diff"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "git-apply-stat",
+          "slip": "swap-tokens@2:7",
+          "kind": "swap-tokens",
+          "original": "3b5c4e1..8d2f0a7 100644",
+          "slipped": "100644 3b5c4e1..8d2f0a7",
+          "place": "change.diff:2:7",
+          "argv": [
+            "git",
+            "apply",
+            "--stat",
+            "change.diff"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "git-apply-stat",
+          "slip": "swap-tokens@5:1",
+          "kind": "swap-tokens",
+          "original": "@@ -1,3",
+          "slipped": "-1,3 @@",
+          "place": "change.diff:5:1",
+          "argv": [
+            "git",
+            "apply",
+            "--stat",
+            "change.diff"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "git-apply-stat",
+          "slip": "swap-tokens@5:4",
+          "kind": "swap-tokens",
+          "original": "-1,3 +1,3",
+          "slipped": "+1,3 -1,3",
+          "place": "change.diff:5:4",
+          "argv": [
+            "git",
+            "apply",
+            "--stat",
+            "change.diff"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "git-apply-stat",
+          "slip": "swap@2",
+          "kind": "swap",
+          "original": "--stat change.diff",
+          "slipped": "change.diff --stat",
+          "place": "argv[2]",
+          "argv": [
+            "git",
+            "apply",
+            "change.diff",
+            "--stat"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "git-config-list",
+          "slip": "swap-tokens@11:12",
+          "kind": "swap-tokens",
+          "original": "--oneline --graph",
+          "slipped": "--graph --oneline",
+          "place": "settings.cfg:11:12",
+          "argv": [
+            "git",
+            "config",
+            "--file",
+            "settings.cfg",
+            "--list"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "git-config-list",
+          "slip": "swap-tokens@11:7",
+          "kind": "swap-tokens",
+          "original": "\"log --oneline",
+          "slipped": "--oneline \"log",
+          "place": "settings.cfg:11:7",
+          "argv": [
+            "git",
+            "config",
+            "--file",
+            "settings.cfg",
+            "--list"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "git-config-list",
+          "slip": "swap-tokens@1:10",
+          "kind": "swap-tokens",
+          "original": "settings for",
+          "slipped": "for settings",
+          "place": "settings.cfg:1:10",
+          "argv": [
+            "git",
+            "config",
+            "--file",
+            "settings.cfg",
+            "--list"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "git-config-list",
+          "slip": "swap-tokens@1:33",
+          "kind": "swap-tokens",
+          "original": "copy into",
+          "slipped": "into copy",
+          "place": "settings.cfg:1:33",
+          "argv": [
+            "git",
+            "config",
+            "--file",
+            "settings.cfg",
+            "--list"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "git-diff-stat",
+          "slip": "swap@3",
+          "kind": "swap",
+          "original": "--stat a.txt",
+          "slipped": "a.txt --stat",
+          "place": "argv[3]",
+          "argv": [
+            "git",
+            "diff",
+            "--no-index",
+            "a.txt",
+            "--stat",
+            "b.txt"
+          ],
+          "exit": 1,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "git-diff-stat",
+          "slip": "swap@4",
+          "kind": "swap",
+          "original": "a.txt b.txt",
+          "slipped": "b.txt a.txt",
+          "place": "argv[4]",
+          "argv": [
+            "git",
+            "diff",
+            "--no-index",
+            "--stat",
+            "b.txt",
+            "a.txt"
+          ],
+          "exit": 1,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "git-grep-no-index",
+          "slip": "missing-operand@7",
+          "kind": "missing-operand",
+          "original": "notes.md",
+          "slipped": "",
+          "place": "argv[7]",
+          "argv": [
+            "git",
+            "grep",
+            "--no-index",
+            "--line-number",
+            "-e",
+            "TODO",
+            "--"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        }
+      ],
+      "worst": [
+        {
+          "head": "usage: git diff --no-index [<options>] <path> <path> [<pathspec>...]\n\nDiff output format options\n    -p, --patch           generate patch\n    -s, --no-patch        suppress diff output\n    -u         ",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S8",
+            "S5"
+          ],
+          "slips": [
+            "git-diff-stat missing-operand@5"
+          ],
+          "kind": "missing-operand",
+          "original": "b.txt",
+          "slipped": "",
+          "place": "argv[5]",
+          "argv": [
+            "git",
+            "diff",
+            "--no-index",
+            "--stat",
+            "a.txt"
+          ]
+        },
+        {
+          "head": "error: No valid patches in input (allow with \"--allow-empty\")\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S8",
+            "S5"
+          ],
+          "slips": [
+            "git-apply-stat missing-operand@3"
+          ],
+          "kind": "missing-operand",
+          "original": "change.diff",
+          "slipped": "",
+          "place": "argv[3]",
+          "argv": [
+            "git",
+            "apply",
+            "--stat"
+          ]
+        },
+        {
+          "head": "fatal: --no-index or --untracked cannot be used with revs\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S8",
+            "S5"
+          ],
+          "slips": [
+            "git-grep-no-index swap@3",
+            "git-grep-no-index swap@4"
+          ],
+          "kind": "swap",
+          "original": "--line-number -e",
+          "slipped": "-e --line-number",
+          "place": "argv[3]",
+          "argv": [
+            "git",
+            "grep",
+            "--no-index",
+            "-e",
+            "--line-number",
+            "TODO",
+            "--",
+            "notes.md"
+          ]
+        },
+        {
+          "head": "error: patch fragment without header at change.diff:5: @@ -1,3 +1,3 @@\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "git-apply-stat swap-tokens@3:1"
+          ],
+          "kind": "swap-tokens",
+          "original": "--- a/fruit.txt",
+          "slipped": "a/fruit.txt ---",
+          "place": "change.diff:3:1",
+          "argv": [
+            "git",
+            "apply",
+            "--stat",
+            "change.diff"
+          ]
+        },
+        {
+          "head": "error: corrupt patch at change.diff:10\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "git-apply-stat drop-separator@5:11",
+            "git-apply-stat drop-separator@5:6"
+          ],
+          "kind": "drop-separator",
+          "original": ",",
+          "slipped": "",
+          "place": "change.diff:5:11",
+          "argv": [
+            "git",
+            "apply",
+            "--stat",
+            "change.diff"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "go",
+      "os": "darwin",
+      "arch": [
+        "arm64"
+      ],
+      "tool_version": [
+        "go version go1.27.0 darwin/arm64"
+      ],
+      "date": [
+        "2026-12-19"
+      ],
+      "lab": [
+        "0.1.0-dev"
+      ],
+      "rules": [
+        "places v1",
+        "suggestions v1",
+        "s7 v1",
+        "j1 v1"
+      ],
+      "j1_rule": [
+        "j1 v1, suggestions v1, places v1"
+      ],
+      "cases": [
+        "go-list",
+        "go-vet"
+      ],
+      "sampling": [
+        "seed 1, max 20"
+      ],
+      "fingerprints": [
+        "sha256:92cd472a0fd0586fd4f534398b6c679b80d96147b4d41cbd3b6cb6ddd9db0a9e"
+      ],
+      "results": [
+        "results/darwin"
+      ],
+      "page": "docs/tools/go.md",
+      "slips": 27,
+      "refused": 24,
+      "accepted": 3,
+      "could_not_tell": 0,
+      "headline": {
+        "fix_passes": {
+          "k": 5,
+          "n": 24,
+          "pct": 20.8,
+          "lo": 9.2,
+          "hi": 40.5
+        },
+        "on_stderr": {
+          "k": 24,
+          "n": 24,
+          "pct": 100,
+          "lo": 86.2,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 23,
+          "n": 24,
+          "pct": 95.8,
+          "lo": 79.8,
+          "hi": 99.3
+        },
+        "refused": {
+          "k": 24,
+          "n": 27,
+          "pct": 88.9,
+          "lo": 71.9,
+          "hi": 96.1
+        }
+      },
+      "j1": {
+        "k": 13,
+        "n": 24,
+        "pct": 54.2,
+        "lo": 35.1,
+        "hi": 72.1
+      },
+      "scores": {
+        "s1": {
+          "pass": 24,
+          "fail": 3,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 24,
+          "fail": 0,
+          "n-a": 3,
+          "?": 0
+        },
+        "s3": {
+          "pass": 23,
+          "fail": 1,
+          "n-a": 3,
+          "?": 0
+        },
+        "s4": {
+          "pass": 10,
+          "fail": 8,
+          "n-a": 9,
+          "?": 0
+        },
+        "s5": {
+          "pass": 5,
+          "fail": 19,
+          "n-a": 3,
+          "?": 0
+        },
+        "s6": {
+          "pass": 0,
+          "fail": 0,
+          "n-a": 27,
+          "?": 0
+        },
+        "s7": {
+          "pass": 25,
+          "fail": 0,
+          "n-a": 2,
+          "?": 0
+        },
+        "s8": {
+          "pass": 24,
+          "fail": 0,
+          "n-a": 3,
+          "?": 0
+        },
+        "j1": {
+          "pass": 13,
+          "fail": 11,
+          "n-a": 3,
+          "?": 0
+        }
+      },
+      "accepted_slips": [
+        {
+          "case": "go-list",
+          "slip": "missing-operand@4",
+          "kind": "missing-operand",
+          "original": ".",
+          "slipped": "",
+          "place": "argv[4]",
+          "argv": [
+            "go",
+            "list",
+            "-f",
+            "{{.ImportPath}} {{len .GoFiles}}"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "go-vet",
+          "slip": "swap-tokens@1:29",
+          "kind": "swap-tokens",
+          "original": "geometry helpers.",
+          "slipped": "helpers. geometry",
+          "place": "shapes.go:1:29",
+          "argv": [
+            "go",
+            "vet",
+            "."
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "go-vet",
+          "slip": "swap-tokens@1:4",
+          "kind": "swap-tokens",
+          "original": "Package shapes",
+          "slipped": "shapes Package",
+          "place": "shapes.go:1:4",
+          "argv": [
+            "go",
+            "vet",
+            "."
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        }
+      ],
+      "worst": [
+        {
+          "head": "flag provided but not defined: -f\nGo is a tool for managing Go source code.\n\nUsage:\n\n\tgo <command> [arguments]\n\nThe commands are:\n\n\tbug         start a bug report\n\tbuild       compile packages and dep",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "go-list swap@1"
+          ],
+          "kind": "swap",
+          "original": "list -f",
+          "slipped": "-f list",
+          "place": "argv[1]",
+          "argv": [
+            "go",
+            "-f",
+            "list",
+            "{{.ImportPath}} {{len .GoFiles}}",
+            "."
+          ]
+        },
+        {
+          "head": "# example.com/shapes\nvet: ./shapes.go:23:27: mixture of field:value and value elements in struct literal\n",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "go-vet swap-tokens@23:27"
+          ],
+          "kind": "swap-tokens",
+          "original": "0}, Max:",
+          "slipped": "Max: 0},",
+          "place": "shapes.go:23:27",
+          "argv": [
+            "go",
+            "vet",
+            "."
+          ]
+        },
+        {
+          "head": "# example.com/shapes\nvet: ./shapes.go:4:1: expected declaration, found Point (and 1 more errors)\n",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "go-vet swap-tokens@4:1"
+          ],
+          "kind": "swap-tokens",
+          "original": "type Point",
+          "slipped": "Point type",
+          "place": "shapes.go:4:1",
+          "argv": [
+            "go",
+            "vet",
+            "."
+          ]
+        },
+        {
+          "head": "# example.com/shapes\nvet: ./shapes.go:17:47: expected operand, found '{' (and 3 more errors)\n",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "go-vet swap-tokens@17:37"
+          ],
+          "kind": "swap-tokens",
+          "original": "{r.Max.X, r.Min.Y},",
+          "slipped": "r.Min.Y}, {r.Max.X,",
+          "place": "shapes.go:17:37",
+          "argv": [
+            "go",
+            "vet",
+            "."
+          ]
+        },
+        {
+          "head": "# example.com/shapes\nvet: ./shapes.go:21:20: missing type in composite literal\n",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "go-vet swap-tokens@21:11"
+          ],
+          "kind": "swap-tokens",
+          "original": "{Max: Point{1,",
+          "slipped": "Point{1, {Max:",
+          "place": "shapes.go:21:11",
+          "argv": [
+            "go",
+            "vet",
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "gofmt",
+      "os": "darwin",
+      "arch": [
+        "arm64"
+      ],
+      "tool_version": [
+        "go version go1.27.0 darwin/arm64"
+      ],
+      "date": [
+        "2026-12-19"
+      ],
+      "lab": [
+        "0.1.0-dev"
+      ],
+      "rules": [
+        "places v1",
+        "suggestions v1",
+        "s7 v1",
+        "j1 v1"
+      ],
+      "j1_rule": [
+        "j1 v1, suggestions v1, places v1"
+      ],
+      "cases": [
+        "gofmt-list"
+      ],
+      "sampling": [
+        "seed 1, max 20"
+      ],
+      "fingerprints": [
+        "sha256:92cd472a0fd0586fd4f534398b6c679b80d96147b4d41cbd3b6cb6ddd9db0a9e"
+      ],
+      "results": [
+        "results/darwin"
+      ],
+      "page": "docs/tools/gofmt.md",
+      "slips": 20,
+      "refused": 16,
+      "accepted": 4,
+      "could_not_tell": 0,
+      "headline": {
+        "fix_passes": {
+          "k": 1,
+          "n": 16,
+          "pct": 6.3,
+          "lo": 1.1,
+          "hi": 28.3
+        },
+        "on_stderr": {
+          "k": 16,
+          "n": 16,
+          "pct": 100,
+          "lo": 80.6,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 15,
+          "n": 16,
+          "pct": 93.8,
+          "lo": 71.7,
+          "hi": 98.9
+        },
+        "refused": {
+          "k": 16,
+          "n": 20,
+          "pct": 80,
+          "lo": 58.4,
+          "hi": 91.9
+        }
+      },
+      "j1": {
+        "k": 16,
+        "n": 16,
+        "pct": 100,
+        "lo": 80.6,
+        "hi": 100
+      },
+      "scores": {
+        "s1": {
+          "pass": 16,
+          "fail": 4,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 16,
+          "fail": 0,
+          "n-a": 4,
+          "?": 0
+        },
+        "s3": {
+          "pass": 16,
+          "fail": 0,
+          "n-a": 4,
+          "?": 0
+        },
+        "s4": {
+          "pass": 6,
+          "fail": 10,
+          "n-a": 4,
+          "?": 0
+        },
+        "s5": {
+          "pass": 1,
+          "fail": 15,
+          "n-a": 4,
+          "?": 0
+        },
+        "s6": {
+          "pass": 0,
+          "fail": 0,
+          "n-a": 20,
+          "?": 0
+        },
+        "s7": {
+          "pass": 18,
+          "fail": 0,
+          "n-a": 2,
+          "?": 0
+        },
+        "s8": {
+          "pass": 16,
+          "fail": 0,
+          "n-a": 4,
+          "?": 0
+        },
+        "j1": {
+          "pass": 16,
+          "fail": 0,
+          "n-a": 4,
+          "?": 0
+        }
+      },
+      "accepted_slips": [
+        {
+          "case": "gofmt-list",
+          "slip": "drop-separator@26:30",
+          "kind": "drop-separator",
+          "original": ",",
+          "slipped": "",
+          "place": "shapes.go:26:30",
+          "argv": [
+            "gofmt",
+            "-l",
+            "-e",
+            "shapes.go"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "gofmt-list",
+          "slip": "swap-tokens@16:22",
+          "kind": "swap-tokens",
+          "original": "[]Point {",
+          "slipped": "{ []Point",
+          "place": "shapes.go:16:22",
+          "argv": [
+            "gofmt",
+            "-l",
+            "-e",
+            "shapes.go"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "gofmt-list",
+          "slip": "swap-tokens@1:88",
+          "kind": "swap-tokens",
+          "original": "at once.",
+          "slipped": "once. at",
+          "place": "shapes.go:1:88",
+          "argv": [
+            "gofmt",
+            "-l",
+            "-e",
+            "shapes.go"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "gofmt-list",
+          "slip": "swap-tokens@22:17",
+          "kind": "swap-tokens",
+          "original": "Point{4, 1}},",
+          "slipped": "1}}, Point{4,",
+          "place": "shapes.go:22:17",
+          "argv": [
+            "gofmt",
+            "-l",
+            "-e",
+            "shapes.go"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        }
+      ],
+      "worst": [
+        {
+          "head": "shapes.go:8:1: expected '}', found 'type'\nshapes.go:8:6: expected ';', found Rect\nshapes.go:13:2: expected declaration, found 'return'\n",
+          "fails": [
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "gofmt-list drop-close@6:1"
+          ],
+          "kind": "drop-close",
+          "original": "}",
+          "slipped": "",
+          "place": "shapes.go:6:1",
+          "argv": [
+            "gofmt",
+            "-l",
+            "-e",
+            "shapes.go"
+          ]
+        },
+        {
+          "head": "shapes.go:17:56: missing ',' in composite literal\nshapes.go:17:76: expected operand, found '{'\nshapes.go:20:1: expected ';', found 'var'\nshapes.go:26:6: expected '(', found Named\nshapes.go:26:17: expe",
+          "fails": [
+            "S5"
+          ],
+          "slips": [
+            "gofmt-list drop-separator@17:55"
+          ],
+          "kind": "drop-separator",
+          "original": ",",
+          "slipped": "",
+          "place": "shapes.go:17:55",
+          "argv": [
+            "gofmt",
+            "-l",
+            "-e",
+            "shapes.go"
+          ]
+        },
+        {
+          "head": "shapes.go:17:36: expected operand, found '{'\nshapes.go:20:1: expected ';', found 'var'\nshapes.go:26:6: expected '(', found Named\nshapes.go:26:17: expected ')', found string\nshapes.go:29:3: expected ';",
+          "fails": [
+            "S5"
+          ],
+          "slips": [
+            "gofmt-list drop-open@17:16"
+          ],
+          "kind": "drop-open",
+          "original": "{",
+          "slipped": "",
+          "place": "shapes.go:17:16",
+          "argv": [
+            "gofmt",
+            "-l",
+            "-e",
+            "shapes.go"
+          ]
+        },
+        {
+          "head": "shapes.go:17:95: missing ',' before newline in composite literal\nshapes.go:26:6: expected '(', found Named\nshapes.go:26:17: expected ')', found string\nshapes.go:29:3: expected ';', found 'EOF'\nshapes.",
+          "fails": [
+            "S5"
+          ],
+          "slips": [
+            "gofmt-list drop-close@17:34"
+          ],
+          "kind": "drop-close",
+          "original": "}",
+          "slipped": "",
+          "place": "shapes.go:17:34",
+          "argv": [
+            "gofmt",
+            "-l",
+            "-e",
+            "shapes.go"
+          ]
+        },
+        {
+          "head": "shapes.go:8:1: expected declaration, found Rect\nshapes.go:8:11: expected 'IDENT', found 'struct'\nshapes.go:8:18: expected type, found '{'\nshapes.go:9:5: expected ';', found ','\nshapes.go:9:7: expected",
+          "fails": [
+            "S5"
+          ],
+          "slips": [
+            "gofmt-list swap-tokens@8:1"
+          ],
+          "kind": "swap-tokens",
+          "original": "type Rect",
+          "slipped": "Rect type",
+          "place": "shapes.go:8:1",
+          "argv": [
+            "gofmt",
+            "-l",
+            "-e",
+            "shapes.go"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "jq",
+      "os": "darwin",
+      "arch": [
+        "arm64"
+      ],
+      "tool_version": [
+        "jq-1.7.1-apple"
+      ],
+      "date": [
+        "2026-12-19"
+      ],
+      "lab": [
+        "0.1.0-dev"
+      ],
+      "rules": [
+        "places v1",
+        "suggestions v1",
+        "s7 v1",
+        "j1 v1"
+      ],
+      "j1_rule": [
+        "j1 v1, suggestions v1, places v1"
+      ],
+      "cases": [
+        "jq-arg",
+        "jq-args",
+        "jq-from-file",
+        "jq-json"
+      ],
+      "sampling": [
+        "seed 1, max 20"
+      ],
+      "fingerprints": [
+        "sha256:92cd472a0fd0586fd4f534398b6c679b80d96147b4d41cbd3b6cb6ddd9db0a9e"
+      ],
+      "results": [
+        "results/darwin"
+      ],
+      "page": "docs/tools/jq.md",
+      "slips": 73,
+      "refused": 67,
+      "accepted": 6,
+      "could_not_tell": 0,
+      "headline": {
+        "fix_passes": {
+          "k": 0,
+          "n": 67,
+          "pct": 0,
+          "lo": 0,
+          "hi": 5.4
+        },
+        "on_stderr": {
+          "k": 67,
+          "n": 67,
+          "pct": 100,
+          "lo": 94.6,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 57,
+          "n": 67,
+          "pct": 85.1,
+          "lo": 74.7,
+          "hi": 91.7
+        },
+        "refused": {
+          "k": 67,
+          "n": 73,
+          "pct": 91.8,
+          "lo": 83.2,
+          "hi": 96.2
+        }
+      },
+      "j1": {
+        "k": 3,
+        "n": 67,
+        "pct": 4.5,
+        "lo": 1.5,
+        "hi": 12.4
+      },
+      "scores": {
+        "s1": {
+          "pass": 67,
+          "fail": 6,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 67,
+          "fail": 0,
+          "n-a": 6,
+          "?": 0
+        },
+        "s3": {
+          "pass": 27,
+          "fail": 40,
+          "n-a": 6,
+          "?": 0
+        },
+        "s4": {
+          "pass": 14,
+          "fail": 23,
+          "n-a": 36,
+          "?": 0
+        },
+        "s5": {
+          "pass": 0,
+          "fail": 67,
+          "n-a": 6,
+          "?": 0
+        },
+        "s6": {
+          "pass": 0,
+          "fail": 0,
+          "n-a": 73,
+          "?": 0
+        },
+        "s7": {
+          "pass": 71,
+          "fail": 0,
+          "n-a": 2,
+          "?": 0
+        },
+        "s8": {
+          "pass": 67,
+          "fail": 0,
+          "n-a": 6,
+          "?": 0
+        },
+        "j1": {
+          "pass": 3,
+          "fail": 64,
+          "n-a": 6,
+          "?": 0
+        }
+      },
+      "accepted_slips": [
+        {
+          "case": "jq-arg",
+          "slip": "missing-operand@6",
+          "kind": "missing-operand",
+          "original": "data.json",
+          "slipped": "",
+          "place": "argv[6]",
+          "argv": [
+            "jq",
+            "--raw-output",
+            "--arg",
+            "want",
+            "pear",
+            ".items[] | select(.name == $want) | .size"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "jq-args",
+          "slip": "missing-operand@5",
+          "kind": "missing-operand",
+          "original": "data.json",
+          "slipped": "",
+          "place": "argv[5]",
+          "argv": [
+            "jq",
+            "--sort-keys",
+            "--indent",
+            "1",
+            ".items | map(.name)"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "jq-args",
+          "slip": "swap@2",
+          "kind": "swap",
+          "original": "--indent 1",
+          "slipped": "1 --indent",
+          "place": "argv[2]",
+          "argv": [
+            "jq",
+            "--sort-keys",
+            "1",
+            "--indent",
+            ".items | map(.name)",
+            "data.json"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "jq-args",
+          "slip": "swap@3",
+          "kind": "swap",
+          "original": "1 .items | map(.name)",
+          "slipped": ".items | map(.name) 1",
+          "place": "argv[3]",
+          "argv": [
+            "jq",
+            "--sort-keys",
+            "--indent",
+            ".items | map(.name)",
+            "1",
+            "data.json"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "jq-from-file",
+          "slip": "swap-tokens@1:9",
+          "kind": "swap-tokens",
+          "original": "spent per",
+          "slipped": "per spent",
+          "place": "report.jq:1:9",
+          "argv": [
+            "jq",
+            "--raw-output",
+            "--from-file",
+            "report.jq",
+            "orders.json"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "jq-from-file",
+          "slip": "swap@2",
+          "kind": "swap",
+          "original": "--from-file report.jq",
+          "slipped": "report.jq --from-file",
+          "place": "argv[2]",
+          "argv": [
+            "jq",
+            "--raw-output",
+            "report.jq",
+            "--from-file",
+            "orders.json"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        }
+      ],
+      "worst": [
+        {
+          "head": "jq: error: syntax error, unexpected end of file (Unix shell quoting issues?) at <top-level>, line 10:\n| \"\\(.customer): \\(.spent) in \\(.orders) orders\"                                                \nj",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "jq-from-file drop-separator@2:36"
+          ],
+          "kind": "drop-separator",
+          "original": ";",
+          "slipped": "",
+          "place": "report.jq:2:36",
+          "argv": [
+            "jq",
+            "--raw-output",
+            "--from-file",
+            "report.jq",
+            "orders.json"
+          ]
+        },
+        {
+          "head": "jq: error: Invalid escape at line 1, column 4 (while parsing '\"\\.\"') at <top-level>, line 10:\n| \"\\(.customer): \\(.spent) in \\.orders) orders\"                              \njq: 1 compile error\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "jq-from-file drop-open@10:32"
+          ],
+          "kind": "drop-open",
+          "original": "(",
+          "slipped": "",
+          "place": "report.jq:10:32",
+          "argv": [
+            "jq",
+            "--raw-output",
+            "--from-file",
+            "report.jq",
+            "orders.json"
+          ]
+        },
+        {
+          "head": "jq: error: Invalid escape at line 1, column 4 (while parsing '\"\\.\"') at <top-level>, line 10:\n| \"\\.customer): \\(.spent) in \\(.orders) orders\"   \njq: 1 compile error\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "jq-from-file drop-open@10:5"
+          ],
+          "kind": "drop-open",
+          "original": "(",
+          "slipped": "",
+          "place": "report.jq:10:5",
+          "argv": [
+            "jq",
+            "--raw-output",
+            "--from-file",
+            "report.jq",
+            "orders.json"
+          ]
+        },
+        {
+          "head": "jq: error: data/0 is not defined at <top-level>, line 1:\ndata.json\njq: 1 compile error\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "jq-arg missing-value@3",
+            "jq-args missing-value@3",
+            "jq-arg swap@5",
+            "jq-args swap@4"
+          ],
+          "kind": "missing-value",
+          "original": "want",
+          "slipped": "",
+          "place": "argv[3]",
+          "argv": [
+            "jq",
+            "--raw-output",
+            "--arg",
+            "pear",
+            ".items[] | select(.name == $want) | .size",
+            "data.json"
+          ]
+        },
+        {
+          "head": "jq: error: pear/0 is not defined at <top-level>, line 1:\npear\njq: 1 compile error\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "jq-arg swap@1",
+            "jq-arg swap@4"
+          ],
+          "kind": "swap",
+          "original": "--raw-output --arg",
+          "slipped": "--arg --raw-output",
+          "place": "argv[1]",
+          "argv": [
+            "jq",
+            "--arg",
+            "--raw-output",
+            "want",
+            "pear",
+            ".items[] | select(.name == $want) | .size",
+            "data.json"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "make",
+      "os": "darwin",
+      "arch": [
+        "arm64"
+      ],
+      "tool_version": [
+        "GNU Make 3.81"
+      ],
+      "date": [
+        "2026-12-19"
+      ],
+      "lab": [
+        "0.1.0-dev"
+      ],
+      "rules": [
+        "places v1",
+        "suggestions v1",
+        "s7 v1",
+        "j1 v1"
+      ],
+      "j1_rule": [
+        "j1 v1, suggestions v1, places v1"
+      ],
+      "cases": [
+        "make-dry-run"
+      ],
+      "sampling": [
+        "seed 1, max 20"
+      ],
+      "fingerprints": [
+        "sha256:92cd472a0fd0586fd4f534398b6c679b80d96147b4d41cbd3b6cb6ddd9db0a9e"
+      ],
+      "results": [
+        "results/darwin"
+      ],
+      "page": "docs/tools/make.md",
+      "slips": 20,
+      "refused": 4,
+      "accepted": 16,
+      "could_not_tell": 0,
+      "headline": {
+        "fix_passes": {
+          "k": 0,
+          "n": 4,
+          "pct": 0,
+          "lo": 0,
+          "hi": 49
+        },
+        "on_stderr": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "lo": 51,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 3,
+          "n": 4,
+          "pct": 75,
+          "lo": 30.1,
+          "hi": 95.4
+        },
+        "refused": {
+          "k": 4,
+          "n": 20,
+          "pct": 20,
+          "lo": 8.1,
+          "hi": 41.6
+        }
+      },
+      "j1": {
+        "k": 0,
+        "n": 4,
+        "pct": 0,
+        "lo": 0,
+        "hi": 49
+      },
+      "scores": {
+        "s1": {
+          "pass": 4,
+          "fail": 16,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 4,
+          "fail": 0,
+          "n-a": 16,
+          "?": 0
+        },
+        "s3": {
+          "pass": 3,
+          "fail": 1,
+          "n-a": 16,
+          "?": 0
+        },
+        "s4": {
+          "pass": 0,
+          "fail": 1,
+          "n-a": 19,
+          "?": 0
+        },
+        "s5": {
+          "pass": 0,
+          "fail": 4,
+          "n-a": 16,
+          "?": 0
+        },
+        "s6": {
+          "pass": 0,
+          "fail": 0,
+          "n-a": 20,
+          "?": 0
+        },
+        "s7": {
+          "pass": 20,
+          "fail": 0,
+          "n-a": 0,
+          "?": 0
+        },
+        "s8": {
+          "pass": 3,
+          "fail": 1,
+          "n-a": 16,
+          "?": 0
+        },
+        "j1": {
+          "pass": 0,
+          "fail": 4,
+          "n-a": 16,
+          "?": 0
+        }
+      },
+      "accepted_slips": [
+        {
+          "case": "make-dry-run",
+          "slip": "drop-open@12:2",
+          "kind": "drop-open",
+          "original": "(",
+          "slipped": "",
+          "place": "build.mk:12:2",
+          "argv": [
+            "make",
+            "-n",
+            "--file",
+            "build.mk",
+            "all"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "make-dry-run",
+          "slip": "drop-open@13:3",
+          "kind": "drop-open",
+          "original": "(",
+          "slipped": "",
+          "place": "build.mk:13:3",
+          "argv": [
+            "make",
+            "-n",
+            "--file",
+            "build.mk",
+            "all"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "make-dry-run",
+          "slip": "drop-open@16:3",
+          "kind": "drop-open",
+          "original": "(",
+          "slipped": "",
+          "place": "build.mk:16:3",
+          "argv": [
+            "make",
+            "-n",
+            "--file",
+            "build.mk",
+            "all"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "make-dry-run",
+          "slip": "drop-open@16:9",
+          "kind": "drop-open",
+          "original": "(",
+          "slipped": "",
+          "place": "build.mk:16:9",
+          "argv": [
+            "make",
+            "-n",
+            "--file",
+            "build.mk",
+            "all"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "make-dry-run",
+          "slip": "drop-open@22:5",
+          "kind": "drop-open",
+          "original": "(",
+          "slipped": "",
+          "place": "build.mk:22:5",
+          "argv": [
+            "make",
+            "-n",
+            "--file",
+            "build.mk",
+            "all"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "make-dry-run",
+          "slip": "swap-tokens@10:1",
+          "kind": "swap-tokens",
+          "original": "all: $(TARGET)",
+          "slipped": "$(TARGET) all:",
+          "place": "build.mk:10:1",
+          "argv": [
+            "make",
+            "-n",
+            "--file",
+            "build.mk",
+            "all"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "make-dry-run",
+          "slip": "swap-tokens@13:21",
+          "kind": "swap-tokens",
+          "original": "$@ $^",
+          "slipped": "$^ $@",
+          "place": "build.mk:13:21",
+          "argv": [
+            "make",
+            "-n",
+            "--file",
+            "build.mk",
+            "all"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "make-dry-run",
+          "slip": "swap-tokens@15:1",
+          "kind": "swap-tokens",
+          "original": "%.o: %.c",
+          "slipped": "%.c %.o:",
+          "place": "build.mk:15:1",
+          "argv": [
+            "make",
+            "-n",
+            "--file",
+            "build.mk",
+            "all"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "make-dry-run",
+          "slip": "swap-tokens@16:21",
+          "kind": "swap-tokens",
+          "original": "$< -o",
+          "slipped": "-o $<",
+          "place": "build.mk:16:21",
+          "argv": [
+            "make",
+            "-n",
+            "--file",
+            "build.mk",
+            "all"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "make-dry-run",
+          "slip": "swap-tokens@16:24",
+          "kind": "swap-tokens",
+          "original": "-o $@",
+          "slipped": "$@ -o",
+          "place": "build.mk:16:24",
+          "argv": [
+            "make",
+            "-n",
+            "--file",
+            "build.mk",
+            "all"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "make-dry-run",
+          "slip": "swap-tokens@19:11",
+          "kind": "swap-tokens",
+          "original": "$(TARGET).tgz $(TARGET)",
+          "slipped": "$(TARGET) $(TARGET).tgz",
+          "place": "build.mk:19:11",
+          "argv": [
+            "make",
+            "-n",
+            "--file",
+            "build.mk",
+            "all"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "make-dry-run",
+          "slip": "swap-tokens@1:13",
+          "kind": "swap-tokens",
+          "original": "report tool.",
+          "slipped": "tool. report",
+          "place": "build.mk:1:13",
+          "argv": [
+            "make",
+            "-n",
+            "--file",
+            "build.mk",
+            "all"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "make-dry-run",
+          "slip": "swap-tokens@1:58",
+          "kind": "swap-tokens",
+          "original": "printed, never",
+          "slipped": "never printed,",
+          "place": "build.mk:1:58",
+          "argv": [
+            "make",
+            "-n",
+            "--file",
+            "build.mk",
+            "all"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "make-dry-run",
+          "slip": "swap-tokens@21:1",
+          "kind": "swap-tokens",
+          "original": "check: all",
+          "slipped": "all check:",
+          "place": "build.mk:21:1",
+          "argv": [
+            "make",
+            "-n",
+            "--file",
+            "build.mk",
+            "all"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        },
+        {
+          "case": "make-dry-run",
+          "slip": "swap-tokens@2:9",
+          "kind": "swap-tokens",
+          "original": "?= cc",
+          "slipped": "cc ?=",
+          "place": "build.mk:2:9",
+          "argv": [
+            "make",
+            "-n",
+            "--file",
+            "build.mk",
+            "all"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "make-dry-run",
+          "slip": "swap-tokens@4:19",
+          "kind": "swap-tokens",
+          "original": "parse.c report.c",
+          "slipped": "report.c parse.c",
+          "place": "build.mk:4:19",
+          "argv": [
+            "make",
+            "-n",
+            "--file",
+            "build.mk",
+            "all"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        }
+      ],
+      "worst": [
+        {
+          "head": "make: *** No rule to make target `ARGET)', needed by `all'.  Stop.\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S8",
+            "S5"
+          ],
+          "slips": [
+            "make-dry-run drop-open@10:7"
+          ],
+          "kind": "drop-open",
+          "original": "(",
+          "slipped": "",
+          "place": "build.mk:10:7",
+          "argv": [
+            "make",
+            "-n",
+            "--file",
+            "build.mk",
+            "all"
+          ]
+        },
+        {
+          "head": "/Applications/Xcode.app/Contents/Developer/usr/bin/make: unrecognized option `--ifle'\nUsage: make [options] [target] ...\nOptions:\n  -b, -m                      Ignored for compatibility.\n  -B, --alway",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "make-dry-run flag-typo@2:2"
+          ],
+          "kind": "flag-typo",
+          "original": "--file",
+          "slipped": "--ifle",
+          "place": "argv[2]",
+          "argv": [
+            "make",
+            "-n",
+            "--ifle",
+            "build.mk",
+            "all"
+          ]
+        },
+        {
+          "head": "make: all: No such file or directory\nmake: *** No rule to make target `all'.  Stop.\n",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "make-dry-run swap@2",
+            "make-dry-run swap@3"
+          ],
+          "kind": "swap",
+          "original": "--file build.mk",
+          "slipped": "build.mk --file",
+          "place": "argv[2]",
+          "argv": [
+            "make",
+            "-n",
+            "build.mk",
+            "--file",
+            "all"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "node",
+      "os": "darwin",
+      "arch": [
+        "arm64"
+      ],
+      "tool_version": [
+        "v22.22.3"
+      ],
+      "date": [
+        "2026-12-19"
+      ],
+      "lab": [
+        "0.1.0-dev"
+      ],
+      "rules": [
+        "places v1",
+        "suggestions v1",
+        "s7 v1",
+        "j1 v1"
+      ],
+      "j1_rule": [
+        "j1 v1, suggestions v1, places v1"
+      ],
+      "cases": [
+        "node-check",
+        "node-json-parse"
+      ],
+      "sampling": [
+        "seed 1, max 20"
+      ],
+      "fingerprints": [
+        "sha256:92cd472a0fd0586fd4f534398b6c679b80d96147b4d41cbd3b6cb6ddd9db0a9e"
+      ],
+      "results": [
+        "results/darwin"
+      ],
+      "page": "docs/tools/node.md",
+      "slips": 40,
+      "refused": 35,
+      "accepted": 5,
+      "could_not_tell": 0,
+      "headline": {
+        "fix_passes": {
+          "k": 4,
+          "n": 35,
+          "pct": 11.4,
+          "lo": 4.5,
+          "hi": 26
+        },
+        "on_stderr": {
+          "k": 35,
+          "n": 35,
+          "pct": 100,
+          "lo": 90.1,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 34,
+          "n": 35,
+          "pct": 97.1,
+          "lo": 85.5,
+          "hi": 99.5
+        },
+        "refused": {
+          "k": 35,
+          "n": 40,
+          "pct": 87.5,
+          "lo": 73.9,
+          "hi": 94.5
+        }
+      },
+      "j1": {
+        "k": 8,
+        "n": 35,
+        "pct": 22.9,
+        "lo": 12.1,
+        "hi": 39
+      },
+      "scores": {
+        "s1": {
+          "pass": 35,
+          "fail": 5,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 35,
+          "fail": 0,
+          "n-a": 5,
+          "?": 0
+        },
+        "s3": {
+          "pass": 15,
+          "fail": 20,
+          "n-a": 5,
+          "?": 0
+        },
+        "s4": {
+          "pass": 25,
+          "fail": 10,
+          "n-a": 5,
+          "?": 0
+        },
+        "s5": {
+          "pass": 4,
+          "fail": 31,
+          "n-a": 5,
+          "?": 0
+        },
+        "s6": {
+          "pass": 33,
+          "fail": 0,
+          "n-a": 7,
+          "?": 0
+        },
+        "s7": {
+          "pass": 35,
+          "fail": 0,
+          "n-a": 5,
+          "?": 0
+        },
+        "s8": {
+          "pass": 35,
+          "fail": 0,
+          "n-a": 5,
+          "?": 0
+        },
+        "j1": {
+          "pass": 8,
+          "fail": 27,
+          "n-a": 5,
+          "?": 0
+        }
+      },
+      "accepted_slips": [
+        {
+          "case": "node-check",
+          "slip": "drop-separator@15:11",
+          "kind": "drop-separator",
+          "original": ";",
+          "slipped": "",
+          "place": "server.js:15:11",
+          "argv": [
+            "node",
+            "--check",
+            "server.js"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "node-check",
+          "slip": "drop-separator@23:84",
+          "kind": "drop-separator",
+          "original": ";",
+          "slipped": "",
+          "place": "server.js:23:84",
+          "argv": [
+            "node",
+            "--check",
+            "server.js"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "node-check",
+          "slip": "swap-tokens@2:18",
+          "kind": "swap-tokens",
+          "original": "server. Checked",
+          "slipped": "Checked server.",
+          "place": "server.js:2:18",
+          "argv": [
+            "node",
+            "--check",
+            "server.js"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "node-check",
+          "slip": "swap-tokens@2:26",
+          "kind": "swap-tokens",
+          "original": "Checked with",
+          "slipped": "with Checked",
+          "place": "server.js:2:26",
+          "argv": [
+            "node",
+            "--check",
+            "server.js"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "node-check",
+          "slip": "swap-tokens@2:45",
+          "kind": "swap-tokens",
+          "original": "--check`; never",
+          "slipped": "never --check`;",
+          "place": "server.js:2:45",
+          "argv": [
+            "node",
+            "--check",
+            "server.js"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        }
+      ],
+      "worst": [
+        {
+          "head": "$ROOT/work/server.js:27\n\n\n\nSyntaxError: Unexpected end of input\n    at wrapSafe (node:internal/modules/cjs/loader:1713:18)\n    at checkSyntax (node:internal/main/check_syntax:78:3)\n\nNode.js v22.22.3\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "node-check drop-close@16:3"
+          ],
+          "kind": "drop-close",
+          "original": "}",
+          "slipped": "",
+          "place": "server.js:16:3",
+          "argv": [
+            "node",
+            "--check",
+            "server.js"
+          ]
+        },
+        {
+          "head": "<anonymous_script>:10\n  \"limits\": {requests\": [10, 60], \"body\": \"1mb\"},\n             ^\n\nSyntaxError: Expected property name or '}' in JSON at position 221 (line 10 column 14)\n    at JSON.parse (<anony",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "node-json-parse drop-quote@10:14"
+          ],
+          "kind": "drop-quote",
+          "original": "\"",
+          "slipped": "",
+          "place": "settings.json:10:14",
+          "argv": [
+            "node",
+            "read-config.js",
+            "settings.json"
+          ]
+        },
+        {
+          "head": "<anonymous_script>:10\n  limits\": {\"requests\": [10, 60], \"body\": \"1mb\"},\n  ^\n\nSyntaxError: Expected double-quoted property name in JSON at position 210 (line 10 column 3)\n    at JSON.parse (<anonymous>",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "node-json-parse drop-quote@10:3"
+          ],
+          "kind": "drop-quote",
+          "original": "\"",
+          "slipped": "",
+          "place": "settings.json:10:3",
+          "argv": [
+            "node",
+            "read-config.js",
+            "settings.json"
+          ]
+        },
+        {
+          "head": "<anonymous_script>:8\n  \"engines\": \">=18\"}, {\"node\":\n                    ^\n\nSyntaxError: Unexpected non-whitespace character after JSON at position 153 (line 8 column 21)\n    at JSON.parse (<anonymous>",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "node-json-parse swap-tokens@8:14"
+          ],
+          "kind": "swap-tokens",
+          "original": "{\"node\": \">=18\"},",
+          "slipped": "\">=18\"}, {\"node\":",
+          "place": "settings.json:8:14",
+          "argv": [
+            "node",
+            "read-config.js",
+            "settings.json"
+          ]
+        },
+        {
+          "head": "<anonymous_script>:9\n  keywords\": [\"status\", \"health\", \"http\"],\n  ^\n\nSyntaxError: Expected double-quoted property name in JSON at position 166 (line 9 column 3)\n    at JSON.parse (<anonymous>)\n    at ",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "node-json-parse drop-quote@9:3"
+          ],
+          "kind": "drop-quote",
+          "original": "\"",
+          "slipped": "",
+          "place": "settings.json:9:3",
+          "argv": [
+            "node",
+            "read-config.js",
+            "settings.json"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "openssl",
+      "os": "darwin",
+      "arch": [
+        "arm64"
+      ],
+      "tool_version": [
+        "LibreSSL 3.3.6"
+      ],
+      "date": [
+        "2026-12-19"
+      ],
+      "lab": [
+        "0.1.0-dev"
+      ],
+      "rules": [
+        "places v1",
+        "suggestions v1",
+        "s7 v1",
+        "j1 v1"
+      ],
+      "j1_rule": [
+        "j1 v1, suggestions v1, places v1"
+      ],
+      "cases": [
+        "openssl-base64",
+        "openssl-dgst"
+      ],
+      "sampling": [
+        "seed 1, max 20"
+      ],
+      "fingerprints": [
+        "sha256:92cd472a0fd0586fd4f534398b6c679b80d96147b4d41cbd3b6cb6ddd9db0a9e"
+      ],
+      "results": [
+        "results/darwin"
+      ],
+      "page": "docs/tools/openssl.md",
+      "slips": 12,
+      "refused": 11,
+      "accepted": 1,
+      "could_not_tell": 0,
+      "headline": {
+        "fix_passes": {
+          "k": 0,
+          "n": 11,
+          "pct": 0,
+          "lo": 0,
+          "hi": 25.9
+        },
+        "on_stderr": {
+          "k": 11,
+          "n": 11,
+          "pct": 100,
+          "lo": 74.1,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 11,
+          "n": 11,
+          "pct": 100,
+          "lo": 74.1,
+          "hi": 100
+        },
+        "refused": {
+          "k": 11,
+          "n": 12,
+          "pct": 91.7,
+          "lo": 64.6,
+          "hi": 98.5
+        }
+      },
+      "j1": {
+        "k": 3,
+        "n": 11,
+        "pct": 27.3,
+        "lo": 9.7,
+        "hi": 56.6
+      },
+      "scores": {
+        "s1": {
+          "pass": 11,
+          "fail": 1,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 11,
+          "fail": 0,
+          "n-a": 1,
+          "?": 0
+        },
+        "s3": {
+          "pass": 11,
+          "fail": 0,
+          "n-a": 1,
+          "?": 0
+        },
+        "s4": {
+          "pass": 0,
+          "fail": 0,
+          "n-a": 12,
+          "?": 0
+        },
+        "s5": {
+          "pass": 0,
+          "fail": 11,
+          "n-a": 1,
+          "?": 0
+        },
+        "s6": {
+          "pass": 0,
+          "fail": 0,
+          "n-a": 12,
+          "?": 0
+        },
+        "s7": {
+          "pass": 12,
+          "fail": 0,
+          "n-a": 0,
+          "?": 0
+        },
+        "s8": {
+          "pass": 11,
+          "fail": 0,
+          "n-a": 1,
+          "?": 0
+        },
+        "j1": {
+          "pass": 3,
+          "fail": 8,
+          "n-a": 1,
+          "?": 0
+        }
+      },
+      "accepted_slips": [
+        {
+          "case": "openssl-dgst",
+          "slip": "missing-operand@3",
+          "kind": "missing-operand",
+          "original": "release.txt",
+          "slipped": "",
+          "place": "argv[3]",
+          "argv": [
+            "openssl",
+            "dgst",
+            "-sha256"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        }
+      ],
+      "worst": [
+        {
+          "head": "missing file argument for -in\nusage: enc -ciphername [-AadePp] [-base64] [-bufsize number] [-debug]\n    [-in file] [-iter iterations] [-iv IV] [-K key] [-k password]\n    [-kfile file] [-md digest] [-n",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "openssl-base64 missing-value@3"
+          ],
+          "kind": "missing-value",
+          "original": "release.txt",
+          "slipped": "",
+          "place": "argv[3]",
+          "argv": [
+            "openssl",
+            "base64",
+            "-in"
+          ]
+        },
+        {
+          "head": "unknown option 'release.txt'\nusage: enc -ciphername [-AadePp] [-base64] [-bufsize number] [-debug]\n    [-in file] [-iter iterations] [-iv IV] [-K key] [-k password]\n    [-kfile file] [-md digest] [-no",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "openssl-base64 swap@2"
+          ],
+          "kind": "swap",
+          "original": "-in release.txt",
+          "slipped": "release.txt -in",
+          "place": "argv[2]",
+          "argv": [
+            "openssl",
+            "base64",
+            "release.txt",
+            "-in"
+          ]
+        },
+        {
+          "head": "openssl:Error: '-sha256' is an invalid command.\n\nStandard commands\nasn1parse         ca                certhash          ciphers           \ncms               crl               crl2pkcs7         dgst  ",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "openssl-dgst swap@1"
+          ],
+          "kind": "swap",
+          "original": "dgst -sha256",
+          "slipped": "-sha256 dgst",
+          "place": "argv[1]",
+          "argv": [
+            "openssl",
+            "-sha256",
+            "dgst",
+            "release.txt"
+          ]
+        },
+        {
+          "head": "openssl:Error: 'abse64' is an invalid command.\n\nStandard commands\nasn1parse         ca                certhash          ciphers           \ncms               crl               crl2pkcs7         dgst   ",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "openssl-base64 subcommand-typo@1:0"
+          ],
+          "kind": "subcommand-typo",
+          "original": "base64",
+          "slipped": "abse64",
+          "place": "argv[1]",
+          "argv": [
+            "openssl",
+            "abse64",
+            "-in",
+            "release.txt"
+          ]
+        },
+        {
+          "head": "openssl:Error: 'bsae64' is an invalid command.\n\nStandard commands\nasn1parse         ca                certhash          ciphers           \ncms               crl               crl2pkcs7         dgst   ",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "openssl-base64 subcommand-typo@1:1"
+          ],
+          "kind": "subcommand-typo",
+          "original": "base64",
+          "slipped": "bsae64",
+          "place": "argv[1]",
+          "argv": [
+            "openssl",
+            "bsae64",
+            "-in",
+            "release.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "perl",
+      "os": "darwin",
+      "arch": [
+        "arm64"
+      ],
+      "tool_version": [
+        "This is perl 5, version 34, subversion 1 (v5.34.1) built for darwin-thread-multi-2level"
+      ],
+      "date": [
+        "2026-12-19"
+      ],
+      "lab": [
+        "0.1.0-dev"
+      ],
+      "rules": [
+        "places v1",
+        "suggestions v1",
+        "s7 v1",
+        "j1 v1"
+      ],
+      "j1_rule": [
+        "j1 v1, suggestions v1, places v1"
+      ],
+      "cases": [
+        "perl-compile-check"
+      ],
+      "sampling": [
+        "seed 1, max 20"
+      ],
+      "fingerprints": [
+        "sha256:92cd472a0fd0586fd4f534398b6c679b80d96147b4d41cbd3b6cb6ddd9db0a9e"
+      ],
+      "results": [
+        "results/darwin"
+      ],
+      "page": "docs/tools/perl.md",
+      "slips": 20,
+      "refused": 18,
+      "accepted": 2,
+      "could_not_tell": 0,
+      "headline": {
+        "fix_passes": {
+          "k": 0,
+          "n": 18,
+          "pct": 0,
+          "lo": 0,
+          "hi": 17.6
+        },
+        "on_stderr": {
+          "k": 18,
+          "n": 18,
+          "pct": 100,
+          "lo": 82.4,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 18,
+          "n": 18,
+          "pct": 100,
+          "lo": 82.4,
+          "hi": 100
+        },
+        "refused": {
+          "k": 18,
+          "n": 20,
+          "pct": 90,
+          "lo": 69.9,
+          "hi": 97.2
+        }
+      },
+      "j1": {
+        "k": 1,
+        "n": 18,
+        "pct": 5.6,
+        "lo": 1,
+        "hi": 25.8
+      },
+      "scores": {
+        "s1": {
+          "pass": 18,
+          "fail": 2,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 18,
+          "fail": 0,
+          "n-a": 2,
+          "?": 0
+        },
+        "s3": {
+          "pass": 18,
+          "fail": 0,
+          "n-a": 2,
+          "?": 0
+        },
+        "s4": {
+          "pass": 16,
+          "fail": 2,
+          "n-a": 2,
+          "?": 0
+        },
+        "s5": {
+          "pass": 0,
+          "fail": 18,
+          "n-a": 2,
+          "?": 0
+        },
+        "s6": {
+          "pass": 0,
+          "fail": 0,
+          "n-a": 20,
+          "?": 0
+        },
+        "s7": {
+          "pass": 18,
+          "fail": 2,
+          "n-a": 0,
+          "?": 0
+        },
+        "s8": {
+          "pass": 18,
+          "fail": 0,
+          "n-a": 2,
+          "?": 0
+        },
+        "j1": {
+          "pass": 1,
+          "fail": 17,
+          "n-a": 2,
+          "?": 0
+        }
+      },
+      "accepted_slips": [
+        {
+          "case": "perl-compile-check",
+          "slip": "swap-tokens@11:35",
+          "kind": "swap-tokens",
+          "original": "msg =>",
+          "slipped": "=> msg",
+          "place": "report.pl:11:35",
+          "argv": [
+            "perl",
+            "-w",
+            "-c",
+            "report.pl"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "perl-compile-check",
+          "slip": "swap-tokens@11:39",
+          "kind": "swap-tokens",
+          "original": "=> $msg",
+          "slipped": "$msg =>",
+          "place": "report.pl:11:39",
+          "argv": [
+            "perl",
+            "-w",
+            "-c",
+            "report.pl"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        }
+      ],
+      "worst": [
+        {
+          "head": "Scalar found where operator expected at report.pl line 17, near \"$count\"\n\t(Missing semicolon on previous line?)\nsyntax error at report.pl line 17, near \"$count\"\nGlobal symbol \"%count\" requires explici",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "perl-compile-check drop-separator@16:14"
+          ],
+          "kind": "drop-separator",
+          "original": ";",
+          "slipped": "",
+          "place": "report.pl:16:14",
+          "argv": [
+            "perl",
+            "-w",
+            "-c",
+            "report.pl"
+          ]
+        },
+        {
+          "head": "Scalar found where operator expected at report.pl line 17, near \"$count $_\"\n\t(Missing operator before $_?)\nGlobal symbol \"$count\" requires explicit package name (did you forget to declare \"my $count\"?",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "perl-compile-check drop-open@17:11"
+          ],
+          "kind": "drop-open",
+          "original": "{",
+          "slipped": "",
+          "place": "report.pl:17:11",
+          "argv": [
+            "perl",
+            "-w",
+            "-c",
+            "report.pl"
+          ]
+        },
+        {
+          "head": "Unmatched right curly bracket at report.pl line 12, at end of line\nsyntax error at report.pl line 12, near \"}\"\nCan't use global @_ in \"my\" at report.pl line 15, near \"= @_\"\nsyntax error at report.pl l",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "perl-compile-check drop-open@11:12"
+          ],
+          "kind": "drop-open",
+          "original": "{",
+          "slipped": "",
+          "place": "report.pl:11:12",
+          "argv": [
+            "perl",
+            "-w",
+            "-c",
+            "report.pl"
+          ]
+        },
+        {
+          "head": "Array found where operator expected at report.pl line 17, near \"++ @entries\"\n\t(Missing operator before  @entries?)\nsyntax error at report.pl line 17, near \"} for \"\nGlobal symbol \"@entries\" requires ex",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "perl-compile-check swap-tokens@17:25"
+          ],
+          "kind": "swap-tokens",
+          "original": "}++ for",
+          "slipped": "for }++",
+          "place": "report.pl:17:25",
+          "argv": [
+            "perl",
+            "-w",
+            "-c",
+            "report.pl"
+          ]
+        },
+        {
+          "head": "Backslash found where operator expected at report.pl line 10, near \")\\\"\n\t(Missing operator before \\?)\nsyntax error at report.pl line 10, near \"/^\"\nGlobal symbol \"@entries\" requires explicit package na",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "perl-compile-check swap-tokens@10:31"
+          ],
+          "kind": "swap-tokens",
+          "original": "=~ /^(\\w+)\\s+(.*)$/",
+          "slipped": "/^(\\w+)\\s+(.*)$/ =~",
+          "place": "report.pl:10:31",
+          "argv": [
+            "perl",
+            "-w",
+            "-c",
+            "report.pl"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "python3",
+      "os": "darwin",
+      "arch": [
+        "arm64"
+      ],
+      "tool_version": [
+        "Python 3.9.6"
+      ],
+      "date": [
+        "2026-12-19"
+      ],
+      "lab": [
+        "0.1.0-dev"
+      ],
+      "rules": [
+        "places v1",
+        "suggestions v1",
+        "s7 v1",
+        "j1 v1"
+      ],
+      "j1_rule": [
+        "j1 v1, suggestions v1, places v1"
+      ],
+      "cases": [
+        "python3-json-tool",
+        "python3-py-compile"
+      ],
+      "sampling": [
+        "seed 1, max 20"
+      ],
+      "fingerprints": [
+        "sha256:92cd472a0fd0586fd4f534398b6c679b80d96147b4d41cbd3b6cb6ddd9db0a9e"
+      ],
+      "results": [
+        "results/darwin"
+      ],
+      "page": "docs/tools/python3.md",
+      "slips": 40,
+      "refused": 38,
+      "accepted": 2,
+      "could_not_tell": 0,
+      "headline": {
+        "fix_passes": {
+          "k": 2,
+          "n": 38,
+          "pct": 5.3,
+          "lo": 1.5,
+          "hi": 17.3
+        },
+        "on_stderr": {
+          "k": 38,
+          "n": 38,
+          "pct": 100,
+          "lo": 90.8,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 35,
+          "n": 38,
+          "pct": 92.1,
+          "lo": 79.2,
+          "hi": 97.3
+        },
+        "refused": {
+          "k": 38,
+          "n": 40,
+          "pct": 95,
+          "lo": 83.5,
+          "hi": 98.6
+        }
+      },
+      "j1": {
+        "k": 10,
+        "n": 38,
+        "pct": 26.3,
+        "lo": 15,
+        "hi": 42
+      },
+      "scores": {
+        "s1": {
+          "pass": 38,
+          "fail": 2,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 38,
+          "fail": 0,
+          "n-a": 2,
+          "?": 0
+        },
+        "s3": {
+          "pass": 18,
+          "fail": 20,
+          "n-a": 2,
+          "?": 0
+        },
+        "s4": {
+          "pass": 21,
+          "fail": 15,
+          "n-a": 4,
+          "?": 0
+        },
+        "s5": {
+          "pass": 2,
+          "fail": 36,
+          "n-a": 2,
+          "?": 0
+        },
+        "s6": {
+          "pass": 10,
+          "fail": 8,
+          "n-a": 22,
+          "?": 0
+        },
+        "s7": {
+          "pass": 38,
+          "fail": 0,
+          "n-a": 2,
+          "?": 0
+        },
+        "s8": {
+          "pass": 36,
+          "fail": 2,
+          "n-a": 2,
+          "?": 0
+        },
+        "j1": {
+          "pass": 10,
+          "fail": 28,
+          "n-a": 2,
+          "?": 0
+        }
+      },
+      "accepted_slips": [
+        {
+          "case": "python3-py-compile",
+          "slip": "drop-separator@24:24",
+          "kind": "drop-separator",
+          "original": ",",
+          "slipped": "",
+          "place": "inventory.py:24:24",
+          "argv": [
+            "python3",
+            "-m",
+            "py_compile",
+            "inventory.py"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "python3-py-compile",
+          "slip": "drop-separator@25:41",
+          "kind": "drop-separator",
+          "original": ";",
+          "slipped": "",
+          "place": "inventory.py:25:41",
+          "argv": [
+            "python3",
+            "-m",
+            "py_compile",
+            "inventory.py"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        }
+      ],
+      "worst": [
+        {
+          "head": "usage: python -m json.tool [-h] [--sort-keys] [--no-ensure-ascii]\n                           [--json-lines]\n                           [--indent INDENT | --tab | --no-indent | --compact]\n             ",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S8",
+            "S5"
+          ],
+          "slips": [
+            "python3-json-tool flag-typo@3:9"
+          ],
+          "kind": "flag-typo",
+          "original": "--sort-keys",
+          "slipped": "--sort-kesy",
+          "place": "argv[3]",
+          "argv": [
+            "python3",
+            "-m",
+            "json.tool",
+            "--sort-kesy",
+            "config.json"
+          ]
+        },
+        {
+          "head": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3: No module named --sort-keys\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S8",
+            "S5"
+          ],
+          "slips": [
+            "python3-json-tool missing-value@2"
+          ],
+          "kind": "missing-value",
+          "original": "json.tool",
+          "slipped": "",
+          "place": "argv[2]",
+          "argv": [
+            "python3",
+            "-m",
+            "--sort-keys",
+            "config.json"
+          ]
+        },
+        {
+          "head": "Expecting property name enclosed in double quotes: line 14 column 5 (char 342)\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "python3-json-tool drop-open@12:13"
+          ],
+          "kind": "drop-open",
+          "original": "[",
+          "slipped": "",
+          "place": "config.json:12:13",
+          "argv": [
+            "python3",
+            "-m",
+            "json.tool",
+            "--sort-keys",
+            "config.json"
+          ]
+        },
+        {
+          "head": "  File \"inventory.py\", line 20\n    return roundsum(PRICES.get(name, 0) * count for name, count in stock.items()), 2)\n                                                                                   ",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "python3-py-compile drop-open@20:17"
+          ],
+          "kind": "drop-open",
+          "original": "(",
+          "slipped": "",
+          "place": "inventory.py:20:17",
+          "argv": [
+            "python3",
+            "-m",
+            "py_compile",
+            "inventory.py"
+          ]
+        },
+        {
+          "head": "  File \"inventory.py\", line 24\n    stock = load(\"bolt, 40\", \"nut, 3\", \"washer, 120\"])\n                                                    ^\nSyntaxError: closing parenthesis ']' does not match opening ",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "python3-py-compile drop-open@24:18"
+          ],
+          "kind": "drop-open",
+          "original": "[",
+          "slipped": "",
+          "place": "inventory.py:24:18",
+          "argv": [
+            "python3",
+            "-m",
+            "py_compile",
+            "inventory.py"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "ruby",
+      "os": "darwin",
+      "arch": [
+        "arm64"
+      ],
+      "tool_version": [
+        "ruby 2.6.10p210 (2022-04-12 revision 67958) [universal.arm64e-darwin26]"
+      ],
+      "date": [
+        "2026-12-19"
+      ],
+      "lab": [
+        "0.1.0-dev"
+      ],
+      "rules": [
+        "places v1",
+        "suggestions v1",
+        "s7 v1",
+        "j1 v1"
+      ],
+      "j1_rule": [
+        "j1 v1, suggestions v1, places v1"
+      ],
+      "cases": [
+        "ruby-syntax"
+      ],
+      "sampling": [
+        "seed 1, max 20"
+      ],
+      "fingerprints": [
+        "sha256:92cd472a0fd0586fd4f534398b6c679b80d96147b4d41cbd3b6cb6ddd9db0a9e"
+      ],
+      "results": [
+        "results/darwin"
+      ],
+      "page": "docs/tools/ruby.md",
+      "slips": 20,
+      "refused": 17,
+      "accepted": 3,
+      "could_not_tell": 0,
+      "headline": {
+        "fix_passes": {
+          "k": 1,
+          "n": 17,
+          "pct": 5.9,
+          "lo": 1,
+          "hi": 27
+        },
+        "on_stderr": {
+          "k": 17,
+          "n": 17,
+          "pct": 100,
+          "lo": 81.6,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 17,
+          "n": 17,
+          "pct": 100,
+          "lo": 81.6,
+          "hi": 100
+        },
+        "refused": {
+          "k": 17,
+          "n": 20,
+          "pct": 85,
+          "lo": 64,
+          "hi": 94.8
+        }
+      },
+      "j1": {
+        "k": 6,
+        "n": 17,
+        "pct": 35.3,
+        "lo": 17.3,
+        "hi": 58.7
+      },
+      "scores": {
+        "s1": {
+          "pass": 17,
+          "fail": 3,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 17,
+          "fail": 0,
+          "n-a": 3,
+          "?": 0
+        },
+        "s3": {
+          "pass": 17,
+          "fail": 0,
+          "n-a": 3,
+          "?": 0
+        },
+        "s4": {
+          "pass": 15,
+          "fail": 1,
+          "n-a": 4,
+          "?": 0
+        },
+        "s5": {
+          "pass": 1,
+          "fail": 16,
+          "n-a": 3,
+          "?": 0
+        },
+        "s6": {
+          "pass": 6,
+          "fail": 4,
+          "n-a": 10,
+          "?": 0
+        },
+        "s7": {
+          "pass": 17,
+          "fail": 3,
+          "n-a": 0,
+          "?": 0
+        },
+        "s8": {
+          "pass": 17,
+          "fail": 0,
+          "n-a": 3,
+          "?": 0
+        },
+        "j1": {
+          "pass": 6,
+          "fail": 11,
+          "n-a": 3,
+          "?": 0
+        }
+      },
+      "accepted_slips": [
+        {
+          "case": "ruby-syntax",
+          "slip": "drop-separator@13:37",
+          "kind": "drop-separator",
+          "original": ",",
+          "slipped": "",
+          "place": "tasks.rb:13:37",
+          "argv": [
+            "ruby",
+            "--disable=gems",
+            "-c",
+            "tasks.rb"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "ruby-syntax",
+          "slip": "swap-tokens@1:35",
+          "kind": "swap-tokens",
+          "original": "ruby -c;",
+          "slipped": "-c; ruby",
+          "place": "tasks.rb:1:35",
+          "argv": [
+            "ruby",
+            "--disable=gems",
+            "-c",
+            "tasks.rb"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        },
+        {
+          "case": "ruby-syntax",
+          "slip": "swap-tokens@1:52",
+          "kind": "swap-tokens",
+          "original": "names only.",
+          "slipped": "only. names",
+          "place": "tasks.rb:1:52",
+          "argv": [
+            "ruby",
+            "--disable=gems",
+            "-c",
+            "tasks.rb"
+          ],
+          "exit": 0,
+          "stdout_matches_control": true
+        }
+      ],
+      "worst": [
+        {
+          "head": "tasks.rb:18: syntax error, unexpected ']'\n  def initialize(tasks = ])\n                         ^\ntasks.rb:19: warning: circular argument reference - tasks\ntasks.rb:23: syntax error, unexpected tLAMBEG",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "ruby-syntax drop-open@18:26"
+          ],
+          "kind": "drop-open",
+          "original": "[",
+          "slipped": "",
+          "place": "tasks.rb:18:26",
+          "argv": [
+            "ruby",
+            "--disable=gems",
+            "-c",
+            "tasks.rb"
+          ]
+        },
+        {
+          "head": "tasks.rb:27: syntax error, unexpected ')', expecting end\n...counts = @tasks.group_by&:done).transform_values(&:size)\n...                              ^\ntasks.rb:28: syntax error, unexpected tLAMBEG, e",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "ruby-syntax drop-open@27:29"
+          ],
+          "kind": "drop-open",
+          "original": "(",
+          "slipped": "",
+          "place": "tasks.rb:27:29",
+          "argv": [
+            "ruby",
+            "--disable=gems",
+            "-c",
+            "tasks.rb"
+          ]
+        },
+        {
+          "head": "tasks.rb:27: syntax error, unexpected ')', expecting end\n...&:done).transform_values&:size)\n...                              ^\ntasks.rb:28: syntax error, unexpected ',', expecting end\n...{ open: count",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "ruby-syntax drop-open@27:54"
+          ],
+          "kind": "drop-open",
+          "original": "(",
+          "slipped": "",
+          "place": "tasks.rb:27:54",
+          "argv": [
+            "ruby",
+            "--disable=gems",
+            "-c",
+            "tasks.rb"
+          ]
+        },
+        {
+          "head": "tasks.rb:28: syntax error, unexpected ')', expecting =>\n...  { open: counts.fetchfalse, 0), done: counts.fetch(true, 0)...\n...                              ^\ntasks.rb:28: syntax error, unexpected '}',",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "ruby-syntax drop-open@28:25"
+          ],
+          "kind": "drop-open",
+          "original": "(",
+          "slipped": "",
+          "place": "tasks.rb:28:25",
+          "argv": [
+            "ruby",
+            "--disable=gems",
+            "-c",
+            "tasks.rb"
+          ]
+        },
+        {
+          "head": "tasks.rb:13: syntax error, unexpected '(', expecting end\n    \"#{mark} #{title} ')})\" (#{tags.join(',\n                            ^\ntasks.rb:17: class definition in method body\nclass TaskList\n^~~~~~~~~",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "ruby-syntax swap-tokens@13:23"
+          ],
+          "kind": "swap-tokens",
+          "original": "(#{tags.join(', ')})\"",
+          "slipped": "')})\" (#{tags.join(',",
+          "place": "tasks.rb:13:23",
+          "argv": [
+            "ruby",
+            "--disable=gems",
+            "-c",
+            "tasks.rb"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "sqlite3",
+      "os": "darwin",
+      "arch": [
+        "arm64"
+      ],
+      "tool_version": [
+        "3.54.0 2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl (64-bit)"
+      ],
+      "date": [
+        "2026-12-19"
+      ],
+      "lab": [
+        "0.1.0-dev"
+      ],
+      "rules": [
+        "places v1",
+        "suggestions v1",
+        "s7 v1",
+        "j1 v1"
+      ],
+      "j1_rule": [
+        "j1 v1, suggestions v1, places v1"
+      ],
+      "cases": [
+        "sqlite3-init-file"
+      ],
+      "sampling": [
+        "seed 1, max 20"
+      ],
+      "fingerprints": [
+        "sha256:92cd472a0fd0586fd4f534398b6c679b80d96147b4d41cbd3b6cb6ddd9db0a9e"
+      ],
+      "results": [
+        "results/darwin"
+      ],
+      "page": "docs/tools/sqlite3.md",
+      "slips": 20,
+      "refused": 20,
+      "accepted": 0,
+      "could_not_tell": 0,
+      "headline": {
+        "fix_passes": {
+          "k": 0,
+          "n": 20,
+          "pct": 0,
+          "lo": 0,
+          "hi": 16.1
+        },
+        "on_stderr": {
+          "k": 20,
+          "n": 20,
+          "pct": 100,
+          "lo": 83.9,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 10,
+          "n": 20,
+          "pct": 50,
+          "lo": 29.9,
+          "hi": 70.1
+        },
+        "refused": {
+          "k": 20,
+          "n": 20,
+          "pct": 100,
+          "lo": 83.9,
+          "hi": 100
+        }
+      },
+      "j1": {
+        "k": 1,
+        "n": 20,
+        "pct": 5,
+        "lo": 0.9,
+        "hi": 23.6
+      },
+      "scores": {
+        "s1": {
+          "pass": 20,
+          "fail": 0,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 20,
+          "fail": 0,
+          "n-a": 0,
+          "?": 0
+        },
+        "s3": {
+          "pass": 19,
+          "fail": 1,
+          "n-a": 0,
+          "?": 0
+        },
+        "s4": {
+          "pass": 6,
+          "fail": 12,
+          "n-a": 2,
+          "?": 0
+        },
+        "s5": {
+          "pass": 0,
+          "fail": 20,
+          "n-a": 0,
+          "?": 0
+        },
+        "s6": {
+          "pass": 0,
+          "fail": 4,
+          "n-a": 16,
+          "?": 0
+        },
+        "s7": {
+          "pass": 20,
+          "fail": 0,
+          "n-a": 0,
+          "?": 0
+        },
+        "s8": {
+          "pass": 19,
+          "fail": 1,
+          "n-a": 0,
+          "?": 0
+        },
+        "j1": {
+          "pass": 1,
+          "fail": 19,
+          "n-a": 0,
+          "?": 0
+        }
+      },
+      "accepted_slips": [],
+      "worst": [
+        {
+          "head": "cannot open: \":memory:\"\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S8",
+            "S5"
+          ],
+          "slips": [
+            "sqlite3-init-file swap@3",
+            "sqlite3-init-file swap@4"
+          ],
+          "kind": "swap",
+          "original": "-init schema.sql",
+          "slipped": "schema.sql -init",
+          "place": "argv[3]",
+          "argv": [
+            "sqlite3",
+            "-bail",
+            "-safe",
+            "schema.sql",
+            "-init",
+            ":memory:"
+          ]
+        },
+        {
+          "head": "Parse error near line 7 of schema.sql: near \"REFERENCES\": syntax error\n    id INTEGER PRIMARY KEY,   author_id INTEGER NOT REFERENCES NULL authors(id),\n                                      error here",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "sqlite3-init-file swap-tokens@9:25"
+          ],
+          "kind": "swap-tokens",
+          "original": "NULL REFERENCES",
+          "slipped": "REFERENCES NULL",
+          "place": "schema.sql:9:25",
+          "argv": [
+            "sqlite3",
+            "-bail",
+            "-safe",
+            "-init",
+            "schema.sql",
+            ":memory:"
+          ]
+        },
+        {
+          "head": "Parse error near line 7 of schema.sql: near \"INTEGER\": syntax error\n  books (   id INTEGER PRIMARY KEY,   author_id NOT INTEGER NULL REFERENCES auth\n                                      error here --",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "sqlite3-init-file swap-tokens@9:13"
+          ],
+          "kind": "swap-tokens",
+          "original": "INTEGER NOT",
+          "slipped": "NOT INTEGER",
+          "place": "schema.sql:9:13",
+          "argv": [
+            "sqlite3",
+            "-bail",
+            "-safe",
+            "-init",
+            "schema.sql",
+            ":memory:"
+          ]
+        },
+        {
+          "head": "Parse error near line 7 of schema.sql: near \"title\": syntax error\n  thor_id INTEGER NOT NULL REFERENCES authors(id)   title TEXT NOT NULL,   year \n                                      error here ---^",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "sqlite3-init-file drop-separator@9:52"
+          ],
+          "kind": "drop-separator",
+          "original": ",",
+          "slipped": "",
+          "place": "schema.sql:9:52",
+          "argv": [
+            "sqlite3",
+            "-bail",
+            "-safe",
+            "-init",
+            "schema.sql",
+            ":memory:"
+          ]
+        },
+        {
+          "head": "Parse error near line 7 of schema.sql: near \"TEXT\": syntax error\n  d INTEGER NOT NULL REFERENCES authors(id,   title TEXT NOT NULL,   year INTEGE\n                                      error here ---^\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S5"
+          ],
+          "slips": [
+            "sqlite3-init-file drop-close@9:51"
+          ],
+          "kind": "drop-close",
+          "original": ")",
+          "slipped": "",
+          "place": "schema.sql:9:51",
+          "argv": [
+            "sqlite3",
+            "-bail",
+            "-safe",
+            "-init",
+            "schema.sql",
+            ":memory:"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "tar",
+      "os": "darwin",
+      "arch": [
+        "arm64"
+      ],
+      "tool_version": [
+        "bsdtar 3.5.3 - libarchive 3.7.4 zlib/1.2.12 liblzma/5.4.3 bz2lib/1.0.8"
+      ],
+      "date": [
+        "2026-12-19"
+      ],
+      "lab": [
+        "0.1.0-dev"
+      ],
+      "rules": [
+        "places v1",
+        "suggestions v1",
+        "s7 v1",
+        "j1 v1"
+      ],
+      "j1_rule": [
+        "j1 v1, suggestions v1, places v1"
+      ],
+      "cases": [
+        "tar-extract-stdout",
+        "tar-list"
+      ],
+      "sampling": [
+        "seed 1, max 20"
+      ],
+      "fingerprints": [
+        "sha256:92cd472a0fd0586fd4f534398b6c679b80d96147b4d41cbd3b6cb6ddd9db0a9e"
+      ],
+      "results": [
+        "results/darwin"
+      ],
+      "page": "docs/tools/tar.md",
+      "slips": 21,
+      "refused": 20,
+      "accepted": 1,
+      "could_not_tell": 0,
+      "headline": {
+        "fix_passes": {
+          "k": 0,
+          "n": 20,
+          "pct": 0,
+          "lo": 0,
+          "hi": 16.1
+        },
+        "on_stderr": {
+          "k": 20,
+          "n": 20,
+          "pct": 100,
+          "lo": 83.9,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 19,
+          "n": 20,
+          "pct": 95,
+          "lo": 76.4,
+          "hi": 99.1
+        },
+        "refused": {
+          "k": 20,
+          "n": 21,
+          "pct": 95.2,
+          "lo": 77.3,
+          "hi": 99.2
+        }
+      },
+      "j1": {
+        "k": 0,
+        "n": 20,
+        "pct": 0,
+        "lo": 0,
+        "hi": 16.1
+      },
+      "scores": {
+        "s1": {
+          "pass": 20,
+          "fail": 1,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 20,
+          "fail": 0,
+          "n-a": 1,
+          "?": 0
+        },
+        "s3": {
+          "pass": 19,
+          "fail": 1,
+          "n-a": 1,
+          "?": 0
+        },
+        "s4": {
+          "pass": 0,
+          "fail": 0,
+          "n-a": 21,
+          "?": 0
+        },
+        "s5": {
+          "pass": 0,
+          "fail": 20,
+          "n-a": 1,
+          "?": 0
+        },
+        "s6": {
+          "pass": 0,
+          "fail": 0,
+          "n-a": 21,
+          "?": 0
+        },
+        "s7": {
+          "pass": 21,
+          "fail": 0,
+          "n-a": 0,
+          "?": 0
+        },
+        "s8": {
+          "pass": 19,
+          "fail": 1,
+          "n-a": 1,
+          "?": 0
+        },
+        "j1": {
+          "pass": 0,
+          "fail": 20,
+          "n-a": 1,
+          "?": 0
+        }
+      },
+      "accepted_slips": [
+        {
+          "case": "tar-extract-stdout",
+          "slip": "missing-operand@5",
+          "kind": "missing-operand",
+          "original": "notes/readme.txt",
+          "slipped": "",
+          "place": "argv[5]",
+          "argv": [
+            "tar",
+            "--extract",
+            "--to-stdout",
+            "--file",
+            "notes.tar"
+          ],
+          "exit": 0,
+          "stdout_matches_control": false
+        }
+      ],
+      "worst": [
+        {
+          "head": "tar: Must specify one of -c, -r, -t, -u, -x\n",
+          "fails": [
+            "J1",
+            "S3/S4",
+            "S8",
+            "S5"
+          ],
+          "slips": [
+            "tar-list swap@1"
+          ],
+          "kind": "swap",
+          "original": "--list --file",
+          "slipped": "--file --list",
+          "place": "argv[1]",
+          "argv": [
+            "tar",
+            "--file",
+            "--list",
+            "notes.tar"
+          ]
+        },
+        {
+          "head": "tar: Option --file requires an argument\nUsage:\n  List:    tar -tf <archive-filename>\n  Extract: tar -xf <archive-filename>\n  Create:  tar -cf <archive-filename> [filenames...]\n  Help:    tar --help\n",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "tar-list missing-value@3"
+          ],
+          "kind": "missing-value",
+          "original": "notes.tar",
+          "slipped": "",
+          "place": "argv[3]",
+          "argv": [
+            "tar",
+            "--list",
+            "--file"
+          ]
+        },
+        {
+          "head": "tar: Option --xetract is not supported\nUsage:\n  List:    tar -tf <archive-filename>\n  Extract: tar -xf <archive-filename>\n  Create:  tar -cf <archive-filename> [filenames...]\n  Help:    tar --help\n",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "tar-extract-stdout flag-typo@1:2"
+          ],
+          "kind": "flag-typo",
+          "original": "--extract",
+          "slipped": "--xetract",
+          "place": "argv[1]",
+          "argv": [
+            "tar",
+            "--xetract",
+            "--to-stdout",
+            "--file",
+            "notes.tar",
+            "notes/readme.txt"
+          ]
+        },
+        {
+          "head": "tar: Option --etxract is not supported\nUsage:\n  List:    tar -tf <archive-filename>\n  Extract: tar -xf <archive-filename>\n  Create:  tar -cf <archive-filename> [filenames...]\n  Help:    tar --help\n",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "tar-extract-stdout flag-typo@1:3"
+          ],
+          "kind": "flag-typo",
+          "original": "--extract",
+          "slipped": "--etxract",
+          "place": "argv[1]",
+          "argv": [
+            "tar",
+            "--etxract",
+            "--to-stdout",
+            "--file",
+            "notes.tar",
+            "notes/readme.txt"
+          ]
+        },
+        {
+          "head": "tar: Option --exrtact is not supported\nUsage:\n  List:    tar -tf <archive-filename>\n  Extract: tar -xf <archive-filename>\n  Create:  tar -cf <archive-filename> [filenames...]\n  Help:    tar --help\n",
+          "fails": [
+            "J1",
+            "S5"
+          ],
+          "slips": [
+            "tar-extract-stdout flag-typo@1:4"
+          ],
+          "kind": "flag-typo",
+          "original": "--extract",
+          "slipped": "--exrtact",
+          "place": "argv[1]",
+          "argv": [
+            "tar",
+            "--exrtact",
+            "--to-stdout",
+            "--file",
+            "notes.tar",
+            "notes/readme.txt"
+          ]
+        }
+      ]
+    }
+  ]
+}

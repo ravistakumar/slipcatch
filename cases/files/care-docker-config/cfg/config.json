@@ -1,0 +1,5 @@
+{
+  "detachKeys": "ctrl-x",
+  "aliases": {"builder": "buildx"},
+  "features": {"hooks": "false"}
+}

@@ -1,0 +1,8 @@
+# bash: -n reads the script and runs nothing (-n is protected by the built-in list).
+
+== bash-syntax
+tool: bash
+argv: ["bash", "-n", "deploy.sh"]
+files: bash-script
+slip-file: deploy.sh
+version: ["bash", "--version"]

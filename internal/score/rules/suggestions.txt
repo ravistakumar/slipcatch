@@ -1,0 +1,15 @@
+# S5 suggestion grammar: how a message proposes what to write. One pattern per line: an ID, one tab,
+# then an RE2 regular expression whose group x is the text to write. The fix-it pattern also names
+# the place to write it (groups file, line, col, line2, col2). Change the version line whenever a
+# pattern changes: every score records it.
+version: suggestions v1
+did-you-mean-this	(?i)did you mean this\?\s+(?P<x>[^\s'"`]+)
+did-you-mean	(?i)did you mean:?\s+['"`]?(?P<x>[^\s'"`?]+)['"`]?\s*\?
+most-similar	(?i)the most similar commands? (?:is|are)\s+['"`]?(?P<x>[^\s'"`]+)
+similar-name	(?i)similar name exists: `(?P<x>[^`\s]+)`
+similar-argument	(?i)a similar argument exists: '(?P<x>[^'\s]+)'
+expected-single	(?i)\bexpected '(?P<x>[^'\s]{1,8})'
+expected-double	(?i)\bexpected "(?P<x>[^"\s]{1,8})"
+expecting-single	(?i)\bexpecting '(?P<x>[^'\s]{1,8})'
+missing-single	(?i)\bmissing '(?P<x>[^'\s]{1,8})'
+fix-it	fix-it:"(?P<file>[^"]+)":\{(?P<line>\d+):(?P<col>\d+)-(?P<line2>\d+):(?P<col2>\d+)\}:"(?P<x>[^"]*)"

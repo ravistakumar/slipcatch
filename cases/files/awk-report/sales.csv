@@ -1,0 +1,7 @@
+region,item,units,price
+north,bolt,40,0.25
+south,nut,120,0.10
+north,washer,300,0.05
+east,bolt,15,0.25
+south,bolt,,0.25
+east,nut,60,0.10

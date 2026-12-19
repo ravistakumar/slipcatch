@@ -1,0 +1,18 @@
+# node: --check parses a file and runs nothing (--check is protected by the built-in list).
+
+== node-check
+tool: node
+argv: ["node", "--check", "server.js"]
+files: node-src
+slip-file: server.js
+version: ["node", "--version"]
+
+== node-json-parse
+tool: node
+# A five-line script of the case's own parses settings.json with JSON.parse; only file slips, so
+# argument slips never score the script instead of node.
+argv: ["node", "read-config.js", "settings.json"]
+files: node-src
+slip-file: settings.json
+slips: drop-close drop-open drop-separator drop-quote swap-tokens
+version: ["node", "--version"]

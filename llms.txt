@@ -1,0 +1,28 @@
+# slipcatch
+
+> slipcatch plants one small slip at a time in a command-line tool's input (a typo in an option, a dropped value, a dropped bracket in a file), runs the tool safely, and scores the error message for coding agents: refused, on stderr, named or placed near the slip in the first 200 bytes, a suggested fix that works. For people who maintain a CLI, compiler, linter or SDK, and for skill authors. One Go binary, standard library only, no network of its own.
+
+Build: `git clone https://github.com/ravistakumar/slipcatch && cd slipcatch && make build` (Go 1.25 or later). Use: `bin/slipcatch lint CASES`, `bin/slipcatch slips CASES` (lists slips, runs nothing), `bin/slipcatch run CASES --out DIR`, then `bin/slipcatch report DIR` and `bin/slipcatch compare DIR_A DIR_B --fail-on PCT`; `bin/slipcatch score DIR` rescores a results folder and runs nothing (`--rerun CASES` judges S5 again, only for cases in the case files you name: it builds each slip again from them, runs it again, and takes fixes only from that fresh message); `bin/slipcatch table results --out .` writes the table pages. Exit status: 0 done, 1 a threshold failed (`compare --fail-on`, also when a tool is in one folder only), 2 called wrongly, 3 could not tell. Mechanical scores (S1 to S8) and the rule-judged score J1 are kept apart; J1 is not yet checked against human labels. Trust model: a case file is code and its author is trusted, so read a case before you run it; the never-run list is a denylist of known hazards, not a sandbox; a results folder is data and nothing in it is run. On macOS there is no sandbox.
+
+Skill for coding agents: `test-cli-error-messages` walks an agent through writing cases, running them, reading the worst messages and comparing. Install it with `npx skills add ravistakumar/slipcatch`, `/plugin install ravistakumar/slipcatch` in Claude Code, or `gh skill install ravistakumar/slipcatch test-cli-error-messages`; it needs the `slipcatch` program on PATH.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/README.md): what it is, the scores in plain words, commands, safety, adding a case
+- [Method](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/docs/method.md): what is measured, how runs are made, the headline, the limits
+- [Scores](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/docs/scores.md): each score's input, procedure, output and kind, with a real example
+- [Cases](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/docs/cases.md): the case format, every key, the slip kinds, the never-run list
+- [Safety](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/docs/safety.md): every guard, its test, and what is not protected
+- [Table](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/docs/table.md): how 17 well-known tools score on macOS, one row per tool and system, generated from results/
+- [table.json](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/docs/table.json): the table as JSON
+
+- [Demo](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/examples/demo/README.md): `make demo` scores a made-up tool, a fixed copy, and compares them
+
+## Skills
+
+- [test-cli-error-messages](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/skills/test-cli-error-messages/SKILL.md): write cases for a tool, run slipcatch, read the worst messages, change them, and compare
+
+## Optional
+
+- [Contributing](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/CONTRIBUTING.md): adding a case, reporting a bad score
+- [Security](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/SECURITY.md): what slipcatch runs and its guards

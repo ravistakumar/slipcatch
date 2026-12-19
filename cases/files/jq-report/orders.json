@@ -1,0 +1,8 @@
+{
+  "store": "north",
+  "orders": [
+    {"id": 101, "customer": "Ada", "items": [{"sku": "A1", "qty": 2, "price": 3.5}]},
+    {"id": 102, "customer": "Lin", "items": [{"sku": "B2", "qty": 1, "price": 12}, {"sku": "A1", "qty": 4, "price": 3.5}]},
+    {"id": 103, "customer": "Ada", "items": [{"sku": "C3", "qty": 3, "price": 2}]}
+  ]
+}

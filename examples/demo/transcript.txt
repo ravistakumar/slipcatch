@@ -1,0 +1,137 @@
+
+Building slipcatch from this checkout
+
+Step 1: one slip, by hand (live)
+greet is a made-up tool, a shell script. Version 1.0 goes first on PATH.
+
+$ PATH="$PWD/greet-1.0:$PATH"
+
+$ greet hello --name Ada --lang en
+Hello, Ada!
+(exit 0)
+An agent swaps two letters of an option:
+
+$ greet hello --anme Ada --lang en
+Error: invalid input
+(exit 1)
+The message does not say what is wrong or what to write, and it is on stdout.
+
+Step 2: the case and its slips (live)
+A case is one known-good command. slipcatch plants one slip at a time in it.
+
+$ cat greet.cases
+# greet: the known-good command, and which words take a value.
+== greet-hello
+tool: greet
+argv: ["greet", "hello", "--name", "Ada", "--lang", "en"]
+subcommand: 1
+takes-value: --name --lang
+version: ["greet", "--version"]
+
+$ slipcatch slips greet.cases
+greet-hello	flag-typo@2:2	argv[2]	"--name" -> "--anme"
+greet-hello	flag-typo@2:3	argv[2]	"--name" -> "--nmae"
+greet-hello	flag-typo@2:4	argv[2]	"--name" -> "--naem"
+greet-hello	flag-typo@4:2	argv[4]	"--lang" -> "--alng"
+greet-hello	flag-typo@4:3	argv[4]	"--lang" -> "--lnag"
+greet-hello	flag-typo@4:4	argv[4]	"--lang" -> "--lagn"
+greet-hello	subcommand-typo@1:0	argv[1]	"hello" -> "ehllo"
+greet-hello	subcommand-typo@1:1	argv[1]	"hello" -> "hlelo"
+greet-hello	subcommand-typo@1:3	argv[1]	"hello" -> "helol"
+greet-hello	missing-value@3	argv[3]	"Ada" -> ""
+greet-hello	missing-value@5	argv[5]	"en" -> ""
+greet-hello	swap@1	argv[1]	"hello --name" -> "--name hello"
+greet-hello	swap@2	argv[2]	"--name Ada" -> "Ada --name"
+greet-hello	swap@3	argv[3]	"Ada --lang" -> "--lang Ada"
+greet-hello	swap@4	argv[4]	"--lang en" -> "en --lang"
+slipcatch: 15 slips in 1 case (seed 1, max 20), fingerprint sha256:305420bf215b025c28e966fb3acb4e720b19b7a44dc33f0efa38d9b6d8828f39
+slips prints every slip that run would plant, and runs nothing.
+
+Step 3: score greet 1.0 (live)
+
+$ slipcatch run greet.cases --out before
+case greet-hello: control passed; 15 of 15 slips ran, 15 refused
+slipcatch: 15 slips on 1 tool, 15 refused, 0 placed near the slip, 0 fixes pass, 0 could not tell
+(exit 0)
+
+$ slipcatch report before
+slipcatch: report on 15 slips on 1 tool written to before: scorecard.json, scorecard.md, worst.md, rows.draft with 15 draft rows
+The first entry of before/worst.md, the message that helps an agent least:
+
+### greet-hello flag-typo@2:2
+
+Slip: flag-typo, "--name" to "--anme". Command: `greet hello --anme Ada --lang en`. Exit 1 (control 0).
+J1 fail: the head neither names nor places the slip; does not say what to write (T0). Named or placed near the slip in the head: no. Before the message: 0 bytes of 21.
+
+```text
+Error: invalid input
+```
+
+Step 4: better messages in greet 1.1, scored again (live)
+greet 1.1 writes to stderr, names the wrong word, and says what to write.
+
+$ PATH="$PWD/greet-1.1:$PATH"
+
+$ greet hello --anme Ada --lang en
+greet: unknown option '--anme'; did you mean '--name'?
+usage: greet hello --name NAME [--lang en|fr]
+(exit 2)
+
+$ slipcatch run greet.cases --out after
+case greet-hello: control passed; 15 of 15 slips ran, 15 refused
+slipcatch: 15 slips on 1 tool, 15 refused, 15 placed near the slip, 9 fixes pass, 0 could not tell
+(exit 0)
+
+$ slipcatch report after
+slipcatch: report on 15 slips on 1 tool written to after: scorecard.json, scorecard.md, worst.md, rows.draft with 2 draft rows
+The first entry of after/worst.md. J1 is judged by rule, and for a swap it looks
+for the two words in their first order (Ada --lang), which this message lacks:
+
+### greet-hello swap@3
+
+Slip: swap, "Ada --lang" to "--lang Ada". Command: `greet hello --name --lang Ada en`. Exit 2 (control 0).
+J1 fail: the head does not say what to write (T0). Named or placed near the slip in the head: yes. Before the message: 0 bytes of 130.
+
+```text
+greet: missing value for --name; write it right after the option, as in: --name Ada
+usage: greet hello --name NAME [--lang en|fr]
+```
+
+Step 5: compare the two runs (live)
+
+$ slipcatch compare before after
+Each share is k of n; both folders count n by the same rule, and a slip that could not tell (?) is in no n:
+  refused: n = slips that ran and could tell (S1 pass or fail)
+  on_stderr: n = refused slips (S2 pass or fail)
+  placed_in_head: n = refused slips that can be named or placed: every file slip, and argument slips with a word to name
+  fix_passes: n = refused slips whose fix was judged (S5 pass or fail; a fix not run is ?)
+greet refused: 100.0% (15/15) -> 100.0% (15/15), +0.0 points
+greet on_stderr: 0.0% (0/15) -> 100.0% (15/15), +100.0 points
+greet placed_in_head: 0.0% (0/15) -> 100.0% (15/15), +100.0 points
+greet fix_passes: 0.0% (0/15) -> 64.3% (9/14), +64.3 points (n 15 -> 14; could not tell 0 -> 0)
+slipcatch: compared 4 shares on 1 tool; no --fail-on threshold set
+(exit 0)
+In CI, compare --fail-on fails the build when a share drops. With the folders
+swapped, as if 1.1 were the old version and 1.0 the new one:
+
+$ slipcatch compare after before --fail-on 5
+Each share is k of n; both folders count n by the same rule, and a slip that could not tell (?) is in no n:
+  refused: n = slips that ran and could tell (S1 pass or fail)
+  on_stderr: n = refused slips (S2 pass or fail)
+  placed_in_head: n = refused slips that can be named or placed: every file slip, and argument slips with a word to name
+  fix_passes: n = refused slips whose fix was judged (S5 pass or fail; a fix not run is ?)
+greet refused: 100.0% (15/15) -> 100.0% (15/15), +0.0 points
+greet on_stderr: 100.0% (15/15) -> 0.0% (0/15), -100.0 points, DROPPED past the threshold
+greet placed_in_head: 100.0% (15/15) -> 0.0% (0/15), -100.0 points, DROPPED past the threshold
+greet fix_passes: 64.3% (9/14) -> 0.0% (0/15), -64.3 points (n 14 -> 15; could not tell 0 -> 0), DROPPED past the threshold
+slipcatch: FAILED: 3 of 4 shares dropped by more than 5 points
+(exit 1)
+
+What happened
+- slipcatch planted one slip at a time in a known-good command and ran each one,
+  in a fresh folder with an empty HOME.
+- greet 1.0 refused every slip, but its message never named the slip, went to
+  stdout, and proposed nothing. greet 1.1 names every slip on stderr, and for each
+  typo its own suggestion, run again, gives the control's output.
+- compare shows the change for each share. With --fail-on it exits 1 when a share
+  drops by more than the threshold, so CI can stop a release that makes messages worse.

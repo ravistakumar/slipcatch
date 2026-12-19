@@ -1,0 +1,226 @@
+{
+  "format": "slipcatch scorecard 1",
+  "lab": "0.1.0-dev",
+  "os": "darwin",
+  "arch": "arm64",
+  "seed": 1,
+  "max": 2,
+  "fingerprint": "sha256:8361d4fa54fa3b27e6b6a96a84d018e506b833f840d8ab2ba6335cc16929f2a5",
+  "rules": {
+    "places": "places v1",
+    "suggestions": "suggestions v1",
+    "j1": "j1 v1",
+    "s7": "s7 v1"
+  },
+  "j1_rule": "j1 v1, suggestions v1, places v1",
+  "j1_note": "not yet checked against human labels",
+  "slips": 2,
+  "tools": [
+    {
+      "tool": "awk",
+      "versions": [
+        "awk version 20200816"
+      ],
+      "cases": [
+        "awk-program-file"
+      ],
+      "slips": 2,
+      "could_not_tell": 0,
+      "accepted": 0,
+      "headline": {
+        "refused": {
+          "k": 2,
+          "n": 2,
+          "pct": 100,
+          "lo": 34.2,
+          "hi": 100
+        },
+        "on_stderr": {
+          "k": 2,
+          "n": 2,
+          "pct": 100,
+          "lo": 34.2,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 2,
+          "n": 2,
+          "pct": 100,
+          "lo": 34.2,
+          "hi": 100
+        },
+        "fix_passes": {
+          "k": 0,
+          "n": 2,
+          "pct": 0,
+          "lo": 0,
+          "hi": 65.8
+        }
+      },
+      "j1": {
+        "k": 0,
+        "n": 2,
+        "pct": 0,
+        "lo": 0,
+        "hi": 65.8
+      },
+      "scores": {
+        "s1": {
+          "pass": 2,
+          "fail": 0,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 2,
+          "fail": 0,
+          "n-a": 0,
+          "?": 0
+        },
+        "s3": {
+          "pass": 2,
+          "fail": 0,
+          "n-a": 0,
+          "?": 0
+        },
+        "s4": {
+          "pass": 0,
+          "fail": 2,
+          "n-a": 0,
+          "?": 0
+        },
+        "s5": {
+          "pass": 0,
+          "fail": 2,
+          "n-a": 0,
+          "?": 0
+        },
+        "s6": {
+          "pass": 0,
+          "fail": 0,
+          "n-a": 2,
+          "?": 0
+        },
+        "s7": {
+          "pass": 2,
+          "fail": 0,
+          "n-a": 0,
+          "?": 0
+        },
+        "s8": {
+          "pass": 2,
+          "fail": 0,
+          "n-a": 0,
+          "?": 0
+        },
+        "j1": {
+          "pass": 0,
+          "fail": 2,
+          "n-a": 0,
+          "?": 0
+        }
+      },
+      "kinds": [
+        {
+          "kind": "swap-tokens",
+          "slips": 2,
+          "could_not_tell": 0,
+          "accepted": 0,
+          "headline": {
+            "refused": {
+              "k": 2,
+              "n": 2,
+              "pct": 100,
+              "lo": 34.2,
+              "hi": 100
+            },
+            "on_stderr": {
+              "k": 2,
+              "n": 2,
+              "pct": 100,
+              "lo": 34.2,
+              "hi": 100
+            },
+            "placed_in_head": {
+              "k": 2,
+              "n": 2,
+              "pct": 100,
+              "lo": 34.2,
+              "hi": 100
+            },
+            "fix_passes": {
+              "k": 0,
+              "n": 2,
+              "pct": 0,
+              "lo": 0,
+              "hi": 65.8
+            }
+          },
+          "j1": {
+            "k": 0,
+            "n": 2,
+            "pct": 0,
+            "lo": 0,
+            "hi": 65.8
+          },
+          "scores": {
+            "s1": {
+              "pass": 2,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "s2": {
+              "pass": 2,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "s3": {
+              "pass": 2,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "s4": {
+              "pass": 0,
+              "fail": 2,
+              "n-a": 0,
+              "?": 0
+            },
+            "s5": {
+              "pass": 0,
+              "fail": 2,
+              "n-a": 0,
+              "?": 0
+            },
+            "s6": {
+              "pass": 0,
+              "fail": 0,
+              "n-a": 2,
+              "?": 0
+            },
+            "s7": {
+              "pass": 2,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "s8": {
+              "pass": 2,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "j1": {
+              "pass": 0,
+              "fail": 2,
+              "n-a": 0,
+              "?": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

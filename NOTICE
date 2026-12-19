@@ -1,0 +1,26 @@
+slipcatch
+Copyright 2026 Ravi Subedi
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Parts of this product are adapted from throwline (https://github.com/ravistakumar/throwline),
+Copyright 2026 Ravi Subedi, licensed under the Apache License, Version 2.0. The files below
+say so in a header comment:
+
+- internal/runner/procgroup_unix.go: the process group and its kill on time-out, from
+  throwline internal/replay/procgroup_unix.go.
+- internal/runner/root.go: the fresh root with work/, home/ and tmp/, and its removal, from
+  throwline internal/replay/script.go.
+- internal/cases/parse.go: the "== ID" and "key: value" block reader, from throwline
+  internal/row/parse.go.
+- scripts/links.sh: the relative-link checker, from throwline scripts/links.sh.
+- scripts/dist.sh: the release archive builder, from throwline scripts/dist.sh.
+- examples/demo/run.sh: the demo's shape (temporary directory, say/note/show, KEEP=1), from
+  throwline examples/demo/run.sh.
+- scripts/demo-check.sh: the transcript check, from throwline scripts/demo-check.sh.
+- scripts/demo-gif.py: the GIF renderer, from throwline scripts/demo-gif.py.
+
+These files also follow throwline's structure and wording closely, without a header comment:
+internal/cli/cli.go (the command table and help), internal/table/pages.go (the generated pages, from
+throwline internal/gen), internal/cases/problem.go (problem codes and messages), and under .github/:
+workflows/ci.yml, workflows/release.yml, dependabot.yml and the issue forms.

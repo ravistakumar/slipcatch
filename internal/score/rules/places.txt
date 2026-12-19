@@ -1,0 +1,15 @@
+# S4 place patterns: how a message reports a place in an input file. One pattern per line: an ID,
+# one tab, then an RE2 regular expression. Named groups: file, line, col (1-based) and pos (a 0-based
+# byte offset). At a given start offset the first pattern in this list wins, so the more specific
+# patterns come first. A caret under a quoted input line is found by code, with the ID "caret".
+# Change the version line whenever a pattern changes: every score records it.
+version: places v1
+arrow	--> (?P<file>[^\s:'"()]+):(?P<line>\d+):(?P<col>\d+)
+file-line-col	(?P<file>[^\s:'"()]+):(?P<line>\d+):(?P<col>\d+)
+file-line	(?P<file>[^\s:'"()]+):(?P<line>\d+)
+line-comma-column	(?i)\bline (?P<line>\d+), column (?P<col>\d+)
+line-column	(?i)\bline (?P<line>\d+),? col(?:umn)? (?P<col>\d+)
+at-position	(?i)\bat position (?P<pos>\d+)
+source-line	(?i)\bsource line:? (?P<line>\d+)
+file-at-line	\bat (?P<file>[^\s:'"()]+) line (?P<line>\d+)
+line-only	(?i)\bline (?P<line>\d+)\b

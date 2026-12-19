@@ -1,0 +1,728 @@
+{
+  "format": "slipcatch scorecard 1",
+  "lab": "0.1.0-dev",
+  "os": "darwin",
+  "arch": "arm64",
+  "seed": 1,
+  "max": 4,
+  "fingerprint": "sha256:4990373b98d115b8279e33bc98124361a6f087843e73f091f44f2a111daa81ec",
+  "rules": {
+    "places": "places v1",
+    "suggestions": "suggestions v1",
+    "j1": "j1 v1",
+    "s7": "s7 v1"
+  },
+  "j1_rule": "j1 v1, suggestions v1, places v1",
+  "j1_note": "not yet checked against human labels",
+  "slips": 16,
+  "tools": [
+    {
+      "tool": "jq",
+      "versions": [
+        "jq-1.7.1-apple"
+      ],
+      "cases": [
+        "jq-arg",
+        "jq-args",
+        "jq-from-file",
+        "jq-json"
+      ],
+      "slips": 16,
+      "could_not_tell": 0,
+      "accepted": 4,
+      "headline": {
+        "refused": {
+          "k": 12,
+          "n": 16,
+          "pct": 75,
+          "lo": 50.5,
+          "hi": 89.8
+        },
+        "on_stderr": {
+          "k": 12,
+          "n": 12,
+          "pct": 100,
+          "lo": 75.8,
+          "hi": 100
+        },
+        "placed_in_head": {
+          "k": 12,
+          "n": 12,
+          "pct": 100,
+          "lo": 75.8,
+          "hi": 100
+        },
+        "fix_passes": {
+          "k": 0,
+          "n": 12,
+          "pct": 0,
+          "lo": 0,
+          "hi": 24.2
+        }
+      },
+      "j1": {
+        "k": 0,
+        "n": 12,
+        "pct": 0,
+        "lo": 0,
+        "hi": 24.2
+      },
+      "scores": {
+        "s1": {
+          "pass": 12,
+          "fail": 4,
+          "n-a": 0,
+          "?": 0
+        },
+        "s2": {
+          "pass": 12,
+          "fail": 0,
+          "n-a": 4,
+          "?": 0
+        },
+        "s3": {
+          "pass": 6,
+          "fail": 6,
+          "n-a": 4,
+          "?": 0
+        },
+        "s4": {
+          "pass": 2,
+          "fail": 4,
+          "n-a": 10,
+          "?": 0
+        },
+        "s5": {
+          "pass": 0,
+          "fail": 12,
+          "n-a": 4,
+          "?": 0
+        },
+        "s6": {
+          "pass": 0,
+          "fail": 0,
+          "n-a": 16,
+          "?": 0
+        },
+        "s7": {
+          "pass": 15,
+          "fail": 0,
+          "n-a": 1,
+          "?": 0
+        },
+        "s8": {
+          "pass": 12,
+          "fail": 0,
+          "n-a": 4,
+          "?": 0
+        },
+        "j1": {
+          "pass": 0,
+          "fail": 12,
+          "n-a": 4,
+          "?": 0
+        }
+      },
+      "kinds": [
+        {
+          "kind": "flag-typo",
+          "slips": 5,
+          "could_not_tell": 0,
+          "accepted": 0,
+          "headline": {
+            "refused": {
+              "k": 5,
+              "n": 5,
+              "pct": 100,
+              "lo": 56.6,
+              "hi": 100
+            },
+            "on_stderr": {
+              "k": 5,
+              "n": 5,
+              "pct": 100,
+              "lo": 56.6,
+              "hi": 100
+            },
+            "placed_in_head": {
+              "k": 5,
+              "n": 5,
+              "pct": 100,
+              "lo": 56.6,
+              "hi": 100
+            },
+            "fix_passes": {
+              "k": 0,
+              "n": 5,
+              "pct": 0,
+              "lo": 0,
+              "hi": 43.4
+            }
+          },
+          "j1": {
+            "k": 0,
+            "n": 5,
+            "pct": 0,
+            "lo": 0,
+            "hi": 43.4
+          },
+          "scores": {
+            "s1": {
+              "pass": 5,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "s2": {
+              "pass": 5,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "s3": {
+              "pass": 5,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "s4": {
+              "pass": 0,
+              "fail": 0,
+              "n-a": 5,
+              "?": 0
+            },
+            "s5": {
+              "pass": 0,
+              "fail": 5,
+              "n-a": 0,
+              "?": 0
+            },
+            "s6": {
+              "pass": 0,
+              "fail": 0,
+              "n-a": 5,
+              "?": 0
+            },
+            "s7": {
+              "pass": 5,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "s8": {
+              "pass": 5,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "j1": {
+              "pass": 0,
+              "fail": 5,
+              "n-a": 0,
+              "?": 0
+            }
+          }
+        },
+        {
+          "kind": "missing-operand",
+          "slips": 1,
+          "could_not_tell": 0,
+          "accepted": 1,
+          "headline": {
+            "refused": {
+              "k": 0,
+              "n": 1,
+              "pct": 0,
+              "lo": 0,
+              "hi": 79.3
+            },
+            "on_stderr": {
+              "k": 0,
+              "n": 0,
+              "pct": 0,
+              "lo": 0,
+              "hi": 0,
+              "no_data": true
+            },
+            "placed_in_head": {
+              "k": 0,
+              "n": 0,
+              "pct": 0,
+              "lo": 0,
+              "hi": 0,
+              "no_data": true
+            },
+            "fix_passes": {
+              "k": 0,
+              "n": 0,
+              "pct": 0,
+              "lo": 0,
+              "hi": 0,
+              "no_data": true
+            }
+          },
+          "j1": {
+            "k": 0,
+            "n": 0,
+            "pct": 0,
+            "lo": 0,
+            "hi": 0,
+            "no_data": true
+          },
+          "scores": {
+            "s1": {
+              "pass": 0,
+              "fail": 1,
+              "n-a": 0,
+              "?": 0
+            },
+            "s2": {
+              "pass": 0,
+              "fail": 0,
+              "n-a": 1,
+              "?": 0
+            },
+            "s3": {
+              "pass": 0,
+              "fail": 0,
+              "n-a": 1,
+              "?": 0
+            },
+            "s4": {
+              "pass": 0,
+              "fail": 0,
+              "n-a": 1,
+              "?": 0
+            },
+            "s5": {
+              "pass": 0,
+              "fail": 0,
+              "n-a": 1,
+              "?": 0
+            },
+            "s6": {
+              "pass": 0,
+              "fail": 0,
+              "n-a": 1,
+              "?": 0
+            },
+            "s7": {
+              "pass": 0,
+              "fail": 0,
+              "n-a": 1,
+              "?": 0
+            },
+            "s8": {
+              "pass": 0,
+              "fail": 0,
+              "n-a": 1,
+              "?": 0
+            },
+            "j1": {
+              "pass": 0,
+              "fail": 0,
+              "n-a": 1,
+              "?": 0
+            }
+          }
+        },
+        {
+          "kind": "swap",
+          "slips": 3,
+          "could_not_tell": 0,
+          "accepted": 2,
+          "headline": {
+            "refused": {
+              "k": 1,
+              "n": 3,
+              "pct": 33.3,
+              "lo": 6.1,
+              "hi": 79.2
+            },
+            "on_stderr": {
+              "k": 1,
+              "n": 1,
+              "pct": 100,
+              "lo": 20.7,
+              "hi": 100
+            },
+            "placed_in_head": {
+              "k": 1,
+              "n": 1,
+              "pct": 100,
+              "lo": 20.7,
+              "hi": 100
+            },
+            "fix_passes": {
+              "k": 0,
+              "n": 1,
+              "pct": 0,
+              "lo": 0,
+              "hi": 79.3
+            }
+          },
+          "j1": {
+            "k": 0,
+            "n": 1,
+            "pct": 0,
+            "lo": 0,
+            "hi": 79.3
+          },
+          "scores": {
+            "s1": {
+              "pass": 1,
+              "fail": 2,
+              "n-a": 0,
+              "?": 0
+            },
+            "s2": {
+              "pass": 1,
+              "fail": 0,
+              "n-a": 2,
+              "?": 0
+            },
+            "s3": {
+              "pass": 1,
+              "fail": 0,
+              "n-a": 2,
+              "?": 0
+            },
+            "s4": {
+              "pass": 0,
+              "fail": 0,
+              "n-a": 3,
+              "?": 0
+            },
+            "s5": {
+              "pass": 0,
+              "fail": 1,
+              "n-a": 2,
+              "?": 0
+            },
+            "s6": {
+              "pass": 0,
+              "fail": 0,
+              "n-a": 3,
+              "?": 0
+            },
+            "s7": {
+              "pass": 3,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "s8": {
+              "pass": 1,
+              "fail": 0,
+              "n-a": 2,
+              "?": 0
+            },
+            "j1": {
+              "pass": 0,
+              "fail": 1,
+              "n-a": 2,
+              "?": 0
+            }
+          }
+        },
+        {
+          "kind": "drop-close",
+          "slips": 2,
+          "could_not_tell": 0,
+          "accepted": 0,
+          "headline": {
+            "refused": {
+              "k": 2,
+              "n": 2,
+              "pct": 100,
+              "lo": 34.2,
+              "hi": 100
+            },
+            "on_stderr": {
+              "k": 2,
+              "n": 2,
+              "pct": 100,
+              "lo": 34.2,
+              "hi": 100
+            },
+            "placed_in_head": {
+              "k": 2,
+              "n": 2,
+              "pct": 100,
+              "lo": 34.2,
+              "hi": 100
+            },
+            "fix_passes": {
+              "k": 0,
+              "n": 2,
+              "pct": 0,
+              "lo": 0,
+              "hi": 65.8
+            }
+          },
+          "j1": {
+            "k": 0,
+            "n": 2,
+            "pct": 0,
+            "lo": 0,
+            "hi": 65.8
+          },
+          "scores": {
+            "s1": {
+              "pass": 2,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "s2": {
+              "pass": 2,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "s3": {
+              "pass": 0,
+              "fail": 2,
+              "n-a": 0,
+              "?": 0
+            },
+            "s4": {
+              "pass": 0,
+              "fail": 2,
+              "n-a": 0,
+              "?": 0
+            },
+            "s5": {
+              "pass": 0,
+              "fail": 2,
+              "n-a": 0,
+              "?": 0
+            },
+            "s6": {
+              "pass": 0,
+              "fail": 0,
+              "n-a": 2,
+              "?": 0
+            },
+            "s7": {
+              "pass": 2,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "s8": {
+              "pass": 2,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "j1": {
+              "pass": 0,
+              "fail": 2,
+              "n-a": 0,
+              "?": 0
+            }
+          }
+        },
+        {
+          "kind": "drop-quote",
+          "slips": 1,
+          "could_not_tell": 0,
+          "accepted": 0,
+          "headline": {
+            "refused": {
+              "k": 1,
+              "n": 1,
+              "pct": 100,
+              "lo": 20.7,
+              "hi": 100
+            },
+            "on_stderr": {
+              "k": 1,
+              "n": 1,
+              "pct": 100,
+              "lo": 20.7,
+              "hi": 100
+            },
+            "placed_in_head": {
+              "k": 1,
+              "n": 1,
+              "pct": 100,
+              "lo": 20.7,
+              "hi": 100
+            },
+            "fix_passes": {
+              "k": 0,
+              "n": 1,
+              "pct": 0,
+              "lo": 0,
+              "hi": 79.3
+            }
+          },
+          "j1": {
+            "k": 0,
+            "n": 1,
+            "pct": 0,
+            "lo": 0,
+            "hi": 79.3
+          },
+          "scores": {
+            "s1": {
+              "pass": 1,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "s2": {
+              "pass": 1,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "s3": {
+              "pass": 0,
+              "fail": 1,
+              "n-a": 0,
+              "?": 0
+            },
+            "s4": {
+              "pass": 0,
+              "fail": 1,
+              "n-a": 0,
+              "?": 0
+            },
+            "s5": {
+              "pass": 0,
+              "fail": 1,
+              "n-a": 0,
+              "?": 0
+            },
+            "s6": {
+              "pass": 0,
+              "fail": 0,
+              "n-a": 1,
+              "?": 0
+            },
+            "s7": {
+              "pass": 1,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "s8": {
+              "pass": 1,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "j1": {
+              "pass": 0,
+              "fail": 1,
+              "n-a": 0,
+              "?": 0
+            }
+          }
+        },
+        {
+          "kind": "swap-tokens",
+          "slips": 4,
+          "could_not_tell": 0,
+          "accepted": 1,
+          "headline": {
+            "refused": {
+              "k": 3,
+              "n": 4,
+              "pct": 75,
+              "lo": 30.1,
+              "hi": 95.4
+            },
+            "on_stderr": {
+              "k": 3,
+              "n": 3,
+              "pct": 100,
+              "lo": 43.9,
+              "hi": 100
+            },
+            "placed_in_head": {
+              "k": 3,
+              "n": 3,
+              "pct": 100,
+              "lo": 43.9,
+              "hi": 100
+            },
+            "fix_passes": {
+              "k": 0,
+              "n": 3,
+              "pct": 0,
+              "lo": 0,
+              "hi": 56.1
+            }
+          },
+          "j1": {
+            "k": 0,
+            "n": 3,
+            "pct": 0,
+            "lo": 0,
+            "hi": 56.1
+          },
+          "scores": {
+            "s1": {
+              "pass": 3,
+              "fail": 1,
+              "n-a": 0,
+              "?": 0
+            },
+            "s2": {
+              "pass": 3,
+              "fail": 0,
+              "n-a": 1,
+              "?": 0
+            },
+            "s3": {
+              "pass": 0,
+              "fail": 3,
+              "n-a": 1,
+              "?": 0
+            },
+            "s4": {
+              "pass": 2,
+              "fail": 1,
+              "n-a": 1,
+              "?": 0
+            },
+            "s5": {
+              "pass": 0,
+              "fail": 3,
+              "n-a": 1,
+              "?": 0
+            },
+            "s6": {
+              "pass": 0,
+              "fail": 0,
+              "n-a": 4,
+              "?": 0
+            },
+            "s7": {
+              "pass": 4,
+              "fail": 0,
+              "n-a": 0,
+              "?": 0
+            },
+            "s8": {
+              "pass": 3,
+              "fail": 0,
+              "n-a": 1,
+              "?": 0
+            },
+            "j1": {
+              "pass": 0,
+              "fail": 3,
+              "n-a": 1,
+              "?": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

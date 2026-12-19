@@ -1,0 +1,10 @@
+# ruby: -c checks the syntax and runs nothing. -c is protected; --disable is not in takes-value,
+# because with its value dropped it would take -c as its value.
+
+== ruby-syntax
+tool: ruby
+argv: ["ruby", "--disable=gems", "-c", "tasks.rb"]
+files: ruby-script
+slip-file: tasks.rb
+protect: -c
+version: ["ruby", "--version"]

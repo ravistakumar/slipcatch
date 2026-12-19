@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "slipcatch",
+  "version": "0.1.0",
+  "description": "Plants one small slip at a time in a command-line tool's input and scores the error messages that come back, for coding agents. One skill: write cases, run them, read the worst messages, change the tool, compare. The skill needs the slipcatch program on PATH.",
+  "author": { "name": "Ravi Subedi", "url": "https://github.com/ravistakumar" },
+  "homepage": "https://github.com/ravistakumar/slipcatch",
+  "repository": "https://github.com/ravistakumar/slipcatch",
+  "license": "Apache-2.0",
+  "keywords": ["error-messages", "cli", "command-line", "agent-experience", "developer-experience", "agent-skills"]
+}

@@ -1,0 +1,8 @@
+# want: E-CASE-PROTECTED
+# takes-value names -i, a protected token: dropping its value would turn "sed -i '' s/a/b/ f"
+# into an in-place edit with the suffix "s/a/b/".
+== protected-takes-value
+tool: sed
+argv: ["sed", "-i", "", "s/a/b/", "f.txt"]
+takes-value: -i
+version: ["sed", "--version"]

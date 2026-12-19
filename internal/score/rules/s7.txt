@@ -1,0 +1,24 @@
+# S7 lexicons for the last line: words that say a run went well (success) and words that say it
+# failed (error). One pattern per line: a part (success or error), one tab, then an RE2 regular
+# expression. Change the version line whenever a pattern changes: every S7 result records it.
+version: s7 v1
+success	(?i)(?:^|[^-\w])ok\b
+success	(?i)\bdone\b
+success	(?i)\bsuccess(?:ful(?:ly)?)?\b
+success	(?i)\bpassed\b
+success	(?i)\bcomplete[ds]?\b
+success	(?i)\bfinished\b
+success	(?i)\bno (?:errors|issues|problems)\b
+success	(?i)(?:^|\D)0 errors\b
+success	[✓✔]
+error	(?i)\berror\b
+error	(?i)\bfatal\b
+error	(?i)\bfail(?:ed|ure)?\b
+error	(?i)\binvalid\b
+error	(?i)\bunknown\b
+error	(?i)\bcannot\b|\bcan't\b|\bcould not\b
+error	(?i)\bnot found\b
+error	(?i)\bno such\b
+error	(?i)\bdenied\b
+error	(?i)\bunexpected\b
+error	(?i)\bsyntax\b

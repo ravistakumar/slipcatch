@@ -1,0 +1,7 @@
+.superpowers/
+LAUNCH.md
+/bin/
+/dist/
+.DS_Store
+.claude/
+/out/

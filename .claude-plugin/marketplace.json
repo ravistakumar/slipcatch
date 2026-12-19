@@ -1,0 +1,14 @@
+{
+  "name": "slipcatch",
+  "description": "slipcatch: scores a command-line tool's error messages for coding agents",
+  "owner": { "name": "Ravi Subedi" },
+  "plugins": [
+    {
+      "name": "slipcatch",
+      "source": "./",
+      "description": "Plants one small slip at a time in a command-line tool's input and scores the error messages that come back, for coding agents.",
+      "category": "developer-tools",
+      "tags": ["error-messages", "cli", "testing"]
+    }
+  ]
+}

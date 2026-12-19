@@ -1,0 +1,16 @@
+{
+  "service": "billing",
+  "port": 8080,
+  "debug": false,
+  "database": {
+    "host": "db.internal",
+    "name": "billing",
+    "pool": {"min": 2, "max": 10}
+  },
+  "features": ["invoices", "refunds", "exports"],
+  "retry": {"attempts": 3, "backoff_ms": [100, 400, 1600]},
+  "owners": [
+    {"team": "payments", "channel": "#payments"},
+    {"team": "platform", "channel": "#platform"}
+  ]
+}

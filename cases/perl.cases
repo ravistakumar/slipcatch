@@ -1,0 +1,12 @@
+# perl: -c compiles and does not run the main program. -c is protected, so no slip moves it and
+# perl never runs report.pl; even then the script only prints.
+
+== perl-compile-check
+tool: perl
+argv: ["perl", "-w", "-c", "report.pl"]
+files: perl-script
+slip-file: report.pl
+# perl -c prints "report.pl syntax OK" on stderr.
+control-stderr: any
+protect: -c
+version: ["perl", "--version"]
