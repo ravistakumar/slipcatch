@@ -559,9 +559,18 @@ func hostVar(name string) bool {
 // offlineHost reports whether a bare host (with an optional port) cannot reach another machine:
 // localhost, or a name that ends in .invalid.
 func offlineHost(v string) bool {
+	// Only a plain host name, with an optional port, can be judged by its suffix: a value such as
+	// "evil.example/x.invalid" or "evil.example?.invalid" ends in .invalid, but a tool may read the
+	// host as evil.example.
+	if !plainHost.MatchString(v) {
+		return false
+	}
 	h := strings.ToLower(stripPort(v))
 	return h == "localhost" || strings.HasSuffix(h, ".invalid")
 }
+
+// plainHost is a DNS host name made of letters, digits and inner hyphens, with an optional :port.
+var plainHost = regexp.MustCompile(`^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)*(:[0-9]{1,5})?$`)
 
 // stripPort removes a :port from host, and the brackets of an IPv6 address.
 func stripPort(host string) string {
