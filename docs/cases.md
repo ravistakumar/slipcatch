@@ -122,8 +122,10 @@ The rules, checked by `lint` and again by the runner, which drops a line that br
   (`$ROOT/home/gh` is fine) (`E-CASE-ENV-VALUE`).
 - **A value reaches no network host.** A URL must be `unix://`, or have a host that ends in
   `.invalid`, which never resolves; a scheme-less `//host` is refused. A variable whose name ends
-  in `HOST` and holds a bare host must name `localhost` or a host that ends in `.invalid`
-  (`E-CASE-ENV-VALUE`).
+  in `HOST` and holds a bare host must name `localhost` or a host that ends in `.invalid`, written
+  as a plain host name: letters, digits, dots and inner hyphens, with an optional `:port`. So
+  `evil.example/x.invalid` is refused although it ends in `.invalid`, because a tool may read its
+  host as `evil.example` (`E-CASE-ENV-VALUE`).
 
 Whatever a case says, the wrapper shell never gets `SHELLOPTS`, `BASHOPTS`, `ENV`, `BASH_ENV`,
 `CDPATH`, `IFS` or `PS4`. The record stores the whole environment, the case's lines included, with

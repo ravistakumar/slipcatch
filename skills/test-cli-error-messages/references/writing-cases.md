@@ -197,7 +197,9 @@ The rules for values, which lint checks and the runner checks again:
   letter case) unless it is under `$ROOT`, and no leading `~`.
 - `DOCKER_CONFIG` and `GH_CONFIG_DIR` are empty, `$ROOT`, or a folder under `$ROOT` with no `..`.
 - No URL other than `unix://`, unless its host ends in `.invalid`. `GH_HOST` holds `localhost` or a
-  name that ends in `.invalid`, which never resolves, as in `GH_HOST=no-such-host.invalid`.
+  name that ends in `.invalid`, which never resolves, as in `GH_HOST=no-such-host.invalid`. It
+  must be a plain host name (letters, digits, dots and inner hyphens, with an optional `:port`):
+  `evil.example/x.invalid` is refused.
 
 A case with six wrong lines gave:
 
