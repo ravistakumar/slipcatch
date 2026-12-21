@@ -248,8 +248,13 @@ func TestTimeoutKillsTheProcessGroup(t *testing.T) {
 	if err != nil {
 		t.Fatalf("no pid in %q", res.out.bytes())
 	}
-	time.Sleep(100 * time.Millisecond)
-	if err := syscall.Kill(pid, 0); err == nil {
+	// A killed child stays in the process table until its new parent reaps it: ask for 2 seconds.
+	gone := false
+	for i := 0; i < 40 && !gone; i++ {
+		time.Sleep(50 * time.Millisecond)
+		gone = syscall.Kill(pid, 0) != nil
+	}
+	if !gone {
 		_ = syscall.Kill(pid, syscall.SIGKILL)
 		t.Error("the background child outlived the time-out")
 	}
