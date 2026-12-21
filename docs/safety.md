@@ -21,9 +21,11 @@ protected.
   DIR --rerun CASES...` builds each slip again from the case files you name, for cases matched
   byte for byte, with the fixture from your own case folder, runs it again, and takes fixes only
   from that fresh message (guard 15). No edit, argv or fix text stored in the folder is run.
-- **On Linux, in CI, with a network namespace, the guards are strong. On macOS there is no
-  sandbox at all.** The guards there are the never-run list, the argv rules, the protected tokens,
-  the throwaway root, the fixed environment and the limits.
+- **On Linux, with a network namespace, a run has no network and leaves no process behind. On
+  macOS there is no sandbox at all.** The guards on macOS are the never-run list, the argv rules,
+  the protected tokens, the throwaway root, the fixed environment and the limits. Nothing has run
+  on Linux yet: the first CI run will be the first, so until it passes, read each line about Linux
+  on this page as what the code is written to do.
 
 ## The guards
 
@@ -95,6 +97,11 @@ Read this before running cases you did not write, and before running any `care` 
   restrict unprivileged user namespaces), safe cases
   still run, with the network on; only care cases are refused. A leftover process is then killed
   only if its environment still holds the run's `HOME`, and only if it exists when the run ends.
+- **With the namespace, the tool is process 1 of its own process namespace.** The kernel delivers
+  a signal to that process only when the process has set a handler for it; a kill from outside,
+  which is how a run is ended, still works (`pid_namespaces(7)`). So a tool that goes past the
+  file-size limit may get a write error instead of being ended, and a tool that signals itself may
+  keep running. This is read from the kernel's documentation and has not been seen in a run.
 
 **Everywhere:**
 

@@ -18,9 +18,18 @@ MCP server's schemas).
 
 ## Status
 
-Not run yet. No result in this repository comes from this file. The queries were written by the
-author of the skill, so they share that author's blind spots; queries taken from real agent
-sessions would be better.
+Not run yet in an agent, by the method below. The queries were written by the author of the
+skill, so they share that author's blind spots; queries taken from real agent sessions would be
+better.
+
+One weaker check was made on 2026-12-21, with no agent and no installed skill. Each query was
+shown three times to a new session of a Claude Opus model (the exact version was not recorded),
+together with this skill's description and the descriptions of nine other skills, in three
+different orders, and the model was asked which one skill it would load, or none. All 10 `true`
+queries chose this skill 3 times of 3, and no `false` query chose it in any run: 20 of 20 by the
+rule in step 4. It is not this eval, and counts for less. A model that must pick from a list reads
+every description, which an agent at work may not; the three runs gave the same answers, so they
+are not three independent samples; and no session used the skill.
 
 ## How to run them
 

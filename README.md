@@ -43,8 +43,10 @@ git, go, gofmt, make, node, openssl, perl, python3, ruby, sqlite3, tar) are in
 [docs/table.md](docs/table.md), with one page per tool in [docs/tools/](docs/tools/).
 
 > Status: v0.1, not released. The engine, the scores and the cases work and are tested on macOS.
-> The committed table is macOS only; Linux results will come from CI, where the network sandbox
-> is also checked. J1, the one rule-judged score, is not yet checked against human labels.
+> Nothing has run on Linux yet: the first CI run will be the first, and it also checks the Linux
+> network sandbox. The committed table is macOS only. J1, the one rule-judged score, is not yet
+> checked against human labels. The GitHub Action has not run on GitHub, the install lines below
+> have not been run, and the skill's trigger evals have not been run in an agent.
 >
 > **Trust model.** A case file is code: whoever wrote it decides what runs, so read a case before
 > you run it. The never-run list is a denylist of known hazards, not a sandbox. A results folder is

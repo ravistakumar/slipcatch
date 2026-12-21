@@ -72,8 +72,8 @@ standard library only, for macOS and Linux.
   and never run in CI.
 - **Docs**: `docs/method.md`, `docs/scores.md`, `docs/cases.md`, `docs/safety.md` and
   `docs/releasing.md`.
-- **One Agent Skill**, `test-cli-error-messages`, with trigger evals in `evals/`, and a composite
-  GitHub Action in `action.yml`.
+- **One Agent Skill**, `test-cli-error-messages`, with trigger evals in `evals/` (not yet run in
+  an agent), and a composite GitHub Action in `action.yml`.
 - A demo (make demo): scores a made-up tool, a fixed copy, and compares them; CI checks its
   transcript on macOS and Linux.
 - **Make targets**: `build`, `test`, `check` (with `table-check`), `table`, `table-check`, `e2e`,

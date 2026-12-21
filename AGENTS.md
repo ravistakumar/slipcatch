@@ -163,6 +163,7 @@ no line saying that a tool wrote the change. The person who submits a change ans
 ## Where things stand
 
 v0.1 is not released. The committed table is macOS only (`results/darwin/`, 17 tools, 495
-slips); Linux results come from CI, which also checks the Linux network sandbox. J1 is not yet
-checked against human labels. On macOS a child that calls `setsid` outlives its run; nothing
-catches it there.
+slips). Nothing has run on Linux yet, and CI has not run: the first push will be the first run of
+both, and of the Action. Linux results come from CI, which also checks the Linux network sandbox.
+J1 is not yet checked against human labels, and the skill's trigger evals have not been run in an
+agent. On macOS a child that calls `setsid` outlives its run; nothing catches it there.
