@@ -100,8 +100,9 @@ command you meant:
 7. On macOS there is no network sandbox. A fake HOME and a fresh folder do not stop a tool that
    opens an absolute path it builds itself or a connection; only the choice of command does.
 
-What slipcatch refuses, whatever a case says. It checks the name in argv and also the real file
-behind it, so a link named `erase` that points to `rm` is refused too:
+What slipcatch refuses, whatever a case says. It checks the name in argv in any letter case, also
+as `gnurm` or `uu-rm` (and as `grm` where it is the program itself), and it checks every file name
+on the way to the real file behind it, so a link named `erase` that points to `rm` is refused too:
 
 - Programs it never runs: `rm mv cp chmod chown dd sudo su doas brew apt apt-get yum dnf pacman
   kubectl terraform tofu ssh scp sftp rsync wget nc ncat telnet npx yarn pnpm pipx pip3 gem`.

@@ -289,7 +289,7 @@ A slip that could not tell has a reason code. Fix the case or the machine, never
 | `E-RUN-NOT-FOUND` | The program, or one from `needs`, is not on PATH | Install it, or put its folder first on PATH |
 | `E-RUN-SETUP` | The fresh folder, the fixture, the program or the run's limits could not be set up | Read the detail; check that PATH finds the same file `doctor` shows. Where it says that the limits cannot be set, start slipcatch from a shell whose own `ulimit -t` and `ulimit -f` are no lower |
 | `E-RUN-LIMIT` | The run's folder grew past 64 MiB in all | Choose a command that writes less; a slip that makes the tool write without end is a finding to read |
-| `E-RUN-NEVER-RUN`, `E-RUN-PROTECTED` | A guard stopped this slip before it ran: the slipped argv, or the real file behind the program's name, is on the never-run list, reaches outside the run, or touches a protected token | Nothing ran, so nothing to fix in the tool; leave the guard alone |
+| `E-RUN-NEVER-RUN`, `E-RUN-PROTECTED` | A guard stopped this slip before it ran: the slipped argv, or a file name on the way to the program's real file, is on the never-run list, reaches outside the run, or touches a protected token | Nothing ran, so nothing to fix in the tool; leave the guard alone |
 
 Inside a sandbox, Apple's tools in `/usr/bin` (git, make, python3, clang) can print
 "couldn't create cache file" on stderr, so their controls fail with `E-RUN-CONTROL`. That is the

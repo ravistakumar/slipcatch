@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"syscall"
 	"testing"
@@ -76,6 +77,133 @@ func TestRealProgramIsChecked(t *testing.T) {
 	c = tcase(t, []string{"gh", "x"}, nil)
 	if sum, _ := runAll(t, c, nil, o); sum.Reason != ReasonCare {
 		t.Errorf("gh without care: %s %s", sum.Reason, sum.Detail)
+	}
+}
+
+// TestEveryNameOfAProgramIsChecked: the real file's own name does not always say what a program
+// is. On Ubuntu 26.04 /usr/bin/rm is a link to a file named gnurm, and npm is a link to
+// npm-cli.js, so a link to either passed the check of the real file alone. Every name from the
+// program's name to the real file is checked, also behind the prefixes GNU and uutils packages
+// install the same programs under, and a link to a wrapper program is refused as env in argv is.
+// A care program needs care: yes in any letter case: macOS finds GH where gh is.
+func TestEveryNameOfAProgramIsChecked(t *testing.T) {
+	bin := t.TempDir()
+	script := func(name string) {
+		t.Helper()
+		if err := os.WriteFile(filepath.Join(bin, name), []byte("#!/bin/sh\necho ran\n"), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	link := func(target, name string) {
+		t.Helper()
+		if err := os.Symlink(target, filepath.Join(bin, name)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	script("gnurm")
+	link("gnurm", "rm")                     // as on Ubuntu 26.04: a link beside the file
+	link(filepath.Join(bin, "rm"), "erase") // erase -> rm -> gnurm
+	link("gnurm", "wipe")                   // wipe -> gnurm, with no rm on the way
+	script("grm")                           // Homebrew's name for GNU rm
+	link("grm", "clear")                    // clear -> grm
+	script("uu-rm")                         // a uutils name
+	link("./uu-rm", "tidy")                 // tidy -> uu-rm
+	script("multicall")                     // one file behind many names, as busybox is
+	link("multicall", "dd")
+	link("dd", "copy") // copy -> dd -> multicall
+	script("npm-cli.js")
+	link("npm-cli.js", "npm")
+	link("npm", "lister") // lister -> npm -> npm-cli.js
+	script("genv")        // Homebrew's name for GNU env
+	link("genv", "with")  // with -> genv
+	link("multicall", "env")
+	link("env", "runit") // runit -> env -> multicall
+	script("gawk")
+	link("gawk", "awk")
+	link("awk", "report") // report -> awk -> gawk: none of them is listed
+	script("GH")          // gh as a file system that ignores letter case finds it
+	o := topts(t)
+	o.LookPath = func(name string) (string, error) { return filepath.Join(bin, name), nil }
+	refused := []struct{ name, reason, detail string }{
+		{"erase", ReasonNeverRun, "/rm, which is on the never-run list"},
+		{"wipe", ReasonNeverRun, "/gnurm, which is rm under another name"},
+		{"clear", ReasonNeverRun, "/grm, which is rm under another name"},
+		{"tidy", ReasonNeverRun, "/uu-rm, which is rm under another name"},
+		{"copy", ReasonNeverRun, "/dd, which is on the never-run list"},
+		{"lister", ReasonCare, "/npm, which runs only in cases marked care: yes"},
+		{"with", ReasonNeverRun, "/genv, which runs another program; name the tool itself in argv[0]"},
+		{"runit", ReasonNeverRun, "/env, which runs another program; name the tool itself in argv[0]"},
+		{"GH", ReasonCare, "run it only with --allow-care"},
+	}
+	for _, r := range refused {
+		sum, recs := runAll(t, tcase(t, []string{r.name}, nil), nil, o)
+		if sum.Reason != r.reason || recs[0].Status != StatusCouldNotTell || recs[0].Separate != nil || !strings.Contains(sum.Detail, r.detail) {
+			t.Errorf("%s: reason %q, detail %q; want %s and %q", r.name, sum.Reason, sum.Detail, r.reason, r.detail)
+		}
+	}
+	// With care: yes the link to npm may run; a name that only looks alike runs too.
+	c := tcase(t, []string{"lister"}, nil)
+	c.Care = true
+	o.AllowCare = true
+	if sum, recs := runAll(t, c, nil, o); sum.Reason != "" || string(recs[0].Separate.Stdout) != "ran\n" {
+		t.Errorf("lister with care: yes: %s %s", sum.Reason, sum.Detail)
+	}
+	if sum, recs := runAll(t, tcase(t, []string{"report"}, nil), nil, o); sum.Reason != "" || string(recs[0].Separate.Stdout) != "ran\n" {
+		t.Errorf("report, a link to awk and gawk, did not run: %s %s", sum.Reason, sum.Detail)
+	}
+	// A needs program may be a link to env: the tool decides what to do with it, and on some
+	// systems env itself is a link to a file of the same name. The version command starts its
+	// program itself, so there the link is refused as env is.
+	c = tcase(t, []string{"report"}, nil)
+	c.Needs = []string{"runit"}
+	if sum, recs := runAll(t, c, nil, o); sum.Reason != "" || string(recs[0].Separate.Stdout) != "ran\n" {
+		t.Errorf("report with a link to env in needs did not run: %s %s", sum.Reason, sum.Detail)
+	}
+	c.Version = []string{"runit"}
+	if sum, _ := runAll(t, c, nil, o); sum.Reason != ReasonNeverRun || !strings.Contains(sum.Detail, "/env, which runs another program; name the program itself in version") {
+		t.Errorf("a version command that starts a link to env: %s %s", sum.Reason, sum.Detail)
+	}
+}
+
+// TestLinkChain: linkChain names the path, every link target in turn and the real file, with the
+// folder of each resolved, and ends in the file filepath.EvalSymlinks finds.
+func TestLinkChain(t *testing.T) {
+	dir, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	os.MkdirAll(filepath.Join(dir, "real", "sub"), 0o755)
+	os.WriteFile(filepath.Join(dir, "real", "tool"), []byte("x"), 0o755)
+	os.Symlink("real", filepath.Join(dir, "folder"))                       // a link to a folder
+	os.Symlink("sub/../tool", filepath.Join(dir, "real", "b"))             // ".." inside a target
+	os.Symlink(filepath.Join(dir, "folder", "b"), filepath.Join(dir, "a")) // an absolute target through the folder link
+	got, err := linkChain(filepath.Join(dir, "a"))
+	want := []string{filepath.Join(dir, "a"), filepath.Join(dir, "real", "b"), filepath.Join(dir, "real", "tool")}
+	if err != nil || strings.Join(got, " ") != strings.Join(want, " ") {
+		t.Errorf("chain %q, %v; want %q", got, err, want)
+	}
+	if real, _ := filepath.EvalSymlinks(filepath.Join(dir, "a")); real != got[len(got)-1] {
+		t.Errorf("the chain ends in %q, the real file is %q", got[len(got)-1], real)
+	}
+	os.Symlink("loop2", filepath.Join(dir, "loop1"))
+	os.Symlink("loop1", filepath.Join(dir, "loop2"))
+	if _, err := linkChain(filepath.Join(dir, "loop1")); err == nil {
+		t.Error("a loop of links gave no error")
+	}
+	if _, err := linkChain(filepath.Join(dir, "missing")); err == nil {
+		t.Error("a missing file gave no error")
+	}
+	// maxLinks links one after another are followed to the file; one more is given up on.
+	prev := "tool"
+	for i := 1; i <= maxLinks+1; i++ {
+		os.Symlink(prev, filepath.Join(dir, "real", "hop"+strconv.Itoa(i)))
+		prev = "hop" + strconv.Itoa(i)
+	}
+	if got, err := linkChain(filepath.Join(dir, "real", "hop"+strconv.Itoa(maxLinks))); err != nil || len(got) != maxLinks+1 || got[maxLinks] != filepath.Join(dir, "real", "tool") {
+		t.Errorf("%d links: %d names, %v", maxLinks, len(got), err)
+	}
+	if _, err := linkChain(filepath.Join(dir, "real", "hop"+strconv.Itoa(maxLinks+1))); err == nil {
+		t.Errorf("%d links gave no error", maxLinks+1)
 	}
 }
 

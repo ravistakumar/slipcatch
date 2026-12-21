@@ -356,8 +356,8 @@ func checkCase(c *Case, report func(line int, code, msg string)) {
 		report(c.KeyLine("argv"), CodeCare, fmt.Sprintf("add \"care: yes\": %s reach a daemon, a registry or an account, so they run only with --allow-care", strings.Join(CarePrograms, ", ")))
 	}
 	for _, prog := range c.Needs {
-		if slices.Contains(NeverRunPrograms, prog) {
-			report(c.KeyLine("needs"), CodeNeverRun, fmt.Sprintf("remove %q from needs: it is on the never-run list, and cases cannot override that list", prog))
+		if as := listedAs(NeverRunPrograms, prog, true); as != "" {
+			report(c.KeyLine("needs"), CodeNeverRun, fmt.Sprintf("remove %q from needs: it is %s, and cases cannot override that list", prog, OnNeverRunList(prog, as)))
 		}
 	}
 	if c.Version != nil {

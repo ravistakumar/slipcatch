@@ -13,7 +13,6 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
-	"slices"
 	"strings"
 	"time"
 
@@ -269,11 +268,8 @@ func setup(ctx context.Context, c *cases.Case, o Options, base *Record) (*execut
 			return nil, ReasonSetup, fmt.Sprintf("%s could not be resolved: %v", name, err)
 		}
 		// The file that runs, after links, is checked too: a link named "erase" to rm is still rm.
-		if why := realProblem(c, p); why != "" {
-			if strings.Contains(why, "care") {
-				return nil, ReasonCare, why
-			}
-			return nil, ReasonNeverRun, why
+		if reason, why := realProblem(c, p); why != "" {
+			return nil, reason, why
 		}
 		progs = append(progs, p)
 		dirs = append(dirs, filepath.Dir(p.Path))
@@ -298,17 +294,32 @@ func setup(ctx context.Context, c *cases.Case, o Options, base *Record) (*execut
 	return &executor{ctx: ctx, o: o, c: c, dirs: dirs, netns: useNetns}, "", ""
 }
 
-// realProblem checks the file that runs, after links: a link named "erase" to rm is still rm, and
-// a link to docker still needs care: yes (SPEC A12, A14).
-func realProblem(c *cases.Case, p Program) string {
-	real := filepath.Base(p.Real)
-	switch {
-	case slices.Contains(cases.NeverRunPrograms, real):
-		return fmt.Sprintf("%s is %s, which is on the never-run list", p.Path, p.Real)
-	case !c.Care && slices.Contains(cases.CarePrograms, real):
-		return fmt.Sprintf("%s is %s, which runs only in cases marked care: yes", p.Path, p.Real)
+// realProblem checks every name the program goes by on its way to the file that runs: a link named
+// "erase" to rm is still rm, also where rm is itself a link to a file named gnurm, and a link to
+// docker still needs care: yes (SPEC A12, A14). A link to a wrapper program such as env is refused
+// as env itself is in argv (SPEC A19), for the programs the case starts itself: argv[0] and the
+// first item of version. Their first name is the one the case uses, which the argv rules have
+// judged as a wrapper already. Another needs program may be env: the tool decides what to do
+// with it. It returns the reason code and the detail, or "" twice.
+func realProblem(c *cases.Case, p Program) (reason, why string) {
+	started := p.Name == c.Argv[0] || len(c.Version) > 0 && p.Name == c.Version[0]
+	for i, file := range p.Links {
+		name := filepath.Base(file)
+		as := cases.NeverRunProgram(name)
+		switch {
+		case as != "":
+			return ReasonNeverRun, fmt.Sprintf("%s is %s, which is %s", p.Path, file, cases.OnNeverRunList(name, as))
+		case started && i > 0 && cases.WrapperProgram(name):
+			where := "the tool itself in argv[0]"
+			if p.Name != c.Argv[0] {
+				where = "the program itself in version"
+			}
+			return ReasonNeverRun, fmt.Sprintf("%s is %s, which runs another program; name %s", p.Path, file, where)
+		case !c.Care && cases.CareProgram(name):
+			return ReasonCare, fmt.Sprintf("%s is %s, which runs only in cases marked care: yes", p.Path, file)
+		}
 	}
-	return ""
+	return "", ""
 }
 
 // controlProblem says why a control record does not give what the case expects, or returns "".
@@ -430,7 +441,7 @@ func Inspect(ctx context.Context, c *cases.Case, o Options, runVersion bool) ([]
 			return progs, nil, err
 		}
 		// The file that runs, after links, is checked too: a link named "erase" to rm is still rm.
-		if why := realProblem(c, p); why != "" {
+		if _, why := realProblem(c, p); why != "" {
 			return progs, nil, errors.New(why)
 		}
 		progs = append(progs, p)

@@ -38,11 +38,61 @@ var CarePrograms = []string{"docker", "podman", "npm", "npx", "yarn", "pnpm", "g
 // NeedsCare reports whether a case that runs the programs progs must say "care: yes".
 func NeedsCare(progs []string) bool {
 	for _, p := range progs {
-		if slices.Contains(CarePrograms, filepath.Base(p)) {
+		if CareProgram(filepath.Base(p)) {
 			return true
 		}
 	}
 	return false
+}
+
+// CareProgram reports whether a program of this name needs "care: yes", in any letter case: macOS
+// finds NPM where npm is.
+func CareProgram(name string) bool { return slices.Contains(CarePrograms, strings.ToLower(name)) }
+
+// aliasPrefixes are the prefixes under which packages install the same programs a second time:
+// GNU coreutils as gnurm (Ubuntu 26.04), uutils as uu-rm. programPrefix is a third, Homebrew's
+// name for the GNU tools on macOS (grm, genv). It counts only for the name of a program that
+// runs, because behind it stand ordinary words too: gcp is GNU cp and also a cloud provider.
+var aliasPrefixes = []string{"gnu", "uu-"}
+
+const programPrefix = "g"
+
+// listedAs returns the entry of list that name stands for, or "": name itself in any letter case
+// (macOS finds RM where rm is), or name without one of the alias prefixes. program says that name
+// is the name of a program that runs (argv[0], a needs entry, a file on the way to the real file)
+// and not some other argv token; only there does programPrefix count.
+func listedAs(list []string, name string, program bool) string {
+	name = strings.ToLower(name)
+	if slices.Contains(list, name) {
+		return name
+	}
+	for _, prefix := range aliasPrefixes {
+		if rest, ok := strings.CutPrefix(name, prefix); ok && slices.Contains(list, rest) {
+			return rest
+		}
+	}
+	if rest, ok := strings.CutPrefix(name, programPrefix); ok && program && slices.Contains(list, rest) {
+		return rest
+	}
+	return ""
+}
+
+// NeverRunProgram returns the entry of the never-run list that a program of this name stands for,
+// or "" when it may run: the name itself in any letter case, or behind an alias prefix (gnurm, grm
+// and uu-rm are rm).
+func NeverRunProgram(name string) string { return listedAs(NeverRunPrograms, name, true) }
+
+// WrapperProgram reports whether a program of this name runs another program named in its argv,
+// in any letter case or behind an alias prefix (genv and gnuenv are env).
+func WrapperProgram(name string) bool { return listedAs(WrapperPrograms, name, true) != "" }
+
+// OnNeverRunList ends a sentence about the program or token name, which stands for the entry as
+// (from NeverRunProgram): "on the never-run list", or the same with the entry's own name.
+func OnNeverRunList(name, as string) string {
+	if name == as {
+		return "on the never-run list"
+	}
+	return as + " under another name, and " + as + " is on the never-run list"
 }
 
 // neverRunTokens maps a program to the argv tokens that make slipcatch refuse a case for it.
@@ -64,21 +114,26 @@ func init() {
 // NeverRun reports why argv must not run, or "" when the never-run list allows it. It looks at the
 // program's base name, at every token that names a never-run program (so "xargs rm" is refused),
 // at the tokens refused for the program, at "python3 -m pip", and at tokens that reach outside the
-// run (ArgvReach). It is a denylist of known hazards: the case author is still trusted.
+// run (ArgvReach). A name counts in any letter case and behind an alias prefix (listedAs): gnurm
+// and uu-rm anywhere, grm as the program only, so that the word gcp stays an argument.
+// It is a denylist of known hazards: the case author is still trusted.
 func NeverRun(argv []string) string {
 	if len(argv) == 0 {
 		return "argv is empty"
 	}
 	prog := filepath.Base(argv[0])
-	if slices.Contains(NeverRunPrograms, prog) {
-		return "the program " + strconv.Quote(prog) + " is on the never-run list"
+	if as := listedAs(NeverRunPrograms, prog, true); as != "" {
+		return "the program " + strconv.Quote(prog) + " is " + OnNeverRunList(prog, as)
 	}
 	if why := ArgvWrapper(argv); why != "" {
 		return why
 	}
 	for i, tok := range argv[1:] {
-		if slices.Contains(NeverRunPrograms, filepath.Base(tok)) && !strings.HasPrefix(tok, "-") {
-			return "the argv token " + strconv.Quote(tok) + " names a program on the never-run list"
+		if as := listedAs(NeverRunPrograms, filepath.Base(tok), false); as != "" && !strings.HasPrefix(tok, "-") {
+			if filepath.Base(tok) == as {
+				return "the argv token " + strconv.Quote(tok) + " names a program on the never-run list"
+			}
+			return "the argv token " + strconv.Quote(tok) + " names " + OnNeverRunList(tok, as)
 		}
 		if slices.Contains(neverRunTokens[prog], tok) {
 			return "the argv token " + strconv.Quote(tok) + " is never run with " + prog
@@ -91,10 +146,11 @@ func NeverRun(argv []string) string {
 	return ArgvReach(argv)
 }
 
-// ArgvWrapper reports a token that names a wrapper program (env, xargs, timeout ...), or "".
+// ArgvWrapper reports a token that names a wrapper program (env, xargs, timeout ...), or "". The
+// program's own name counts behind every alias prefix (genv), another token as listedAs says.
 func ArgvWrapper(argv []string) string {
 	for i, tok := range argv {
-		if !strings.HasPrefix(tok, "-") && slices.Contains(WrapperPrograms, filepath.Base(tok)) {
+		if !strings.HasPrefix(tok, "-") && listedAs(WrapperPrograms, filepath.Base(tok), i == 0) != "" {
 			if i == 0 {
 				return "the program " + strconv.Quote(tok) + " runs another program; name the tool itself in argv[0]"
 			}

@@ -71,7 +71,9 @@ Keys marked 0-n may be written more than once; the values add up.
 runs another program: `env`, `xargs`, `nice`, `nohup`, `timeout`, `sudo`, `doas`, `command`,
 `exec`, `time`, `stdbuf` or `chroot`. This holds anywhere in argv, so a bare word `env` or `time`
 is refused even where the tool reads it as data (a jq filter `env`, say); options such as `--env`
-are not words and are allowed.
+are not words and are allowed. These names count as those of
+[the never-run list](#the-never-run-list) do: in any letter case, behind `gnu` or `uu-` (`gnuenv`,
+`uu-env`), and for `argv[0]` behind `g` too (`genv`).
 
 No `argv` or `version` token, and no value of a `--name=value` token, may reach outside the run:
 
@@ -257,9 +259,16 @@ cannot override the list.
 - **Programs:** `rm mv cp chmod chown dd sudo su doas brew apt apt-get yum dnf pacman kubectl
   terraform tofu ssh scp sftp rsync wget nc ncat telnet npx yarn pnpm pipx pip3 gem`. A case is
   refused when `argv[0]`, a `needs` program, or any argv token that is not an option names one of
-  them (so `xargs rm` is refused, and so is a plain word `su`). When the run starts, the real file
-  each program name resolves to, after links, is checked too, so a link named `erase` that points
-  to `rm` is refused (`E-RUN-NEVER-RUN`).
+  them (so `xargs rm` is refused, and so is a plain word `su`). A name counts in any letter case
+  (macOS finds `RM` where `rm` is) and behind the prefixes under which packages install the same
+  programs a second time: `gnu` (Ubuntu 26.04, as in `gnurm`) and `uu-` (uutils, as in `uu-rm`)
+  anywhere in argv, and Homebrew's `g` (as in `grm`) only where the name is a program's
+  (`argv[0]`, `needs`, the first item of `version`), because among other arguments `gcp` or `gdd`
+  may be an ordinary word. When the run starts, every file name on the way from each program to
+  its real file is checked too, link by link and behind all three prefixes, so a link named
+  `erase` that points to `rm` is refused (`E-RUN-NEVER-RUN`), also where `rm` is itself a link to
+  a file named `gnurm`. A link to a wrapper program such as `env` is refused in the same way when
+  it is `argv[0]` or the first item of `version`.
 - **Tokens:** `push fetch pull clone publish install exec` with `git`, `npm`, `cargo`, `pip`, `uv`,
   `docker` and `gh`; also `run`, `build` and `rm` with `docker`; and with `npm`, its commands
   that install, remove, link or run packages, with the aliases npm itself accepts: `i in ins inst
@@ -276,7 +285,8 @@ slipped argv and every fix before it runs (`E-RUN-NEVER-RUN`).
 ### Care programs
 
 A case that runs `docker`, `podman`, `npm`, `npx`, `yarn`, `pnpm` or `gh`, as `argv[0]`, in
-`needs`, or as the real file of its program, must say `care: yes` (`E-CASE-CARE`). The runner
+`needs`, or as any name on the way to the real file of its program, in any letter case, must say
+`care: yes` (`E-CASE-CARE`). The runner
 treats it as care even if lint was skipped. Care cases run only with `--allow-care` (`E-RUN-CARE`),
 never in CI, and on Linux only with the network namespace (`E-RUN-NETNS`).
 

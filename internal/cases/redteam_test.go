@@ -51,10 +51,20 @@ func TestCareProgramsNeedCare(t *testing.T) {
 			t.Errorf("%s with care: %v", argv, ps)
 		}
 	}
-	// A care program in needs counts too.
-	text := head + argvLine + versionLine + "needs: gh\n"
-	if _, ps := Parse("x.cases", []byte(text)); len(ps) != 1 || ps[0].Code != CodeCare {
-		t.Errorf("gh in needs: %v", ps)
+	// A care program in needs counts too, in any letter case: macOS finds NPM where npm is.
+	for _, name := range []string{"gh", "NPM", "Docker"} {
+		if !CareProgram(name) || !NeedsCare([]string{"jq", name}) {
+			t.Errorf("%s is not a care program", name)
+		}
+		text := head + argvLine + versionLine + "needs: " + name + "\n"
+		if _, ps := Parse("x.cases", []byte(text)); len(ps) != 1 || ps[0].Code != CodeCare {
+			t.Errorf("%s in needs: %v", name, ps)
+		}
+	}
+	// The alias prefixes are for the GNU and uutils tools: a name that only holds npm is no care
+	// program.
+	if CareProgram("gnpm") || CareProgram("npm-cli.js") {
+		t.Error("a name that only holds npm is taken for a care program")
 	}
 }
 

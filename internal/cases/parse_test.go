@@ -217,6 +217,55 @@ func TestNeverRun(t *testing.T) {
 	}
 }
 
+// TestNeverRunUnderAnotherName: packages install rm, env and the rest a second time under a
+// prefix (grm from Homebrew, gnurm on Ubuntu 26.04, uu-rm from uutils), and macOS finds RM where
+// rm is. Those names are refused as the listed ones are. Homebrew's bare g counts only for the
+// program itself: as another argv token gcp is a word, not GNU cp.
+func TestNeverRunUnderAnotherName(t *testing.T) {
+	refused := [][]string{
+		{"gnurm", "-rf", "x"}, {"grm", "-rf", "x"}, {"uu-rm", "x"}, {"gnucp", "a", "b"}, {"gmv", "a", "b"},
+		{"gdd", "if=a"}, {"gnuchmod", "777", "x"}, {"gchown", "0", "x"}, {"RM", "x"}, {"Sudo", "ls"},
+		{"genv", "ls"}, {"gnuenv", "ls"}, {"gtimeout", "5", "ls"}, {"gxargs", "ls"}, {"ENV", "ls"},
+		{"find", ".", "-exec", "gnurm", "{}", ";"}, {"find", ".", "-exec", "RM", "{}", ";"},
+		{"find", ".", "-exec", "uu-rm", "{}", ";"}, {"busybox", "gnutime", "ls"}, {"busybox", "Time", "ls"},
+		{"busybox", "uu-env", "ls"},
+	}
+	for _, argv := range refused {
+		if NeverRun(argv) == "" {
+			t.Errorf("%q is allowed; it must be refused", argv)
+		}
+	}
+	// Names that only begin like a prefix are not aliases, and behind a bare g an argv token that
+	// is not the program is a word.
+	allowed := [][]string{
+		{"git", "status"}, {"go", "vet", "./..."}, {"gofmt", "-l", "."}, {"gawk", "-f", "x.awk"},
+		{"gmake", "-n"}, {"gtar", "-tf", "x.tar"}, {"gnuplot", "x.plt"}, {"ggrep", "x", "a.txt"},
+		{"jq", "--arg", "g", "rm-list", "."}, {"grep", "-c", "genvelope", "a.txt"},
+		{"gizmo", "--provider", "gcp"}, {"jq", "--arg", "cloud", "gcp", "."}, {"grep", "-c", "gdd", "a.txt"},
+		{"grep", "-c", "gtime", "a.txt"},
+	}
+	for _, argv := range allowed {
+		if why := NeverRun(argv); why != "" {
+			t.Errorf("%q is refused (%s); it must be allowed", argv, why)
+		}
+	}
+	for name, want := range map[string]string{"rm": "rm", "gnurm": "rm", "grm": "rm", "uu-rm": "rm", "Rm": "rm", "arm": "", "gnu": "", "g": "", "rmx": ""} {
+		if got := NeverRunProgram(name); got != want {
+			t.Errorf("NeverRunProgram(%q) = %q, want %q", name, got, want)
+		}
+	}
+	if why := NeverRun([]string{"gnurm", "x"}); !strings.Contains(why, `"gnurm" is rm under another name, and rm is on the never-run list`) {
+		t.Errorf("the refusal does not name rm: %s", why)
+	}
+	// A never-run program behind a prefix in needs fails lint as rm does: needs names programs.
+	for _, name := range []string{"gnurm", "grm", "RM"} {
+		text := head + argvLine + versionLine + "needs: " + name + "\n"
+		if _, ps := Parse("x.cases", []byte(text)); len(ps) != 1 || ps[0].Code != CodeNeverRun {
+			t.Errorf("%s in needs: %v", name, ps)
+		}
+	}
+}
+
 func TestIsProtected(t *testing.T) {
 	for _, tok := range []string{"-n", "--dry-run", "--dry-run=yes", "--check", "--offline", "--", "-i", "--no-index", "--no-verify=1", "--keep"} {
 		if !IsProtected(tok, []string{"--keep"}) {

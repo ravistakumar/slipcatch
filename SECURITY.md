@@ -48,8 +48,8 @@ Every run goes through the guards in [docs/safety.md](docs/safety.md). In short:
 - The never-run list (`rm`, `sudo`, `brew`, `ssh`, `wget`, `npx`, `yarn`, `pnpm`, `pipx`, `pip3`,
   `gem` and others; tokens such as `push` and `install` for git, npm, cargo, pip, uv, docker and
   gh; npm's install, remove, link and exec aliases; `python3 -m pip`) refuses a case at lint time
-  and again before every run, on argv and on the real file each program name resolves to. Cases
-  cannot override it.
+  and again before every run, on argv and on every file name on the way from each program's name
+  to its real file. Cases cannot override it.
 - `argv[0]` is the case's tool, and no argv token names a wrapper program (`env`, `xargs`,
   `time`, `timeout` and others). No argv or version token may be an absolute path (`/dev/null`
   included, and also after a short option or after `=`, `@`, `:` or `,`), start with `~`, hold a

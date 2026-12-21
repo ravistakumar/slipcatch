@@ -29,8 +29,10 @@ standard library only, for macOS and Linux.
   drops an option's value where the next token would take its place. Slips are listed in a fixed
   order, sampled with a seed and fingerprinted; `slipcatch slips` prints them and runs nothing.
 - **A guarded runner** (`slipcatch run`): the case's programs, run by name from the folder they
-  were found in, with the never-run list (a denylist of known hazards) checked on argv and on the
-  real file of each program; a fresh root per run; a fixed environment with telemetry and update
+  were found in, with the never-run list (a denylist of known hazards) checked on argv and on
+  every file name from each program to its real file, in any letter case and behind the `gnu` and
+  `uu-` prefixes under which packages install the same programs again (Homebrew's `g` too, for a
+  program's own name); a fresh root per run; a fixed environment with telemetry and update
   checks off and git told to read no bare repository, where the wrapper shell never gets `SHELLOPTS`, `PS4` and the like; stdin from
   `/dev/null`; 20 seconds with a process-group kill, CPU and file-size limits (no run starts
   where they cannot be set), 64 MiB for the whole root, checked after the run (`E-RUN-LIMIT`) and 1 MiB captures; a control run that must pass first; `care` cases only

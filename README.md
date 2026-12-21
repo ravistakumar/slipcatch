@@ -223,7 +223,7 @@ can do. Read a case before you run it. Around that, slipcatch keeps known hazard
 
 - a denylist of known hazards, the never-run list (`rm`, `sudo`, `brew`, `ssh`, `wget`, `npx`,
   `pip3` and others; `push`, `install`, `publish` and npm's install aliases), checked against
-  argv and against the real file a program name resolves to;
+  argv and against every file name on the way from a program's name to its real file;
 - argv[0] is the case's tool, and no wrapper program (`env`, `xargs`, `time`, `timeout`, `nohup`
   and others) appears anywhere in argv;
 - no argv token that reaches outside the run: no absolute path (`/dev/null` included, and after a
