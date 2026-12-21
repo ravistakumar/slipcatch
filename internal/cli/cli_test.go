@@ -47,6 +47,29 @@ func readRecords(t *testing.T, path string) []runner.Record {
 	return out
 }
 
+// TestBuildVersion: a build that -ldflags did not name reports what Go stamped, without the v, in
+// the form scripts/e2e.sh and the Action's log expect: a digit first, then letters, digits, dots,
+// plus and minus signs.
+func TestBuildVersion(t *testing.T) {
+	for stamped, want := range map[string]string{
+		"v0.1.0":                             "0.1.0",
+		"v0.1.0-rc.1":                        "0.1.0-rc.1",
+		"v0.0.0-20261219154311-f28bfdc892ce": "0.0.0-20261219154311-f28bfdc892ce",
+		"v0.1.1-0.20270102030405-0123456789ab+dirty": "0.1.1-0.20270102030405-0123456789ab+dirty",
+		"(devel)": "0.1.0-dev",
+		"":        "0.1.0-dev",
+		"v":       "0.1.0-dev",
+	} {
+		got := buildVersion(stamped)
+		if got != want || !regexp.MustCompile(`^[0-9][0-9A-Za-z.+-]*$`).MatchString(got) {
+			t.Errorf("buildVersion(%q) = %q, want %q", stamped, got, want)
+		}
+	}
+	if Version == "" || strings.HasPrefix(Version, "v") {
+		t.Errorf("this build's version is %q", Version)
+	}
+}
+
 func TestVersionAndUsage(t *testing.T) {
 	if code, out, _ := run(t, "version"); code != 0 || out != "slipcatch "+Version+"\n" {
 		t.Errorf("version: %d %q", code, out)

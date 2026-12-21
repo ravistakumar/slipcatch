@@ -44,6 +44,9 @@ standard library only, for macOS and Linux.
   folder that holds a private path.
 - **`slipcatch doctor`**: the case's programs, their versions, and whether a network sandbox is
   available.
+- **`slipcatch version`**: the tag of a release archive or of a `go install`; elsewhere the
+  pseudo-version Go stamps into a build (`0.0.0-<date>-<commit>`), or `0.1.0-dev` when a build
+  carries none. Every record of a run stores it as `lab`.
 - **Scores**: eight mechanical scores (S1 refused relative to the control: another exit status, or the same with an error on stderr where the control wrote nothing and other stdout; S2 error on stderr, S3
   names the slip, S4 place distance, S5 fix round trip, S6 quoted input is verbatim, S7 last line
   agrees, S8 noise before the message) and one rule-judged score (J1 head says what to write),

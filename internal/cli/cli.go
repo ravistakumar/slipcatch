@@ -8,12 +8,35 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"runtime/debug"
 	"strconv"
 	"strings"
 )
 
-// Version is slipcatch's version; a release build sets it with -ldflags "-X".
-var Version = "0.1.0-dev"
+// Version is slipcatch's version, without a leading v. A release build sets it with -ldflags "-X"
+// (scripts/dist.sh). Any other build takes the version Go stamped: the tag or pseudo-version of a
+// go install, or of a build in a git checkout. Without one it is "0.1.0-dev".
+var Version string
+
+func init() {
+	if Version != "" {
+		return
+	}
+	stamped := ""
+	if bi, ok := debug.ReadBuildInfo(); ok {
+		stamped = bi.Main.Version
+	}
+	Version = buildVersion(stamped)
+}
+
+// buildVersion returns the version for a build that -ldflags did not name: the version Go stamped
+// into it without its v, or "0.1.0-dev" when Go stamped none ("" or "(devel)").
+func buildVersion(stamped string) string {
+	if v, ok := strings.CutPrefix(stamped, "v"); ok && v != "" {
+		return v
+	}
+	return "0.1.0-dev"
+}
 
 // Exit statuses (P5).
 const (
