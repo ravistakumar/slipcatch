@@ -32,8 +32,8 @@ standard library only, for macOS and Linux.
   were found in, with the never-run list (a denylist of known hazards) checked on argv and on the
   real file of each program; a fresh root per run; a fixed environment with telemetry and update
   checks off and git told to read no bare repository, where the wrapper shell never gets `SHELLOPTS`, `PS4` and the like; stdin from
-  `/dev/null`; 20 seconds with a process-group kill, CPU and file-size limits, 64 MiB for the whole
-  root, checked after the run (`E-RUN-LIMIT`) and 1 MiB captures; a control run that must pass first; `care` cases only
+  `/dev/null`; 20 seconds with a process-group kill, CPU and file-size limits (no run starts
+  where they cannot be set), 64 MiB for the whole root, checked after the run (`E-RUN-LIMIT`) and 1 MiB captures; a control run that must pass first; `care` cases only
   with `--allow-care`; and on Linux a user, network and process namespace where the kernel allows it. Every run is stored in `runs.jsonl` with both captures, the
   environment and the tool's path, version and SHA-256, with local paths replaced by `$ROOT`,
   `$TMPDIR` and `~`.

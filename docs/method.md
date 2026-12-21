@@ -108,8 +108,9 @@ A slip is "could not tell" (`?`), never a pass or a fail, when slipcatch cannot 
 slip that did not run at all carries a stable reason code: the program is missing
 (`E-RUN-NOT-FOUND`), the control failed (`E-RUN-CONTROL`), a guard refused the slip
 (`E-RUN-PROTECTED`, `E-RUN-NEVER-RUN`), the case is `care` without `--allow-care` (`E-RUN-CARE`)
-or needs a network namespace the kernel refused (`E-RUN-NETNS`), or the root could not be set up
-(`E-RUN-SETUP`), or the run's root folder held more than 64 MiB after the run (`E-RUN-LIMIT`).
+or needs a network namespace the kernel refused (`E-RUN-NETNS`), or the root or the run's limits
+could not be set up (`E-RUN-SETUP`), or the run's root folder held more than 64 MiB after the run
+(`E-RUN-LIMIT`).
 `run` exits 3 when any slip did not run, and its last line counts them. A slip that ran but timed
 out or was killed is `?` for each score that needs its exit status. A tool with many `?` is a tool
 whose cases need work, not a tool that scored badly.

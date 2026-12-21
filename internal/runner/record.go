@@ -28,7 +28,7 @@ const (
 	ReasonNeverRun = "E-RUN-NEVER-RUN" // the argv to run is on the never-run list
 	ReasonProtect  = "E-RUN-PROTECTED" // the slip would remove, edit or move a protected token
 	ReasonControl  = "E-RUN-CONTROL"   // the control run did not give what the case expects
-	ReasonSetup    = "E-RUN-SETUP"     // the root, a fixture or the program could not be set up
+	ReasonSetup    = "E-RUN-SETUP"     // the root, a fixture, the program or the run's limits could not be set up
 	ReasonLimit    = "E-RUN-LIMIT"     // the run's root folder grew past WorkLimit
 )
 

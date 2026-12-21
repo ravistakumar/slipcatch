@@ -286,8 +286,8 @@ A slip that did not run, or could not be trusted, is "could not tell" with one o
 `E-RUN-NOT-FOUND` (a program is missing), `E-RUN-CONTROL` (the control did not give what the case
 expects), `E-RUN-NEVER-RUN` and `E-RUN-PROTECTED` (a guard refused the slip), `E-RUN-CARE` and
 `E-RUN-NETNS` (a care case without `--allow-care`, or without a network namespace on Linux),
-`E-RUN-SETUP` (the root, a fixture or the program could not be set up), and `E-RUN-LIMIT` (the
-run's root folder held more than 64 MiB after the run).
+`E-RUN-SETUP` (the root, a fixture, the program or the run's limits could not be set up), and
+`E-RUN-LIMIT` (the run's root folder held more than 64 MiB after the run).
 
 ### Results and table codes
 

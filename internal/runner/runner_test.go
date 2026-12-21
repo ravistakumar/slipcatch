@@ -190,6 +190,41 @@ func TestLimitScriptInEveryShell(t *testing.T) {
 	}
 }
 
+// TestLimitsThatCannotBeSet: a caller that has a lower hard limit cannot be given the wrapper's
+// limits, and only root may raise one. The wrapper then ends before the tool starts, with exit
+// status 1 (dash: 2) and a message of its own, which a case that expects that status and any
+// stderr took for its control. Now nothing runs and every record could not tell. A limit, once
+// lowered, stays for the life of a process, so the test runs itself again under a CPU limit of 10
+// seconds.
+func TestLimitsThatCannotBeSet(t *testing.T) {
+	const child = "SLIPCATCH_TEST_LOW_LIMIT"
+	if os.Getenv(child) == "" {
+		if os.Geteuid() == 0 {
+			t.Skip("root may raise a hard limit")
+		}
+		cmd := exec.Command(Shell, "-c", `ulimit -t 10 && exec "$@"`, "sh", os.Args[0], "-test.run=^TestLimitsThatCannotBeSet$", "-test.v")
+		cmd.Env = append(os.Environ(), child+"=1")
+		out, err := cmd.CombinedOutput()
+		if err != nil || !strings.Contains(string(out), "nothing ran, as it must") {
+			t.Errorf("under a hard limit of 10 seconds: %v\n%s", err, out)
+		}
+		return
+	}
+	if limitsProblem() == "" {
+		t.Fatal("the limits can be set here although this process may use 10 seconds only")
+	}
+	for _, expect := range []int{1, 2} {
+		c := tcase(t, []string{"sh", "-c", "echo no >&2; exit " + strconv.Itoa(expect)}, nil)
+		c.Expect, c.ControlStderr = expect, "any"
+		sum, recs := runAll(t, c, nil, topts(t))
+		if sum.Reason != ReasonSetup || !strings.Contains(sum.Detail, "the limits of a run cannot be set here") ||
+			recs[0].Status != StatusCouldNotTell || recs[0].Separate != nil || recs[0].ControlOK != nil {
+			t.Errorf("a case that expects exit %d: reason %q, detail %q, control %+v", expect, sum.Reason, sum.Detail, recs[0])
+		}
+	}
+	t.Log("nothing ran, as it must")
+}
+
 func TestTimeoutKillsTheProcessGroup(t *testing.T) {
 	r, err := newRoot(t.TempDir(), "")
 	if err != nil {
