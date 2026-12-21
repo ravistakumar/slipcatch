@@ -7,26 +7,9 @@
 
 **slipcatch plants one small slip at a time in a command-line tool's input, runs the tool, and scores the error message for coding agents. It is for people who maintain a CLI, compiler, linter or SDK, and for skill authors.**
 
-For coding agents (Claude Code, Codex, Copilot CLI and others), the skill
-`test-cli-error-messages` teaches the loop. Install it with `npx skills add ravistakumar/slipcatch`,
-with `/plugin install ravistakumar/slipcatch` in Claude Code, or with
-`gh skill install ravistakumar/slipcatch test-cli-error-messages`. It needs the `slipcatch`
-program on PATH.
-
 ![slipcatch scores a made-up tool's error messages, then a fixed copy, then compares the two runs](docs/demo.gif)
 
-Three rows of the table, from the committed run on macOS (495 slips over 17 tools, 2026-12-19):
-
-| Tool | System | Slips | ? | S1 Refused | S2 Error on stderr | S3/S4 Named or placed near the slip | S5 Fix passes | J1 Says what to write (rule) | Accepted |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [clang](docs/tools/clang.md#macos) | macOS | 20 | 0 | 17/20, 85.0% (64.0–94.8) | 17/17, 100.0% (81.6–100.0) | 17/17, 100.0% (81.6–100.0) | 3/17, 17.6% (6.2–41.0) | 10/17, 58.8% (36.0–78.4) | 3 |
-| [jq](docs/tools/jq.md#macos) | macOS | 73 | 0 | 67/73, 91.8% (83.2–96.2) | 67/67, 100.0% (94.6–100.0) | 57/67, 85.1% (74.7–91.7) | 0/67, 0.0% (0.0–5.4) | 3/67, 4.5% (1.5–12.4) | 6 |
-| [awk](docs/tools/awk.md#macos) | macOS | 20 | 0 | 16/20, 80.0% (58.4–91.9) | 16/16, 100.0% (80.6–100.0) | 2/15, 13.3% (3.7–37.9) | 0/16, 0.0% (0.0–19.4) | 0/16, 0.0% (0.0–19.4) | 4 |
-
-Each share is k/n, the percent and a 95% Wilson interval. The other 14 tools (bash, curl, dash,
-git, go, gofmt, make, node, openssl, perl, python3, ruby, sqlite3, tar) are in
-[docs/table.md](docs/table.md), with one page per tool in [docs/tools/](docs/tools/). Try it on jq
-from a clone (it needs Go 1.25 or later and jq):
+Try it on jq from a clone (it needs Go 1.25 or later, make and jq):
 
 ```sh
 git clone https://github.com/ravistakumar/slipcatch && cd slipcatch && make build && bin/slipcatch run cases/jq.cases --out out/jq
@@ -44,7 +27,20 @@ slipcatch: 73 slips on 1 tool, 67 refused, 57 placed near the slip, 0 fixes pass
 ```
 
 Then `bin/slipcatch report out/jq` writes the scorecard, the worst messages and draft rows into
-`out/jq`.
+`out/jq`. To put the program on your PATH, or to give a coding agent (Claude Code, Codex, Copilot
+CLI and others) the skill that teaches the loop, see [Install](#install).
+
+Three rows of the table, from the committed run on macOS (495 slips over 17 tools, 2026-12-19):
+
+| Tool | System | Slips | ? | S1 Refused | S2 Error on stderr | S3/S4 Named or placed near the slip | S5 Fix passes | J1 Says what to write (rule) | Accepted |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [clang](docs/tools/clang.md#macos) | macOS | 20 | 0 | 17/20, 85.0% (64.0–94.8) | 17/17, 100.0% (81.6–100.0) | 17/17, 100.0% (81.6–100.0) | 3/17, 17.6% (6.2–41.0) | 10/17, 58.8% (36.0–78.4) | 3 |
+| [jq](docs/tools/jq.md#macos) | macOS | 73 | 0 | 67/73, 91.8% (83.2–96.2) | 67/67, 100.0% (94.6–100.0) | 57/67, 85.1% (74.7–91.7) | 0/67, 0.0% (0.0–5.4) | 3/67, 4.5% (1.5–12.4) | 6 |
+| [awk](docs/tools/awk.md#macos) | macOS | 20 | 0 | 16/20, 80.0% (58.4–91.9) | 16/16, 100.0% (80.6–100.0) | 2/15, 13.3% (3.7–37.9) | 0/16, 0.0% (0.0–19.4) | 0/16, 0.0% (0.0–19.4) | 4 |
+
+Each share is k/n, the percent and a 95% Wilson interval. The other 14 tools (bash, curl, dash,
+git, go, gofmt, make, node, openssl, perl, python3, ruby, sqlite3, tar) are in
+[docs/table.md](docs/table.md), with one page per tool in [docs/tools/](docs/tools/).
 
 > Status: v0.1, not released. The engine, the scores and the cases work and are tested on macOS.
 > The committed table is macOS only; Linux results will come from CI, where the network sandbox
@@ -53,6 +49,40 @@ Then `bin/slipcatch report out/jq` writes the scorecard, the worst messages and 
 > **Trust model.** A case file is code: whoever wrote it decides what runs, so read a case before
 > you run it. The never-run list is a denylist of known hazards, not a sandbox. A results folder is
 > data: `score` runs nothing from it unless you name your own case files with `--rerun CASES...`.
+
+## Install
+
+### The program
+
+slipcatch runs on macOS and Linux, and needs Go 1.25 or later to build. Nothing is released yet,
+so this builds the newest commit on `main`:
+
+```sh
+go install github.com/ravistakumar/slipcatch/cmd/slipcatch@latest
+slipcatch version
+```
+
+It goes into `$(go env GOPATH)/bin`, or `$GOBIN` when that is set; that folder must be on your
+PATH. Before the first release it prints a pseudo-version such as
+`slipcatch 0.0.0-<date>-<commit>`. From a clone, `make build` writes `bin/slipcatch` instead.
+Release archives with `SHA256SUMS` will come with the first release
+([docs/releasing.md](docs/releasing.md)).
+
+### The skill
+
+The Agent Skill [test-cli-error-messages](skills/test-cli-error-messages/SKILL.md) teaches a coding
+agent the loop: write cases, run them, read the worst messages, change them, compare. It needs the
+program on PATH.
+
+| Way | Command |
+| --- | --- |
+| [skills CLI](https://skills.sh/) (Node.js) | `npx skills add ravistakumar/slipcatch` |
+| GitHub CLI (`gh skill` is in preview) | `gh skill install ravistakumar/slipcatch test-cli-error-messages` |
+| Claude Code plugin | `/plugin install ravistakumar/slipcatch` |
+| By hand, from a clone | `mkdir -p ~/.agents/skills && cp -R skills/test-cli-error-messages ~/.agents/skills/` (`~/.claude/skills/` for Claude Code) |
+
+Use one way only, or the skill is loaded twice. None of the lines in this section has been run
+against this repository yet, the `go install` line included: each is the form its tool documents.
 
 ## What the first table found
 
@@ -213,7 +243,9 @@ slips) and `rows.draft`: rows in
 commands filled in and the cause and the fix left for a person.
 
 slipcatch is one Go binary, standard library only. It has no network code of its own and no
-telemetry.
+telemetry. The code is a pipeline: read the cases, list the slips, run them, score, report.
+[docs/method.md](docs/method.md#a-run-step-by-step) follows one run through it, and
+[CONTRIBUTING.md](CONTRIBUTING.md#finding-your-way-around) maps the folders.
 
 ## Safety
 
@@ -288,6 +320,7 @@ Actions with a threshold. Neither has been tried outside this repository yet.
 - [docs/safety.md](docs/safety.md): every guard, its test, and what is not protected
 - [docs/table.md](docs/table.md): the table; one page per tool in [docs/tools/](docs/tools/);
   generated by `make table` from `results/`, never edited by hand
+- [docs/releasing.md](docs/releasing.md): how a release is made
 
 ## Contributing
 

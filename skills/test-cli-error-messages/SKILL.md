@@ -32,7 +32,9 @@ https://github.com/ravistakumar/slipcatch; `references/` is in this skill's fold
    go install github.com/ravistakumar/slipcatch/cmd/slipcatch@latest
    ```
 
-   In a clone of the repository, `make build` writes `bin/slipcatch` instead.
+   It goes into `$(go env GOPATH)/bin`, or `$GOBIN` when that is set. If `command -v slipcatch`
+   still prints nothing, that folder is not on PATH: tell the user, and change a shell profile only
+   after their yes. In a clone of the repository, `make build` writes `bin/slipcatch` instead.
 2. The tool. slipcatch runs the program named first in each case's `argv`, found on PATH. To test
    a build of the project you are working in, put its folder first on PATH for every slipcatch
    command, for example `PATH="$PWD/bin:$PATH" slipcatch ...`, and check with `slipcatch doctor`

@@ -70,7 +70,8 @@ standard library only, for macOS and Linux.
   macOS into `results/darwin/`: 495 slips, 391 refused, 323 named or placed near the slip, 25
   fixes pass, 0 could not tell. The care cases (npm, docker, gh) are not in the table
   and never run in CI.
-- **Docs**: `docs/method.md`, `docs/scores.md`, `docs/cases.md` and `docs/safety.md`.
+- **Docs**: `docs/method.md`, `docs/scores.md`, `docs/cases.md`, `docs/safety.md` and
+  `docs/releasing.md`.
 - **One Agent Skill**, `test-cli-error-messages`, with trigger evals in `evals/`, and a composite
   GitHub Action in `action.yml`.
 - A demo (make demo): scores a made-up tool, a fixed copy, and compares them; CI checks its
