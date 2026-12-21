@@ -162,6 +162,34 @@ func TestLimitsAreApplied(t *testing.T) {
 	}
 }
 
+// TestLimitScriptInEveryShell runs UlimitScript in dash too, which is /bin/sh on Debian and
+// Ubuntu. dash takes one limit per ulimit call: "ulimit -t 20 -f 20480" set neither limit there
+// and wrote "too many arguments" to the stderr of every run.
+func TestLimitScriptInEveryShell(t *testing.T) {
+	ran := 0
+	for _, shell := range []string{Shell, "/bin/dash", "/bin/bash"} {
+		if _, err := os.Stat(shell); err != nil {
+			continue
+		}
+		ran++
+		// The same shell prints the limits, so that both sides count file sizes in the same unit.
+		var stdout, stderr strings.Builder
+		cmd := exec.Command(shell, "-c", UlimitScript, "sh", shell, "-c", "ulimit -t; ulimit -f")
+		cmd.Stdout, cmd.Stderr = &stdout, &stderr
+		if err := cmd.Run(); err != nil || stdout.String() != "20\n20480\n" || stderr.Len() != 0 {
+			t.Errorf("%s: limits %q, stderr %q, %v; want CPU 20, file size 20480 and no stderr", shell, stdout.String(), stderr.String(), err)
+		}
+	}
+	if ran == 0 {
+		t.Fatalf("%s is missing", Shell)
+	}
+	// A limit that cannot be set stops the script before the program runs.
+	out, err := exec.Command(Shell, "-c", strings.Replace(UlimitScript, "-t 20", "-t nonsense", 1), "sh", "echo", "ran").CombinedOutput()
+	if err == nil || strings.Contains(string(out), "ran") {
+		t.Errorf("the program ran without its limit: %q, %v", out, err)
+	}
+}
+
 func TestTimeoutKillsTheProcessGroup(t *testing.T) {
 	r, err := newRoot(t.TempDir(), "")
 	if err != nil {

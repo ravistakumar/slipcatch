@@ -12,8 +12,11 @@ import (
 
 // UlimitScript is the fixed script /bin/sh runs before the program: it limits CPU time to 20
 // seconds and the size of files written to 20480 blocks, then replaces itself with the program.
-// The program and its arguments are the script's positional parameters, never part of its text.
-const UlimitScript = `ulimit -t 20 -f 20480; exec "$@"`
+// Each limit has a ulimit call of its own: dash, which is /bin/sh on Debian and Ubuntu, takes one
+// limit a call and refuses two ("too many arguments"). A limit that cannot be set ends the script
+// before the program runs. The program and its arguments are the script's positional parameters,
+// never part of its text.
+const UlimitScript = `ulimit -t 20 && ulimit -f 20480 && exec "$@"`
 
 // Shell is the shell that applies the limits.
 const Shell = "/bin/sh"

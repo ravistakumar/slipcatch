@@ -9,7 +9,7 @@ import (
 )
 
 // UlimitScript is documented in exec_unix.go.
-const UlimitScript = `ulimit -t 20 -f 20480; exec "$@"`
+const UlimitScript = `ulimit -t 20 && ulimit -f 20480 && exec "$@"`
 
 type execResult struct {
 	out, errw *capture
