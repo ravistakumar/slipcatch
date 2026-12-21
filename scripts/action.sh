@@ -150,7 +150,8 @@ set_output compare-status "$compare_status"
 		echo '```'
 	fi
 } >>"$summary"
-rm -f "$log" "${clog:-}"
+rm -f "$log"
+[ -z "${clog:-}" ] || rm -f "$clog"
 
 status=0
 for s in "$run_status" "${report_status:-0}" "${compare_status:-0}"; do
