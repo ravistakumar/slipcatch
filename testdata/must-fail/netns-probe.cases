@@ -1,10 +1,13 @@
 # want: only-lo
 # Linux only, run with --allow-care: inside the network namespace /proc/net/dev must list lo and no
 # other interface. Where the kernel refuses a namespace, run refuses the case with E-RUN-NETNS.
+# The awk program reads /proc/net/dev itself, because argv may not hold an absolute path.
 == netns-probe
-tool: cat
-argv: ["cat", "/proc/net/dev"]
+tool: awk
+argv: ["awk", "-f", "netdev.awk"]
+files: netns-probe
+takes-value: -f
 os: linux
 care: yes
-slips: missing-operand
-version: ["cat", "--version"]
+slips: missing-value
+version: ["awk", "--version"]

@@ -145,6 +145,10 @@ func TestMustFail(t *testing.T) {
 					}
 				}
 			case want == "only-lo":
+				// Checked on every system: a probe that lint refuses could never run on Linux.
+				if code, stdout, _ := run(t, "lint", f); code != exitOK {
+					t.Fatalf("lint refuses the probe case: exit %d, output %q", code, stdout)
+				}
 				if runtime.GOOS != "linux" {
 					t.Skip("Linux only: the network namespace probe runs in CI on Linux")
 				}
@@ -160,6 +164,10 @@ func TestMustFail(t *testing.T) {
 				ctl := recs[0]
 				if ctl.Sandbox != "netns" || ctl.Separate == nil {
 					t.Fatalf("control: %+v", ctl)
+				}
+				// A probe whose control did not pass, or whose slip did not run, proves nothing.
+				if ctl.ControlOK == nil || !*ctl.ControlOK || len(recs) != 2 || recs[1].Status != runner.StatusRan {
+					t.Errorf("the probe did not run as a case does: exit %d, control problem %q, stderr %q, output %q", code, ctl.ControlProblem, ctl.Separate.Stderr, stdout)
 				}
 				var ifaces []string
 				for i, line := range strings.Split(strings.TrimSpace(string(ctl.Separate.Stdout)), "\n") {
