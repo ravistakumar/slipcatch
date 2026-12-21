@@ -74,7 +74,7 @@ standard library only, for macOS and Linux.
   transcript on macOS and Linux.
 - **Make targets**: `build`, `test`, `check` (with `table-check`), `table`, `table-check`, `e2e`,
   `links`, `dist`, `vulncheck`, `demo` and `demo-check`.
-- **CI** on macOS and Linux: `make check`, the Linux network-namespace test, an end-to-end run, the
-  demo transcript, the links, the release archives, race tests, govulncheck, and a run of every case without
-  `care: yes` through the Action, uploaded as an artifact. A release workflow that makes a draft
-  release only.
+- **CI** on macOS and on Ubuntu 24.04 and 26.04: `make check`, the Linux network-namespace test, an
+  end-to-end run, the demo transcript, the links, the release archives, race tests, govulncheck,
+  and a run of every case without `care: yes` through the Action, uploaded as an artifact. A
+  release workflow that makes a draft release only.

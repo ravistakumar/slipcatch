@@ -17,7 +17,8 @@ defaults:
     shell: bash
 
 jobs:
-  # The check job of ci.yml, step for step.
+  # The check job of ci.yml again, without its release-archives step: the draft job below builds
+  # the real archives. The Ubuntu releases are named for the reason given in ci.yml.
   check:
     name: make check (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
@@ -27,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-24.04, ubuntu-26.04, macos-latest]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -39,11 +40,21 @@ jobs:
       - name: Allow unprivileged user namespaces (Linux)
         if: runner.os == 'Linux'
         run: |
+          # Each setting is changed where the kernel has it and then read back, so a value that
+          # did not change fails this step by name.
           if [ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
             sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+            if [ "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" != 0 ]; then
+              echo "::error::kernel.apparmor_restrict_unprivileged_userns is still on after sysctl -w."
+              exit 1
+            fi
           fi
           if [ -e /proc/sys/kernel/unprivileged_userns_clone ]; then
             sudo sysctl -w kernel.unprivileged_userns_clone=1
+            if [ "$(cat /proc/sys/kernel/unprivileged_userns_clone)" != 1 ]; then
+              echo "::error::kernel.unprivileged_userns_clone is still off after sysctl -w."
+              exit 1
+            fi
           fi
       - name: Check that go.mod is tidy and has no requirements
         run: |
@@ -73,13 +84,15 @@ jobs:
           fi
       - name: End to end
         run: sh scripts/e2e.sh
+      - name: Demo transcript
+        run: make demo-check
       - name: Links in the Markdown files
         run: sh scripts/links.sh
 
   draft:
     name: Draft release
     needs: check
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     # The only job that can write: it creates the draft release.
     permissions:

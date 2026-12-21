@@ -17,6 +17,11 @@ defaults:
     # bash -eo pipefail: a failing command on the left of a pipe fails the step.
     shell: bash
 
+# The Linux jobs name their Ubuntu release. ubuntu-latest moves from one release to the next over
+# some weeks, and the releases differ where slipcatch looks: on 26.04 rm is a link to a file named
+# gnurm (cp and mv likewise), most other core tools are the Rust rewrite, and sudo is sudo-rs.
+# When GitHub retires a release, change its name here and in release.yml.
+
 jobs:
   # make check on each system: gofmt, vet, tests, lint of the cases, generated pages current.
   # Then the program end to end, and the links in the Markdown files.
@@ -27,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-24.04, ubuntu-26.04, macos-latest]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -40,15 +45,26 @@ jobs:
       # Ubuntu can forbid unprivileged user namespaces through AppArmor. slipcatch runs every tool
       # in a new user and network namespace on Linux, and the must-fail fixture netns-probe checks
       # that the tool then sees only lo. Without the namespace the test only checks the refusal,
-      # so allow it on this throwaway runner (docs/safety.md).
+      # so allow it on this throwaway runner (docs/safety.md). Whether a namespace then works is
+      # not decided here: the namespace test below fails without one.
       - name: Allow unprivileged user namespaces (Linux)
         if: runner.os == 'Linux'
         run: |
+          # Each setting is changed where the kernel has it and then read back, so a value that
+          # did not change fails this step by name.
           if [ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
             sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+            if [ "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" != 0 ]; then
+              echo "::error::kernel.apparmor_restrict_unprivileged_userns is still on after sysctl -w."
+              exit 1
+            fi
           fi
           if [ -e /proc/sys/kernel/unprivileged_userns_clone ]; then
             sudo sysctl -w kernel.unprivileged_userns_clone=1
+            if [ "$(cat /proc/sys/kernel/unprivileged_userns_clone)" != 1 ]; then
+              echo "::error::kernel.unprivileged_userns_clone is still off after sysctl -w."
+              exit 1
+            fi
           fi
       - name: Check that go.mod is tidy and has no requirements
         run: |
@@ -94,9 +110,11 @@ jobs:
 
   # The oldest Go the module supports (the go line in go.mod): build, vet, and the tests with the
   # race detector.
+  # This job leaves the runner's namespace setting alone, so here the tests may meet the kernel's
+  # refusal and take the other branch: the care case refused, leftovers found through /proc.
   oldest-go:
     name: Build and race tests (Go from go.mod)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -117,7 +135,7 @@ jobs:
   # govulncheck is pinned by version; the Go checksum database verifies the module it downloads.
   vulncheck:
     name: govulncheck
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -133,7 +151,8 @@ jobs:
   # The cases in cases/ against the tools this runner has, through this repository's own Action
   # (action.yml), so the Action is tested too. The fresh results folder is uploaded as an artifact;
   # it is laid out like results/<os>/ in the repository. Cases marked care: yes are not run here:
-  # they need --allow-care, and a person decides that (docs/safety.md).
+  # they need --allow-care, and a person decides that (docs/safety.md). One step of the Action is
+  # not tested here: its own "Set up Go", which this job turns off with setup-go: 'false'.
   cases:
     name: Run the cases (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
@@ -142,7 +161,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          - os: ubuntu-26.04
             goos: linux
           - os: macos-latest
             goos: darwin
@@ -155,15 +174,26 @@ jobs:
         with:
           go-version: stable
           cache: false
-      # As in the check job: every run on Linux gets a new user and network namespace.
+      # As in the check job: every run on Linux gets a new user and network namespace. Here the
+      # Doctor step below is the test: it fails when slipcatch reports no network sandbox.
       - name: Allow unprivileged user namespaces (Linux)
         if: runner.os == 'Linux'
         run: |
+          # Each setting is changed where the kernel has it and then read back, so a value that
+          # did not change fails this step by name.
           if [ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
             sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+            if [ "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" != 0 ]; then
+              echo "::error::kernel.apparmor_restrict_unprivileged_userns is still on after sysctl -w."
+              exit 1
+            fi
           fi
           if [ -e /proc/sys/kernel/unprivileged_userns_clone ]; then
             sudo sysctl -w kernel.unprivileged_userns_clone=1
+            if [ "$(cat /proc/sys/kernel/unprivileged_userns_clone)" != 1 ]; then
+              echo "::error::kernel.unprivileged_userns_clone is still off after sysctl -w."
+              exit 1
+            fi
           fi
       - name: Choose the cases
         id: choose
