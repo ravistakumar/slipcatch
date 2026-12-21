@@ -3,9 +3,11 @@
 package runner
 
 import (
+	"context"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"syscall"
@@ -141,11 +143,20 @@ func TestEveryNameOfAProgramIsChecked(t *testing.T) {
 			t.Errorf("%s: reason %q, detail %q; want %s and %q", r.name, sum.Reason, sum.Detail, r.reason, r.detail)
 		}
 	}
+	// doctor makes the same check before it runs a version command.
+	if _, _, err := Inspect(context.Background(), tcase(t, []string{"erase"}, nil), o, false); err == nil || !strings.Contains(err.Error(), "never-run list") {
+		t.Errorf("Inspect accepted a link to rm: %v", err)
+	}
 	// With care: yes the link to npm may run; a name that only looks alike runs too.
 	c := tcase(t, []string{"lister"}, nil)
 	c.Care = true
 	o.AllowCare = true
-	if sum, recs := runAll(t, c, nil, o); sum.Reason != "" || string(recs[0].Separate.Stdout) != "ran\n" {
+	if sum, recs := runAll(t, c, nil, o); runtime.GOOS == "linux" && !o.Netns.Available {
+		// A care case needs the network namespace on Linux; where the kernel refuses one it must not run.
+		if sum.Reason != ReasonNetns {
+			t.Errorf("lister with care: yes ran on Linux without a network namespace: %s %s", sum.Reason, sum.Detail)
+		}
+	} else if sum.Reason != "" || string(recs[0].Separate.Stdout) != "ran\n" {
 		t.Errorf("lister with care: yes: %s %s", sum.Reason, sum.Detail)
 	}
 	if sum, recs := runAll(t, tcase(t, []string{"report"}, nil), nil, o); sum.Reason != "" || string(recs[0].Separate.Stdout) != "ran\n" {
