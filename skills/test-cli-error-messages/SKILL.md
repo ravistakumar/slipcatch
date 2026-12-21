@@ -325,4 +325,4 @@ it to test your own tool.
 | See a whole run and what it found | `references/worked-example-jq.md` |
 | Cases for a subcommand, an input file and a `--` | `cases/git.cases`, `cases/jq.cases` |
 | The case format, the scores and the guards in full | `docs/cases.md`, `docs/scores.md`, `docs/safety.md` |
-| Turn a bad message into a throwline hint row | `rows.draft` in the results folder: drafts whose `cause` and `write` a person fills in |
+| Turn a bad message into a hint row for [throwline](https://github.com/ravistakumar/throwline), which prints tested hints for failed commands | `rows.draft` in the results folder: drafts whose `cause` and `write` a person fills in |
