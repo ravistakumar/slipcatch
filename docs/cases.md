@@ -290,10 +290,11 @@ slipped argv and every fix before it runs (`E-RUN-NEVER-RUN`).
 
 ### Care programs
 
-A case that runs `docker`, `podman`, `npm`, `npx`, `yarn`, `pnpm` or `gh`, as `argv[0]`, in
-`needs`, or as any name on the way to the real file of its program, in any letter case, must say
-`care: yes` (`E-CASE-CARE`). The runner
-treats it as care even if lint was skipped. Care cases run only with `--allow-care` (`E-RUN-CARE`),
+A case that runs `docker`, `podman`, `npm`, `npx`, `yarn`, `pnpm` or `gh`, as `argv[0]` or in
+`needs`, in any letter case, must say `care: yes` (`E-CASE-CARE`). Lint reads the names the case
+declares. When a run starts, the runner also checks every file name on the way to each program's
+real file, and refuses a case without `care: yes` whose program is one of these under another
+name (`E-RUN-CARE`). Care cases run only with `--allow-care` (`E-RUN-CARE`),
 never in CI, and on Linux only with the network namespace (`E-RUN-NETNS`).
 
 ### Run codes
