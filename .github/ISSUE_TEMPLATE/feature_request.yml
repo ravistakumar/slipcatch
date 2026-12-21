@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest a change to what slipcatch does (for a tool or command to score, use "New case").
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you are trying to do, and where slipcatch falls short. The problem before the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+      description: How it would work, from the command line, in a case file or in the Action.
+  - type: textarea
+    id: today
+    attributes:
+      label: What you do today instead
+  - type: checkboxes
+    id: fit
+    attributes:
+      label: Fit
+      description: slipcatch stays small on purpose. These help a proposal land.
+      options:
+        - label: It keeps the promises in CONTRIBUTING.md ("Changing the program", step 3).
+        - label: It needs nothing outside the Go standard library.
