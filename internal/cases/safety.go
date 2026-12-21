@@ -122,6 +122,7 @@ func NeverRun(argv []string) string {
 		return "argv is empty"
 	}
 	prog := filepath.Base(argv[0])
+	lower := strings.ToLower(prog) // macOS finds GIT where git is
 	if as := listedAs(NeverRunPrograms, prog, true); as != "" {
 		return "the program " + strconv.Quote(prog) + " is " + OnNeverRunList(prog, as)
 	}
@@ -135,10 +136,10 @@ func NeverRun(argv []string) string {
 			}
 			return "the argv token " + strconv.Quote(tok) + " names " + OnNeverRunList(tok, as)
 		}
-		if slices.Contains(neverRunTokens[prog], tok) {
+		if slices.Contains(neverRunTokens[lower], tok) {
 			return "the argv token " + strconv.Quote(tok) + " is never run with " + prog
 		}
-		if strings.HasPrefix(prog, "python") && (tok == "-mpip" || tok == "-mpip3" ||
+		if strings.HasPrefix(lower, "python") && (tok == "-mpip" || tok == "-mpip3" ||
 			tok == "-m" && i+2 < len(argv) && (argv[i+2] == "pip" || argv[i+2] == "pip3")) {
 			return prog + " -m pip installs packages, so it is never run"
 		}

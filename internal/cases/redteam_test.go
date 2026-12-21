@@ -202,3 +202,21 @@ func TestReviewReprosFailLint(t *testing.T) {
 		}
 	}
 }
+
+// TestTokenRulesIgnoreLetterCase: the tokens refused with git, npm and the others, and the python
+// rule, go by argv[0] in any letter case, since macOS finds GIT where git is.
+func TestTokenRulesIgnoreLetterCase(t *testing.T) {
+	for _, argv := range [][]string{
+		{"GIT", "push"}, {"Git", "clone", "x"}, {"NPM", "install", "left-pad"}, {"Docker", "run", "x"},
+		{"PYTHON3", "-m", "pip", "list"}, {"Python3", "-mpip"},
+	} {
+		if NeverRun(argv) == "" {
+			t.Errorf("%q is allowed", argv)
+		}
+	}
+	for _, argv := range [][]string{{"GIT", "status"}, {"PYTHON3", "-c", "pass"}} {
+		if why := NeverRun(argv); why != "" {
+			t.Errorf("%q is refused: %s", argv, why)
+		}
+	}
+}

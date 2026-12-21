@@ -278,6 +278,10 @@ cannot override the list.
   install-ci-test it x up update udpate upgrade un uninstall unlink remove rm r link ln rebuild
   rb`.
 - **`python3 -m pip`**, and `-mpip`, with any program whose name starts with `python`.
+
+The token rules and the `python` rule go by the name in `argv[0]`, in any letter case (`GIT push`
+is refused as `git push` is). They do not follow links: a link under another name to `git` is not
+judged by them.
 - **Tokens that reach outside the run**, as [argv tokens](#argv-tokens) describes.
 
 `lint` refuses such a case with `E-CASE-NEVER-RUN` (or `E-CASE-ARGV` for a token that reaches
