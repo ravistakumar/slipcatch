@@ -76,6 +76,7 @@ to get past it.
 | `docs/tools/`, `docs/table.md`, `docs/table.json` | generated from `results/`; never edit by hand |
 | `testdata/must-fail/` | cases every guard must refuse |
 | `skills/` | the Agent Skill |
+| `action.yml`, `scripts/action.sh` | the composite GitHub Action; CI runs the cases through it |
 
 ## Adding or changing a case
 

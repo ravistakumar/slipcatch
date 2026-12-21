@@ -57,7 +57,7 @@ outputs:
     description: 'Exit status of slipcatch run: 0 done, 2 called wrongly, 3 could not tell.'
     value: ${{ steps.slipcatch.outputs.run-status }}
   compare-status:
-    description: 'Exit status of slipcatch compare, or empty without a baseline: 0 done, 1 a share dropped by more than fail-on.'
+    description: 'Exit status of slipcatch compare, or empty without a baseline: 0 done, 1 a share dropped by more than fail-on or a tool is in one folder only, 2 called wrongly, 3 could not tell.'
     value: ${{ steps.slipcatch.outputs.compare-status }}
   last-line:
     description: The last line slipcatch run printed.
