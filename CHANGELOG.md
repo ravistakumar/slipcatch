@@ -12,6 +12,8 @@ standard library only, for macOS and Linux.
 
 ### Added
 
+- **A 34 second film** of the whole flow at the top of a shorter README (`docs/film.gif`,
+  `docs/film.mp4`); the details moved to pages in `docs/`.
 - **Case files** in `cases/<tool>.cases`: one known-good invocation per case, with its fixture,
   the options that take a value, the subcommand, extra protected tokens, the slip kinds allowed,
   a few allowed environment variables (`env`: `DOCKER_HOST`, `DOCKER_CONFIG`, `DOCKER_CONTEXT`,

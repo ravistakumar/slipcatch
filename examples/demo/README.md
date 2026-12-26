@@ -1,5 +1,7 @@
 # Demo: score a tool's error messages, fix them, score them again
 
+![The demo in a terminal: a made-up tool scored, then a fixed copy, then the two compared](../../docs/demo.gif)
+
 From a fresh clone, this takes a few seconds once Go has its build cache:
 
 ```sh

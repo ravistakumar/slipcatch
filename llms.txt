@@ -10,7 +10,12 @@ Skill for coding agents: `test-cli-error-messages` walks an agent through writin
 
 ## Docs
 
-- [README](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/README.md): what it is, the scores in plain words, commands, safety, adding a case
+- [README](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/README.md): what it is, a first run, how it works, scoring your own tool, status
+- [Install](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/docs/install.md): the program and the skill
+- [How it works](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/docs/how-it-works.md): the kinds of slip and the scores in plain words
+- [Commands](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/docs/commands.md): every command, exit status and file it writes
+- [Action](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/docs/action.md): the GitHub Action
+- [Findings](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/docs/findings.md): what the first table found
 - [Method](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/docs/method.md): what is measured, how runs are made, the headline, the limits
 - [Scores](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/docs/scores.md): each score's input, procedure, output and kind, with a real example
 - [Cases](https://raw.githubusercontent.com/ravistakumar/slipcatch/main/docs/cases.md): the case format, every key, the slip kinds, the never-run list
