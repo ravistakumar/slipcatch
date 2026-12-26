@@ -24,7 +24,8 @@ protected.
 - **On Linux, with a network namespace, a run has no network and leaves no process behind. On
   macOS there is no sandbox at all.** The guards on macOS are the never-run list, the argv rules,
   the protected tokens, the throwaway root, the fixed environment and the limits. CI runs the
-  tests and the cases on Ubuntu, with the namespace, on every push.
+  tests and every case without `care: yes` on Ubuntu, with the namespace, on every push to `main`
+  and every pull request.
 
 ## The guards
 
