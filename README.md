@@ -42,11 +42,11 @@ Each share is k/n, the percent and a 95% Wilson interval. The other 14 tools (ba
 git, go, gofmt, make, node, openssl, perl, python3, ruby, sqlite3, tar) are in
 [docs/table.md](docs/table.md), with one page per tool in [docs/tools/](docs/tools/).
 
-> Status: v0.1, not released. The engine, the scores and the cases work and are tested on macOS.
-> Nothing has run on Linux yet: the first CI run will be the first, and it also checks the Linux
-> network sandbox. The committed table is macOS only. J1, the one rule-judged score, is not yet
-> checked against human labels. The GitHub Action has not run on GitHub, the install lines below
-> have not been run, and the skill's trigger evals have not been run in an agent.
+> Status: v0.1, not released. The engine, the scores and the cases work and are tested on
+> macOS and, in CI, on Ubuntu 24.04 and 26.04, with the Linux network sandbox
+> ([first green run](https://github.com/ravistakumar/slipcatch/actions/runs/50915918552), 2026-12-21). The committed table is macOS only. J1, the one rule-judged score, is not yet
+> checked against human labels. The GitHub Action has run in this repository's own CI, not yet from another
+> repository. Of the install lines below only `go install` has been run, and the skill's trigger evals have not been run in an agent.
 >
 > **Trust model.** A case file is code: whoever wrote it decides what runs, so read a case before
 > you run it. The never-run list is a denylist of known hazards, not a sandbox. A results folder is
@@ -83,8 +83,9 @@ program on PATH.
 | Claude Code plugin | `/plugin install ravistakumar/slipcatch` |
 | By hand, from a clone | `mkdir -p ~/.agents/skills && cp -R skills/test-cli-error-messages ~/.agents/skills/` (`~/.claude/skills/` for Claude Code) |
 
-Use one way only, or the skill is loaded twice. None of the lines in this section has been run
-against this repository yet, the `go install` line included: each is the form its tool documents.
+Use one way only, or the skill is loaded twice. The `go install` line above was run on
+2026-12-25. None of the lines in this table has been run against this repository yet: each is the
+form its tool documents.
 
 ## What the first table found
 
@@ -314,7 +315,8 @@ run again and `compare`. The [test-cli-error-messages](skills/test-cli-error-mes
 skill walks a coding agent through that loop.
 
 [action.yml](action.yml) runs your cases in GitHub Actions and writes the scorecard to the job
-summary. It has not run on GitHub yet; its script has been run by hand on macOS. In your tool's
+summary. This repository's CI runs it on Linux and macOS as `uses: ./`; it has not been used from
+another repository yet. In your tool's
 repository, with its cases in `cases/`:
 
 ```yaml

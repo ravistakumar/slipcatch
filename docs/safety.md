@@ -23,9 +23,8 @@ protected.
   from that fresh message (guard 15). No edit, argv or fix text stored in the folder is run.
 - **On Linux, with a network namespace, a run has no network and leaves no process behind. On
   macOS there is no sandbox at all.** The guards on macOS are the never-run list, the argv rules,
-  the protected tokens, the throwaway root, the fixed environment and the limits. Nothing has run
-  on Linux yet: the first CI run will be the first, so until it passes, read each line about Linux
-  on this page as what the code is written to do.
+  the protected tokens, the throwaway root, the fixed environment and the limits. CI runs the
+  tests and the cases on Ubuntu, with the namespace, on every push.
 
 ## The guards
 
